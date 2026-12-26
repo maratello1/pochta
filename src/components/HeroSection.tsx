@@ -140,7 +140,7 @@ export function HeroSection({
                       {activeService.shortLabel}
                     </h2>
                   </div>
-                  <div className="rounded-xl bg-[#FAF7F2] px-3 py-1.5 text-right border border-[#E7E0D6]">
+                  <div className="text-right">
                     <div className="text-[13px] font-medium text-[#475569]">
                       {priceMode === "stock" && activeService.priceStock !== null
                         ? "В наличии в зале"
@@ -152,7 +152,7 @@ export function HeroSection({
                   </div>
                 </div>
 
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E7E0D6] bg-[#F3EDE2]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F3EDE2]">
                   <SafeImage
                     src={activeService.imageUrl}
                     alt={activeService.title}
@@ -182,10 +182,10 @@ export function HeroSection({
                         key={srv.id}
                         type="button"
                         onClick={() => setSelectedIndex(idx)}
-                        className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-[13px] font-bold transition-colors ${
+                        className={`min-h-[44px] rounded-xl px-3 py-2 text-left text-[13px] font-bold transition-colors ${
                           isSelected
-                            ? "border-[#E11D48] bg-rose-50/70 text-[#E11D48] shadow-xs"
-                            : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]/40"
+                            ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
+                            : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
                         }`}
                       >
                         <span className="block leading-tight">{srv.shortLabel}</span>

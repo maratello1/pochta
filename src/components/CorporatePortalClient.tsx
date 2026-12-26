@@ -388,8 +388,8 @@ export function CorporatePortalClient({
           <Breadcrumbs items={[{ label: "Корпоративным клиентам и школам" }]} />
         </div>
 
-        <div className="no-print rounded-3xl border border-[#E7E0D6] bg-white p-6 sm:p-8 shadow-xs space-y-5">
-          <div className="flex flex-wrap items-center justify-end gap-3">
+        <div className="no-print space-y-5 pt-1">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-[#E11D48]">
               <Percent className="h-3.5 w-3.5" />
               <span>Оптовая скидка −{settings.discountPercent}% от 10 штук</span>
@@ -408,7 +408,7 @@ export function CorporatePortalClient({
           </p>
 
           <div className="grid grid-cols-1 gap-4 pt-2 md:grid-cols-3">
-            <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 space-y-1">
+            <div className="rounded-2xl bg-white p-5 space-y-1 shadow-2xs">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E11D48]">
                 <GraduationCap className="h-4 w-4" />
                 <span>Школам и вузам</span>
@@ -421,7 +421,7 @@ export function CorporatePortalClient({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 space-y-1">
+            <div className="rounded-2xl bg-white p-5 space-y-1 shadow-2xs">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F766E]">
                 <Sparkles className="h-4 w-4" />
                 <span>Спортивным клубам и компаниям</span>
@@ -434,7 +434,7 @@ export function CorporatePortalClient({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 space-y-1">
+            <div className="rounded-2xl bg-white p-5 space-y-1 shadow-2xs">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0284C7]">
                 <FileSpreadsheet className="h-4 w-4" />
                 <span>Крупным заказчикам 50+ шт.</span>

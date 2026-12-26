@@ -252,7 +252,7 @@ export function ProductDetailClient({
 
         <div className="grid grid-cols-1 gap-8 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-8 shadow-sm lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E7E0D6] bg-[#F3EDE2]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F3EDE2]">
               <SafeImage
                 src={product.imageUrl}
                 alt={product.title}
@@ -292,15 +292,15 @@ export function ProductDetailClient({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 text-xs sm:text-sm">
+            <div className="grid grid-cols-1 gap-4 border-t border-[#E7E0D6]/70 pt-4 sm:grid-cols-2">
+              <div className="text-xs sm:text-sm">
                 <div className="flex items-center gap-1.5 font-bold text-[#0F172A]">
                   <Clock className="h-4 w-4 shrink-0 text-[#E11D48]" />
                   <span>{etaInfo.pickupHeadline}</span>
                 </div>
                 <p className="mt-1 text-[#475569]">{etaInfo.pickupDetail}</p>
               </div>
-              <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 text-xs sm:text-sm">
+              <div className="text-xs sm:text-sm">
                 <div className="flex items-center gap-1.5 font-bold text-[#0F172A]">
                   <Truck className="h-4 w-4 shrink-0 text-[#0F766E]" />
                   <span>{etaInfo.courierEstimate}</span>
@@ -361,7 +361,7 @@ export function ProductDetailClient({
               {product.description}
             </p>
 
-            <div className="space-y-4 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 sm:p-5">
+            <div className="space-y-4 border-t border-[#E7E0D6]/80 pt-5">
               {variants.length > 0 && (
                 <div>
                   <span className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0F172A]">
@@ -376,10 +376,10 @@ export function ProductDetailClient({
                           type="button"
                           onClick={() => setSelectedVariantId(variant.id)}
                           aria-pressed={selected}
-                          className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-colors ${
+                          className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-colors ${
                             selected
-                              ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                              : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]/50"
+                              ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
+                              : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                           }`}
                         >
                           <span>{variant.label}</span>
@@ -481,10 +481,10 @@ export function ProductDetailClient({
                           key={preset}
                           type="button"
                           onClick={() => setQuantity(preset)}
-                          className={`min-h-[44px] rounded-xl border px-3 font-mono-num text-xs font-bold transition-colors ${
+                          className={`min-h-[44px] rounded-xl px-3 font-mono-num text-xs font-bold transition-colors ${
                             effectiveQuantity === preset
-                              ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                              : "border-[#E7E0D6] bg-white text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]"
+                              ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
+                              : "bg-[#F5F0E8] text-[#475569] hover:bg-[#EAE2D6] hover:text-[#0F172A]"
                           }`}
                         >
                           {preset} шт.

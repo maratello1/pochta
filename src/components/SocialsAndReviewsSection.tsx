@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { ExternalLink, Star } from "lucide-react";
 import { StudioFaqDirectory } from "@/components/StudioFaqDirectory";
 import type {
@@ -23,6 +23,9 @@ export function SocialsAndReviewsSection({
   reviews,
   sectionConfig,
 }: SocialsAndReviewsSectionProps) {
+  const [showAllReviews, setShowAllReviews] = useState(false);
+  const displayedReviews = showAllReviews ? reviews : reviews.slice(0, 4);
+
   return (
     <section
       id="socials"
@@ -48,7 +51,7 @@ export function SocialsAndReviewsSection({
                 href={channel.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 transition-[transform,border-color,background-color,box-shadow] hover:-translate-y-0.5 hover:border-[#0F172A] hover:bg-white hover:shadow-md"
+                className="group flex flex-col justify-between rounded-2xl bg-[#FAF7F2] p-4 transition-colors hover:bg-[#F3EDE2]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -96,10 +99,10 @@ export function SocialsAndReviewsSection({
           </div>
 
           <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {reviews.map((review) => (
+            {displayedReviews.map((review) => (
               <article
                 key={review.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-5"
+                className="flex flex-col justify-between rounded-2xl bg-[#FAF7F2] p-5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -114,7 +117,7 @@ export function SocialsAndReviewsSection({
                         />
                       ))}
                     </div>
-                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#0F172A] border border-[#E7E0D6]">
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-[#475569]">
                       {review.source}
                     </span>
                   </div>
@@ -131,13 +134,27 @@ export function SocialsAndReviewsSection({
                   <div className="text-[11px] text-[#475569]">
                     {review.badge} · {review.date}
                   </div>
-                  <div className="mt-1.5 inline-block rounded-md bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-[#E11D48]">
+                  <div className="mt-1.5 text-[11px] font-semibold text-[#E11D48]">
                     {review.serviceTag}
                   </div>
                 </div>
               </article>
             ))}
           </div>
+
+          {reviews.length > 4 && (
+            <div className="mt-6 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllReviews((prev) => !prev)}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#F5F0E8] px-5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+              >
+                {showAllReviews
+                  ? "Скрыть часть отзывов"
+                  : `Показать все отзывы (${reviews.length})`}
+              </button>
+            </div>
+          )}
         </div>
 
         <StudioFaqDirectory />

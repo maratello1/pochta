@@ -306,7 +306,7 @@ export function ServiceDetailClient({
 
         <div className="grid grid-cols-1 gap-8 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-8 shadow-sm lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E7E0D6] bg-[#F3EDE2]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F3EDE2]">
               <SafeImage
                 src={service.imageUrl}
                 alt={service.title}
@@ -338,7 +338,7 @@ export function ServiceDetailClient({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4">
+            <div className="rounded-2xl bg-[#FAF7F2] p-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-[#E11D48]">
                 <span>Живое превью фото и надписи</span>
                 <span className="text-[#475569]">{service.shortLabel}</span>
@@ -400,7 +400,7 @@ export function ServiceDetailClient({
             </p>
 
             {service.specs.length > 0 && (
-              <dl className="grid grid-cols-1 gap-2 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 text-xs sm:text-sm sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-3 border-y border-[#E7E0D6]/80 py-4 text-xs sm:text-sm sm:grid-cols-2">
                 {service.specs.map((spec) => (
                   <div key={`${service.id}-${spec.label}`}>
                     <dt className="text-xs font-medium text-[#475569]">

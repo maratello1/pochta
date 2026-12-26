@@ -21,6 +21,7 @@ interface PortfolioSectionProps {
   onOrderSimilar?: (serviceId: string) => void;
   showPageLink?: boolean;
   headingLevel?: "h1" | "h2";
+  compactLimit?: number;
   sectionConfig?: HomepageSectionConfig;
 }
 
@@ -64,16 +65,24 @@ export function PortfolioSection({
   onOrderSimilar,
   showPageLink = true,
   headingLevel = "h2",
+  compactLimit,
   sectionConfig,
 }: PortfolioSectionProps) {
   const HeadingTag = headingLevel;
   const [activeTab, setActiveTab] = useState<"all" | PortfolioCategory>("all");
   const [lightboxItem, setLightboxItem] = useState<PortfolioItem | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const visibleItems = useMemo(() => {
     if (activeTab === "all") return portfolio;
     return portfolio.filter((item) => item.category === activeTab);
   }, [portfolio, activeTab]);
+
+  const displayedItems =
+    compactLimit && activeTab === "all" && !showAll
+      ? visibleItems.slice(0, compactLimit)
+      : visibleItems;
+  const hiddenCount = visibleItems.length - displayedItems.length;
 
   useEffect(() => {
     if (!lightboxItem) return;
@@ -106,7 +115,7 @@ export function PortfolioSection({
           {showPageLink && (
             <Link
               href="/portfolio"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6] hover:text-[#E11D48]"
             >
               <span>Вся галерея работ</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -124,8 +133,8 @@ export function PortfolioSection({
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                   isSelected
-                    ? "bg-[#0F172A] text-white shadow-sm"
-                    : "border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
+                    ? "bg-[#0F172A] text-white shadow-xs"
+                    : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                 }`}
               >
                 {tab.label}
@@ -135,10 +144,10 @@ export function PortfolioSection({
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleItems.map((item) => (
+          {displayedItems.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] shadow-xs transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#E11D48]/50 hover:shadow-lg"
+              className="group flex flex-col overflow-hidden rounded-2xl bg-[#FAF7F2] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg"
             >
               <button
                 type="button"
@@ -169,7 +178,7 @@ export function PortfolioSection({
                 </div>
               </button>
 
-              <div className="flex flex-1 flex-col p-5 bg-white">
+              <div className="flex flex-1 flex-col p-5">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                   {item.sourcePlatform}
                 </span>
@@ -202,7 +211,7 @@ export function PortfolioSection({
                   <button
                     type="button"
                     onClick={() => setLightboxItem(item)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:border-[#0F172A]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6]"
                   >
                     Подробнее
                   </button>
@@ -211,6 +220,27 @@ export function PortfolioSection({
             </article>
           ))}
         </div>
+
+        {hiddenCount > 0 && (
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#F5F0E8] px-6 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+            >
+              Показать ещё {hiddenCount} работ
+            </button>
+            {showPageLink && (
+              <Link
+                href="/portfolio"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-[#E11D48] transition-colors hover:text-[#BE123C]"
+              >
+                <span>Вся галерея</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </Link>
+            )}
+          </div>
+        )}
       </div>
 
       {lightboxItem && (

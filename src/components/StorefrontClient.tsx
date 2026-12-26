@@ -113,6 +113,7 @@ export function StorefrontClient({
             key={sec.id}
             portfolio={initialDb.portfolio}
             onOrderSimilar={(id) => handleJumpToCalculator(id, "order")}
+            compactLimit={6}
             sectionConfig={sec}
           />
         );

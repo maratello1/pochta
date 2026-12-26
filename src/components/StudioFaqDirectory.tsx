@@ -95,16 +95,16 @@ export function StudioFaqDirectory() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-[#E7E0D6] bg-white divide-y divide-[#E7E0D6] shadow-xs">
+      <div className="border-y border-[#E7E0D6] divide-y divide-[#E7E0D6]">
         {FAQ_ITEMS.map((item) => {
           const isOpen = openNum === item.num;
           return (
-            <div key={item.num} className="bg-white">
+            <div key={item.num}>
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenNum(isOpen ? null : item.num)}
-                className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#FAF7F2] sm:px-6"
+                className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text-left transition-colors hover:bg-[#FAF7F2]/70 px-2 sm:px-3"
               >
                 <span className="flex flex-col gap-0.5 min-w-0 sm:flex-row sm:items-baseline sm:gap-3">
                   <span className="shrink-0 text-xs font-semibold text-[#0F766E]">

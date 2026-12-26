@@ -50,8 +50,8 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4">
+                <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 border-t border-[#E7E0D6]/70 pt-6">
+                  <div>
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E11D48]">
                       <Clock className="h-4 w-4 shrink-0" />
                       <span>Режим работы</span>
@@ -64,7 +64,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4">
+                  <div>
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F766E]">
                       <Car className="h-4 w-4 shrink-0" />
                       <span>Транспорт и парковка</span>
@@ -77,7 +77,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4">
+                  <div>
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0284C7]">
                       <CreditCard className="h-4 w-4 shrink-0" />
                       <span>Способы оплаты</span>
@@ -90,7 +90,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4">
+                  <div>
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6A00]">
                       <Package className="h-4 w-4 shrink-0" />
                       <span>Пункт выдачи и доставка</span>
@@ -102,7 +102,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-5 sm:p-6 space-y-5">
+              <div className="lg:col-span-5 flex flex-col justify-between border-t border-[#E7E0D6] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 space-y-5">
                 <div className="space-y-3">
                   <div className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                     Прямая связь с мастером печати
@@ -110,7 +110,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
 
                   <a
                     href={`tel:+${settings.phoneRaw.replace(/^\+/, "")}`}
-                    className="flex min-h-[48px] items-center gap-3 rounded-xl border border-[#E7E0D6] bg-white px-4 py-3 text-base font-extrabold text-[#0F172A] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+                    className="flex min-h-[44px] items-center gap-3 text-lg font-extrabold text-[#0F172A] transition-colors hover:text-[#E11D48]"
                   >
                     <Phone className="h-5 w-5 shrink-0 text-[#E11D48]" />
                     <span className="font-mono-num">{settings.phoneDisplay}</span>
@@ -118,13 +118,13 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
 
                   <a
                     href={`mailto:${settings.email}`}
-                    className="flex min-h-[44px] items-center gap-3 rounded-xl border border-[#E7E0D6] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A]"
+                    className="flex min-h-[44px] items-center gap-3 text-sm font-semibold text-[#475569] transition-colors hover:text-[#0F172A]"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[#475569]" />
                     <span>{settings.email}</span>
                   </a>
 
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 pt-1">
                     <a
                       href={settings.whatsappUrl}
                       target="_blank"
@@ -160,7 +160,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                       href={YANDEX_MAPS_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E7E0D6] bg-white px-3 py-2 text-xs font-bold text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5F0E8] px-3 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6] hover:text-[#E11D48]"
                     >
                       <span>Яндекс Карты</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -169,7 +169,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                       href={TWOGIS_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E7E0D6] bg-white px-3 py-2 text-xs font-bold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5F0E8] px-3 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6] hover:text-[#0F766E]"
                     >
                       <span>Маршрут в 2ГИС</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -194,58 +194,58 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm">
               <Link
                 href="/catalog"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Каталог подарков
               </Link>
               <Link
                 href="/services"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Услуги печати
               </Link>
               <Link
                 href="/box-builder"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Собрать бокс
               </Link>
               <Link
                 href="/gift-certificate"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Сертификат
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Работы
               </Link>
               <Link
                 href="/delivery"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Доставка и оплата
               </Link>
               <Link
                 href="/corporate"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Корпоративным клиентам
               </Link>
               <Link
                 href="/orders"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Личный кабинет и заказы
               </Link>
               <Link
                 href="/cart"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Корзина
               </Link>
@@ -253,7 +253,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                 href={settings.telegramMainUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Telegram-канал
               </a>
@@ -261,7 +261,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                 href={settings.telegramServicesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-white hover:border-[#E11D48]"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Прайс услуг в TG
               </a>
@@ -270,7 +270,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
 
           <div
             id="legal-requisites"
-            className="grid grid-cols-1 gap-6 rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5 lg:grid-cols-12"
+            className="grid grid-cols-1 gap-6 border-t border-slate-800 pt-6 lg:grid-cols-12"
           >
             <div className="lg:col-span-6 space-y-2 text-xs sm:text-sm leading-relaxed">
               <div className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-rose-300 text-xs">
@@ -304,22 +304,22 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-5 text-xs sm:text-sm">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
               <Link
                 href="/privacy"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-slate-100 hover:border-rose-400 hover:text-white"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Политика конфиденциальности
               </Link>
               <Link
                 href="/consent"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-slate-100 hover:border-rose-400 hover:text-white"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Согласие на обработку ПДн
               </Link>
               <Link
                 href="/offer"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-slate-100 hover:border-rose-400 hover:text-white"
+                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Публичная оферта и возврат
               </Link>
@@ -328,7 +328,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                 onClick={() =>
                   window.dispatchEvent(new Event("open-cookie-settings"))
                 }
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-700 px-3.5 py-2 font-semibold text-slate-100 hover:border-amber-400 hover:text-white"
+                className="inline-flex min-h-[40px] items-center gap-1.5 px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 <Cookie className="h-4 w-4 shrink-0" />
                 <span>Настройки Cookie</span>

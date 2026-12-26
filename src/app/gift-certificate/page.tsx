@@ -25,7 +25,7 @@ export default async function GiftCertificatePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <Breadcrumbs items={[{ label: "Подарочный сертификат" }]} />
 
-          <div className="rounded-3xl border border-[#E7E0D6] bg-white p-6 sm:p-8 shadow-xs space-y-2.5">
+          <div className="space-y-2.5 pt-1">
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
               Подарочный сертификат «Почта Радости»
             </h1>
@@ -38,8 +38,8 @@ export default async function GiftCertificatePage() {
 
           <GiftCertificateStudio settings={db.settings} />
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-[#E7E0D6] bg-white p-5 space-y-1.5">
+          <div className="grid grid-cols-1 gap-6 border-t border-[#E7E0D6] pt-6 md:grid-cols-3">
+            <div className="space-y-1.5">
               <h2 className="font-display text-base font-extrabold text-[#0F172A]">
                 1. Соберите открытку
               </h2>
@@ -48,7 +48,7 @@ export default async function GiftCertificatePage() {
                 скачайте готовый PNG-файл для отправки в мессенджер или печати.
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E7E0D6] bg-white p-5 space-y-1.5">
+            <div className="space-y-1.5">
               <h2 className="font-display text-base font-extrabold text-[#0F172A]">
                 2. Оформите и оплатите
               </h2>
@@ -57,7 +57,7 @@ export default async function GiftCertificatePage() {
                 телефоном, выдадим чек и при желании упакуем бумажную открытку в зале.
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E7E0D6] bg-white p-5 space-y-1.5">
+            <div className="space-y-1.5">
               <h2 className="font-display text-base font-extrabold text-[#0F172A]">
                 3. Обменяйте на подарок
               </h2>

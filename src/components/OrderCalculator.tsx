@@ -478,7 +478,7 @@ export function OrderCalculator({
                   <Eye className="h-4 w-4" />
                   <span>Предпросмотр макета</span>
                 </span>
-                <span className="rounded-full bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#0F172A] border border-[#E7E0D6]">
+                <span className="text-xs font-semibold text-[#475569]">
                   {selectedService.turnaround}
                 </span>
               </div>
@@ -510,7 +510,7 @@ export function OrderCalculator({
                 />
               </div>
 
-              <div className="mt-4 space-y-2 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4">
+              <div className="mt-4 space-y-2 border-t border-[#E7E0D6]/80 pt-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="text-xs font-semibold text-[#475569]">
                     Цена за 1 шт.:
@@ -572,10 +572,10 @@ export function OrderCalculator({
                 <button
                   type="button"
                   onClick={() => void handleCopyQuote()}
-                  className={`mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors ${
+                  className={`mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
                     quoteCopied
-                      ? "toast-spring-enter border-[#0F766E] bg-emerald-50 text-[#0F766E]"
-                      : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F172A]"
+                      ? "toast-spring-enter bg-emerald-50 text-[#0F766E] ring-1 ring-[#0F766E]/35"
+                      : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                   }`}
                 >
                   {quoteCopied ? (
@@ -614,7 +614,7 @@ export function OrderCalculator({
                   </div>
                 </div>
 
-                <dl className="mt-5 grid grid-cols-1 gap-2 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 text-sm sm:grid-cols-2">
+                <dl className="mt-5 grid grid-cols-1 gap-2 border-y border-[#E7E0D6]/80 py-4 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="text-xs text-[#475569]">Услуга</dt>
                     <dd className="font-bold text-[#0F172A]">
@@ -751,12 +751,12 @@ export function OrderCalculator({
                               }
                             }}
                             aria-pressed={selected}
-                            className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-[border-color,background-color,color] ${
+                            className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-[background-color,color] ${
                               selected
                                 ? variant.mode === "stock"
-                                  ? "border-[#0F172A] bg-[#0F172A] text-white"
-                                  : "border-[#E11D48] bg-rose-50/80 text-[#E11D48]"
-                                : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]/50"
+                                  ? "bg-[#0F172A] text-white"
+                                  : "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
+                                : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
                             }`}
                           >
                             <span>{variant.label}</span>
@@ -778,10 +778,10 @@ export function OrderCalculator({
                         <button
                           type="button"
                           onClick={() => onChangeVariantMode("order")}
-                          className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-left text-sm font-bold transition-[border-color,background-color,color] ${
+                          className={`min-h-[44px] rounded-xl px-3.5 py-2 text-left text-sm font-bold transition-[background-color,color] ${
                             effectiveVariantMode === "order"
-                              ? "border-[#E11D48] bg-rose-50/80 text-[#E11D48]"
-                              : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A]"
+                              ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
+                              : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
                           }`}
                         >
                           На заказ со своим фото ({selectedService.priceOrder} ₽)
@@ -789,10 +789,10 @@ export function OrderCalculator({
                         <button
                           type="button"
                           onClick={() => onChangeVariantMode("stock")}
-                          className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-left text-sm font-bold transition-[border-color,background-color,color] ${
+                          className={`min-h-[44px] rounded-xl px-3.5 py-2 text-left text-sm font-bold transition-[background-color,color] ${
                             effectiveVariantMode === "stock"
-                              ? "border-[#0F172A] bg-[#0F172A] text-white"
-                              : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A]"
+                              ? "bg-[#0F172A] text-white"
+                              : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
                           }`}
                         >
                           Готовая из наличия ({selectedService.priceStock} ₽)
@@ -855,10 +855,10 @@ export function OrderCalculator({
                             type="button"
                             onClick={() => setQuantity(tier)}
                             aria-pressed={active}
-                            className={`inline-flex min-h-[44px] items-center justify-center gap-1 whitespace-nowrap rounded-xl border px-2 font-mono-num text-xs font-bold transition-colors ${
+                            className={`inline-flex min-h-[44px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-2 font-mono-num text-xs font-bold transition-colors ${
                               active
-                                ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                                : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F172A]"
+                                ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
+                                : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                             }`}
                           >
                             {isDiscountTier && <Tag className="h-3 w-3 shrink-0" />}
@@ -954,7 +954,7 @@ export function OrderCalculator({
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-3.5 space-y-2">
+                <div className="space-y-2 border-t border-[#E7E0D6]/70 pt-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
                       <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
@@ -979,10 +979,10 @@ export function OrderCalculator({
                             }))
                           }
                           aria-pressed={selected}
-                          className={`flex min-h-[48px] flex-col items-start justify-start rounded-xl border p-3 text-left transition-[border-color,background-color] ${
+                          className={`flex min-h-[48px] flex-col items-start justify-start rounded-xl p-3 text-left transition-colors ${
                             selected
-                              ? "border-[#E11D48] bg-rose-50/70 text-[#0F172A]"
-                              : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F172A]/40"
+                              ? "bg-rose-50 text-[#0F172A] ring-1 ring-[#E11D48]/40"
+                              : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
                           }`}
                         >
                           <span className="w-full text-xs font-bold leading-snug">
@@ -1000,7 +1000,7 @@ export function OrderCalculator({
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-3.5 space-y-2">
+                <div className="space-y-2 border-t border-[#E7E0D6]/70 pt-4">
                   <label
                     htmlFor="calc-promo"
                     className="flex items-center gap-1.5 text-xs font-bold text-[#0F172A]"

@@ -46,7 +46,7 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
     quickExactLine ?? (matchingLines.length === 1 ? matchingLines[0] : undefined);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E7E0D6] bg-white shadow-xs transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#E11D48]/40 hover:shadow-lg">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E7E0D6]/80 bg-white shadow-xs transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#E11D48]/40 hover:shadow-lg">
       <div className="group relative aspect-[16/10] w-full overflow-hidden bg-[#F3EDE2]">
         <Link
           href={`/services/${service.id}`}
@@ -127,7 +127,7 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
           </Link>
         </h3>
 
-        <div className="mt-2 inline-flex w-fit rounded-lg bg-rose-50 px-3 py-1 font-mono-num text-xs sm:text-sm font-extrabold text-[#E11D48]">
+        <div className="mt-1.5 font-mono-num text-sm sm:text-base font-extrabold text-[#E11D48]">
           {service.priceDisplay}
         </div>
 
@@ -136,7 +136,7 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
         </p>
 
         {service.specs.length > 0 && (
-          <dl className="mt-4 grid grid-cols-1 gap-1.5 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] p-3 text-xs">
+          <dl className="mt-3.5 grid grid-cols-1 gap-1 border-t border-[#E7E0D6]/70 pt-3 text-xs">
             {service.specs.map((spec) => (
               <div
                 key={`${service.id}-${spec.label}`}
@@ -178,7 +178,7 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
             <button
               type="button"
               onClick={() => onQuickCalculate(service.id)}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#0F172A]/20 bg-[#FAF7F2] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-white"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
             >
               <span>Рассчитать макет</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -186,7 +186,7 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
           ) : (
             <Link
               href={`/services/${service.id}`}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#0F172A]/20 bg-[#FAF7F2] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-white"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
             >
               <span>Настроить и заказать</span>
               <ArrowRight className="h-4 w-4 shrink-0" />

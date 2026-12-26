@@ -37,11 +37,18 @@ export function RetailCatalogSection({
   const [activeCategory, setActiveCategory] = useState<"all" | ProductCategory>(
     "all"
   );
+  const [showAll, setShowAll] = useState(false);
 
   const visibleProducts = useMemo(() => {
     if (activeCategory === "all") return products;
     return products.filter((item) => item.category === activeCategory);
   }, [products, activeCategory]);
+
+  const displayedProducts =
+    activeCategory === "all" && !showAll
+      ? visibleProducts.slice(0, 8)
+      : visibleProducts;
+  const hiddenProductsCount = visibleProducts.length - displayedProducts.length;
 
   const activeCategoryHref =
     activeCategory === "all" ? "/catalog" : `/catalog/${activeCategory}`;
@@ -73,7 +80,7 @@ export function RetailCatalogSection({
             </Link>
             <Link
               href={activeCategoryHref}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E7E0D6] bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6] hover:text-[#E11D48]"
             >
               <span>Открыть каталог магазина</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -91,8 +98,8 @@ export function RetailCatalogSection({
                 onClick={() => setActiveCategory(tab.id)}
                 className={`min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                   isSelected
-                    ? "bg-[#E11D48] text-white shadow-sm"
-                    : "border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]"
+                    ? "bg-[#E11D48] text-white shadow-xs"
+                    : "bg-white text-[#0F172A] hover:bg-[#F3EDE2]"
                 }`}
               >
                 {tab.label}
@@ -102,10 +109,10 @@ export function RetailCatalogSection({
         </div>
 
         <div
-          key={activeCategory}
+          key={`${activeCategory}-${showAll}`}
           className="tab-content-enter mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {visibleProducts.map((product) => (
+          {displayedProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
@@ -113,6 +120,25 @@ export function RetailCatalogSection({
             />
           ))}
         </div>
+
+        {hiddenProductsCount > 0 && (
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+            >
+              Показать ещё {hiddenProductsCount} товаров
+            </button>
+            <Link
+              href={activeCategoryHref}
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-[#E11D48] transition-colors hover:text-[#BE123C]"
+            >
+              <span>Весь каталог</span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -172,7 +172,7 @@ export function ProductCard({
 
           <Link
             href={`/product/${product.id}`}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#0F172A]/20 bg-[#FAF7F2] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-white"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
           >
             <span>Подробнее</span>
             <ArrowRight className="h-4 w-4 shrink-0" />

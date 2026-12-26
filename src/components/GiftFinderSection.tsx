@@ -158,6 +158,7 @@ export function GiftFinderSection({
 }: GiftFinderSectionProps) {
   const [activeTab, setActiveTab] = useState<"finder" | "certificate">("finder");
   const [recipient, setRecipient] = useState<RecipientFilter>("all");
+  const [showMoreIdeas, setShowMoreIdeas] = useState<boolean>(false);
   const [occasion, setOccasion] = useState<OccasionFilter>("all");
   const [budget, setBudget] = useState<BudgetFilter>("all");
 
@@ -281,7 +282,7 @@ export function GiftFinderSection({
 
         {activeTab === "finder" ? (
           <div key="finder-panel" className="tab-content-enter space-y-6">
-            <div className="rounded-3xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 sm:p-5 space-y-4">
+            <div className="space-y-4 border-y border-[#E7E0D6]/70 py-5">
               <div className="space-y-1.5">
                 <span className="block text-xs font-extrabold uppercase tracking-wider text-[#475569]">
                   1. Кому выбираем подарок?
@@ -295,10 +296,10 @@ export function GiftFinderSection({
                         type="button"
                         onClick={() => setRecipient(opt.id)}
                         aria-pressed={selected}
-                        className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors ${
+                        className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors ${
                           selected
-                            ? "border-[#E11D48] bg-[#E11D48] text-white shadow-2xs"
-                            : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]"
+                            ? "bg-[#E11D48] text-white shadow-2xs"
+                            : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                         }`}
                       >
                         {opt.label}
@@ -322,10 +323,10 @@ export function GiftFinderSection({
                           type="button"
                           onClick={() => setOccasion(opt.id)}
                           aria-pressed={selected}
-                          className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors ${
+                          className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
                             selected
-                              ? "border-[#0F172A] bg-[#0F172A] text-white"
-                              : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F172A]"
+                              ? "bg-[#0F172A] text-white"
+                              : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                           }`}
                         >
                           {opt.label}
@@ -348,10 +349,10 @@ export function GiftFinderSection({
                           type="button"
                           onClick={() => setBudget(opt.id)}
                           aria-pressed={selected}
-                          className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors ${
+                          className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
                             selected
-                              ? "border-[#0F766E] bg-[#0F766E] text-white"
-                              : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F766E]"
+                              ? "bg-[#0F766E] text-white"
+                              : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                           }`}
                         >
                           {opt.label}
@@ -381,88 +382,114 @@ export function GiftFinderSection({
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {candidates.map((item) => (
-                  <article
-                    key={item.key}
-                    className="flex flex-col justify-between rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 shadow-2xs transition-[border-color,box-shadow] hover:border-[#E11D48] hover:shadow-md"
-                  >
-                    <div className="flex items-start gap-3">
-                      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-white">
-                        <SafeImage
-                          src={item.imageUrl}
-                          alt={item.title}
-                          labelFallback={item.shortLabel}
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#0F766E] border border-[#E7E0D6]">
-                          {item.tag}
-                        </span>
-                        <h3 className="font-display text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug">
-                          {item.title}
-                        </h3>
-                        <div className="font-mono-num text-sm font-extrabold text-[#E11D48]">
-                          {item.priceDisplay}
-                        </div>
-                      </div>
+              (() => {
+                const isDefaultFinder =
+                  recipient === "all" && occasion === "all" && budget === "all";
+                const visibleCandidates =
+                  isDefaultFinder && !showMoreIdeas
+                    ? candidates.slice(0, 3)
+                    : candidates;
+                const hiddenIdeasCount =
+                  candidates.length - visibleCandidates.length;
+                return (
+                  <>
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {visibleCandidates.map((item) => (
+                        <article
+                          key={item.key}
+                          className="flex flex-col justify-between rounded-2xl bg-[#FAF7F2] p-4 transition-colors hover:bg-[#F3EDE2]"
+                        >
+                          <div className="flex items-start gap-3">
+                            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-white">
+                              <SafeImage
+                                src={item.imageUrl}
+                                alt={item.title}
+                                labelFallback={item.shortLabel}
+                                className="object-cover"
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <span className="block text-[11px] font-bold uppercase tracking-wide text-[#0F766E]">
+                                {item.tag}
+                              </span>
+                              <h3 className="font-display text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug">
+                                {item.title}
+                              </h3>
+                              <div className="font-mono-num text-sm font-extrabold text-[#E11D48]">
+                                {item.priceDisplay}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="mt-4 flex flex-wrap items-center gap-2 pt-3 border-t border-[#E7E0D6]/70">
+                            {item.kind === "service" ? (
+                              <button
+                                type="button"
+                                onClick={() => onSelectService(item.id)}
+                                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-xs font-bold text-white hover:bg-[#E11D48]"
+                              >
+                                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                                <span>Примерить в 3D/2D</span>
+                              </button>
+                            ) : item.product ? (
+                              (() => {
+                                const prod = item.product;
+                                const firstVar = prod.variants?.[0];
+                                const unitPrice =
+                                  firstVar?.price ?? extractBasePrice(prod.priceDisplay) ?? 0;
+                                return (
+                                  <CartQuantityButton
+                                    addInput={{
+                                      kind: "product",
+                                      itemId: prod.id,
+                                      title: prod.title,
+                                      shortLabel: prod.shortLabel,
+                                      imageUrl: prod.imageUrl,
+                                      priceDisplay: firstVar
+                                        ? `${firstVar.price} ₽`
+                                        : prod.priceDisplay,
+                                      unitPrice,
+                                      priceIsEstimate:
+                                        !firstVar && isPriceEstimate(prod.priceDisplay),
+                                      variantId: firstVar?.id,
+                                      variantLabel:
+                                        firstVar?.label ?? "Готовый подарок в зале",
+                                      wholesaleEligible: false,
+                                      href: item.href,
+                                    }}
+                                    idleClassName="bg-[#E11D48] text-white hover:bg-[#BE123C]"
+                                    className="flex-1"
+                                  />
+                                );
+                              })()
+                            ) : null}
+
+                            <Link
+                              href={item.href}
+                              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl bg-white px-3 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6]"
+                            >
+                              <span>Открыть</span>
+                              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                            </Link>
+                          </div>
+                        </article>
+                      ))}
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center gap-2 pt-3 border-t border-dashed border-[#E7E0D6]">
-                      {item.kind === "service" ? (
+                    {hiddenIdeasCount > 0 && (
+                      <div className="flex justify-center">
                         <button
                           type="button"
-                          onClick={() => onSelectService(item.id)}
-                          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-xs font-bold text-white hover:bg-[#E11D48]"
+                          onClick={() => setShowMoreIdeas(true)}
+                          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#F5F0E8] px-5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
                         >
-                          <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                          <span>Примерить в 3D/2D</span>
+                          Показать ещё {hiddenIdeasCount} идеи
                         </button>
-                      ) : item.product ? (
-                        (() => {
-                          const prod = item.product;
-                          const firstVar = prod.variants?.[0];
-                          const unitPrice =
-                            firstVar?.price ?? extractBasePrice(prod.priceDisplay) ?? 0;
-                          return (
-                            <CartQuantityButton
-                              addInput={{
-                                kind: "product",
-                                itemId: prod.id,
-                                title: prod.title,
-                                shortLabel: prod.shortLabel,
-                                imageUrl: prod.imageUrl,
-                                priceDisplay: firstVar
-                                  ? `${firstVar.price} ₽`
-                                  : prod.priceDisplay,
-                                unitPrice,
-                                priceIsEstimate:
-                                  !firstVar && isPriceEstimate(prod.priceDisplay),
-                                variantId: firstVar?.id,
-                                variantLabel:
-                                  firstVar?.label ?? "Готовый подарок в зале",
-                                wholesaleEligible: false,
-                                href: item.href,
-                              }}
-                              idleClassName="bg-[#E11D48] text-white hover:bg-[#BE123C]"
-                              className="flex-1"
-                            />
-                          );
-                        })()
-                      ) : null}
-
-                      <Link
-                        href={item.href}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl border border-[#E7E0D6] bg-white px-3 text-xs font-bold text-[#0F172A] hover:border-[#0F172A]"
-                      >
-                        <span>Открыть</span>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                      </div>
+                    )}
+                  </>
+                );
+              })()
             )}
           </div>
         ) : (

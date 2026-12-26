@@ -36,6 +36,7 @@ export function ServicesSection({
   );
   const [searchQuery, setSearchQuery] = useState("");
   const [onlyToday, setOnlyToday] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const visibleServices = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -55,6 +56,12 @@ export function ServicesSection({
       );
     });
   }, [services, activeCategory, searchQuery, onlyToday]);
+
+  const isFiltered =
+    activeCategory !== "all" || Boolean(searchQuery.trim()) || onlyToday;
+  const displayedServices =
+    !isFiltered && !showAll ? visibleServices.slice(0, 6) : visibleServices;
+  const hiddenServicesCount = visibleServices.length - displayedServices.length;
 
   return (
     <section
@@ -83,7 +90,7 @@ export function ServicesSection({
 
             <Link
               href="/services"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6] hover:text-[#E11D48]"
             >
               <span>Все услуги</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -91,7 +98,7 @@ export function ServicesSection({
           </div>
         </div>
 
-        <div className="mt-7 flex flex-col gap-4 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-3.5 sm:p-4">
+        <div className="mt-7 flex flex-col gap-4">
           <div className="flex flex-wrap gap-2">
             {CATEGORY_TABS.map((tab) => {
               const selected = activeCategory === tab.id;
@@ -102,8 +109,8 @@ export function ServicesSection({
                   onClick={() => setActiveCategory(tab.id)}
                   className={`min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                     selected
-                      ? "bg-[#E11D48] text-white shadow-sm"
-                      : "border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]/50"
+                      ? "bg-[#E11D48] text-white shadow-xs"
+                      : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                   }`}
                 >
                   {tab.label}
@@ -121,7 +128,7 @@ export function ServicesSection({
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Поиск услуги: кружка, хамелеон, диплом, футболка..."
                 aria-label="Поиск по услугам печати"
-                className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white pl-10 pr-4 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#E11D48] focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] pl-10 pr-4 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#E11D48] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -129,10 +136,10 @@ export function ServicesSection({
               type="button"
               onClick={() => setOnlyToday((prev) => !prev)}
               aria-pressed={onlyToday}
-              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                 onlyToday
-                  ? "border-[#FF6A00] bg-[#FF6A00] text-white shadow-sm"
-                  : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#FF6A00]"
+                  ? "bg-[#FF6A00] text-white shadow-xs"
+                  : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
               }`}
             >
               <Zap className="h-4 w-4 shrink-0" />
@@ -141,49 +148,24 @@ export function ServicesSection({
           </div>
         </div>
 
-        {/* Ozon PVZ Express Sync & Corporate Print Strip */}
-        <div className="mb-8 grid grid-cols-1 gap-3.5 lg:grid-cols-12">
-          <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-sky-200/90 bg-gradient-to-r from-sky-50/90 via-white to-amber-50/70 p-4 sm:px-5 shadow-xs">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0284C7] text-white shadow-xs">
-                <Package className="h-5 w-5" />
-              </div>
-              <div className="space-y-0.5">
-                <p className="text-sm font-extrabold text-[#0F172A]">
-                  Идёте в ПВЗ Ozon в ТРК «Галерея»?
-                </p>
-                <p className="text-xs sm:text-sm text-[#475569]">
-                  Закажите кружку, фото 10×15 или брелок онлайн и заберёте за 30 минут на -1 этаже без ожидания в зале!
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/delivery"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#0284C7]/30 bg-white px-4 py-2 text-xs font-bold text-[#0369A1] transition-colors hover:bg-sky-50"
-            >
-              <span>ПВЗ и самовывоз</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-            </Link>
-          </div>
+        {/* Lightweight Ozon PVZ Express & Corporate Utility Bar */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-[#E7E0D6]/70 py-3 text-xs sm:text-sm">
+          <Link
+            href="/delivery"
+            className="inline-flex min-h-[36px] items-center gap-2 font-semibold text-[#0369A1] transition-colors hover:text-[#E11D48]"
+          >
+            <Package className="h-4 w-4 shrink-0" />
+            <span>ПВЗ Ozon в ТРК «Галерея» — печать за 30 мин</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+          </Link>
 
           <Link
             href="/corporate"
-            className="lg:col-span-4 flex items-center justify-between gap-3 rounded-2xl border border-[#E7E0D6] bg-white p-4 sm:px-5 shadow-xs transition-colors hover:border-[#E11D48]"
+            className="inline-flex min-h-[36px] items-center gap-2 font-semibold text-[#0F172A] transition-colors hover:text-[#E11D48]"
           >
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-[#FF6A00]">
-                <Building2 className="h-5 w-5" />
-              </div>
-              <div className="space-y-0.5">
-                <p className="text-sm font-extrabold text-[#0F172A]">
-                  Школам и компаниям
-                </p>
-                <p className="text-xs text-[#64748B]">
-                  Тиражи от 10 шт. (−20%) и расчёт КП
-                </p>
-              </div>
-            </div>
-            <ArrowRight className="h-4 w-4 shrink-0 text-[#E11D48]" />
+            <Building2 className="h-4 w-4 shrink-0 text-[#FF6A00]" />
+            <span>Школам и компаниям: тиражи от 10 шт. (−20%)</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#E11D48]" />
           </Link>
         </div>
 
@@ -208,18 +190,39 @@ export function ServicesSection({
             </button>
           </div>
         ) : (
-          <div
-            key={`${activeCategory}-${onlyToday}`}
-            className="tab-content-enter mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {visibleServices.map((service) => (
-              <ServiceCard
-                key={service.id}
-                service={service}
-                onQuickCalculate={onSelectService}
-              />
-            ))}
-          </div>
+          <>
+            <div
+              key={`${activeCategory}-${onlyToday}-${showAll}`}
+              className="tab-content-enter mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {displayedServices.map((service) => (
+                <ServiceCard
+                  key={service.id}
+                  service={service}
+                  onQuickCalculate={onSelectService}
+                />
+              ))}
+            </div>
+
+            {hiddenServicesCount > 0 && (
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowAll(true)}
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-6 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+                >
+                  <span>Показать ещё {hiddenServicesCount} услуг</span>
+                </button>
+                <Link
+                  href="/services"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-[#E11D48] transition-colors hover:text-[#BE123C]"
+                >
+                  <span>Открыть все услуги</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>
