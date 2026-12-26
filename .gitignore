@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local sqlite runtime database files
+src/data/*.sqlite
+src/data/*.sqlite-wal
+src/data/*.sqlite-shm
+src/data/store-db.json
+src/data/storage/

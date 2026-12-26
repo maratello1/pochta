@@ -1,151 +1,99 @@
 ---
-version: "1.0"
-name: "Почта Радости — Red Postal Stamp & Tactile Gift Studio"
-description: "Design system for Почта Радости (Nalchik gift shop, anime/k-pop retail, and fast custom print studio). Balances tactile craft-paper warmth with bold postal-red stamp identity and high-legibility Russian ecommerce cards."
+name: Почта Радости — Design System Spec
+description: Single source of truth for warm editorial craft, tactile marketplace surfaces, self-hosted Cyrillic typography, Emil Kowalski motion physics, and strict anti-AI-slop guardrails.
 colors:
-  primary: "#E11D48"
-  primary-hover: "#BE123C"
-  brand-amber: "#FF6A00"
-  secondary: "#0F172A"
   surface: "#FAF7F2"
   surface-card: "#FFFFFF"
   surface-muted: "#F1ECE3"
   on-surface: "#0F172A"
-  on-dark: "#FFFFFF"
   muted: "#475569"
-  border: "#E2E8F0"
-  success: "#15803D"
-  warning: "#B45309"
-  danger: "#B91C1C"
+  border: "#E7E0D6"
+  primary: "#E11D48"
+  primary-hover: "#BE123C"
+  trust: "#0F766E"
+  amber: "#FF6A00"
 typography:
   headline-display:
     fontFamily: "Unbounded"
-    fontSize: "44px"
+    fontSize: "48px"
     fontWeight: 800
     lineHeight: 1.08
     letterSpacing: "-0.02em"
   headline-lg:
     fontFamily: "Unbounded"
     fontSize: "32px"
-    fontWeight: 700
+    fontWeight: 800
     lineHeight: 1.15
-    letterSpacing: "-0.015em"
-  headline-md:
-    fontFamily: "Unbounded"
-    fontSize: "22px"
-    fontWeight: 700
-    lineHeight: 1.25
-  brand-script:
-    fontFamily: "Marck Script"
-    fontSize: "28px"
-    fontWeight: 400
-    lineHeight: 1.1
-  body-lg:
-    fontFamily: "Golos Text"
-    fontSize: "18px"
-    fontWeight: 400
-    lineHeight: 1.55
   body-md:
     fontFamily: "Golos Text"
     fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.6
   body-sm:
     fontFamily: "Golos Text"
     fontSize: "14px"
     fontWeight: 500
-    lineHeight: 1.45
-  mono-price:
-    fontFamily: "JetBrains Mono"
-    fontSize: "20px"
-    fontWeight: 700
-    lineHeight: 1.2
+    fontFeature: "tnum"
 rounded:
-  none: "0px"
   sm: "8px"
-  md: "14px"
-  lg: "20px"
-  xl: "28px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
   full: "9999px"
 spacing:
-  xs: "6px"
-  sm: "12px"
-  md: "20px"
-  lg: "32px"
-  xl: "56px"
-  section: "80px"
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "48px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-dark}"
-    rounded: "{rounded.md}"
-    padding: "14px"
-    height: "48px"
-  button-primary-hover:
-    backgroundColor: "{colors.primary-hover}"
-  button-amber:
-    backgroundColor: "{colors.brand-amber}"
-    textColor: "{colors.on-dark}"
-    rounded: "{rounded.md}"
-    height: "48px"
-  card-service:
-    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.surface-card}"
     rounded: "{rounded.lg}"
-    padding: "20px"
-  stamp-badge:
+    padding: "12px"
+  card-editorial:
     backgroundColor: "{colors.surface-card}"
-    textColor: "{colors.primary}"
-    rounded: "{rounded.full}"
-    padding: "8px"
+    rounded: "{rounded.xl}"
+    padding: "20px"
 ---
 
-# Почта Радости — Design Specification
+# Почта Радости — Design System Spec
 
 ## Overview
-Visual design contract for the web storefront, interactive print calculator, and persistent `/admin` CMS of **«Почта Радости»** (Nalchik, Kirova 1D, TRK Galereya, floor -1). The brand blends an established local gift/anime landmark (active since 2010) with fast custom printing ("кружки от 30 минут, текстиль за 1 день"). The visual aesthetic evokes a tactile postal dispatch studio: warm craft-paper surfaces (`#FAF7F2`), crisp ceramic-white product cards (`#FFFFFF`), a recognizable red postal stamp (`#E11D48`) paired with a handwritten accent (`Marck Script`), and energetic amber callouts (`#FF6A00`) for urgent turnaround times and wholesale discounts.
+Студия фотопечати и магазин подарков в Нальчике (ТРК «Галерея», -1 этаж). Визуальный язык объединяет тактильную тёплую открыточную эстетику (`#FAF7F2` бумага, диагональная почтовая марка `.postal-airmail-border`) с чёткой, честной архитектурой современного маркетплейса: быстрая навигация, прозрачные цены без звёздочек и реальные студийные фотографии без «нейросетевого» неона.
 
 ## Colors
-- **Primary (`#E11D48`)**: Signature red from the «ПОЧТА Радости» stamp logo in Telegram, TikTok, and VK. Drives main CTAs, active tabs, and brand seals.
-- **Primary Hover (`#BE123C`)**: High-contrast hover and pressed state for primary red buttons.
-- **Brand Amber (`#FF6A00`)**: Reserved for urgency indicators («От 30 минут», «Опт -20%», «В наличии») and highlight pills.
-- **Secondary (`#0F172A`)**: Deep slate ink for typography, top promo bar, navigation headers, and high-contrast overlays.
-- **Surface (`#FAF7F2`)**: Warm archival postcard paper foundation that sets «Почта Радости» apart from cold generic SaaS templates.
-- **Surface Card (`#FFFFFF`)**: Crisp white card surface for printable merchandise (mugs, t-shirts, frames) with subtle hairline borders (`#E2E8F0`).
-- **Muted (`#475569`)**: Secondary copy, metadata, and helper captions maintaining WCAG AA (`>= 4.5:1`) contrast on `#FFFFFF` and `#FAF7F2`.
+- **Surface (`#FAF7F2`) / Card (`#FFFFFF`) / Muted (`#F1ECE3`)**: тёплая бумажная база, исключающая стерильный корпоративный белый или неоновый тёмный шаблон.
+- **Primary (`#E11D48` / Hover `#BE123C`)**: ключевой акцент действий (CTA, «В корзину», расчёт тиража, скидки).
+- **Trust (`#0F766E`)**: подтверждение наличия на складе в ТРК «Галерея», бонусная карта, безопасная 152-ФЗ верификация и подтверждённая покупка.
+- **Amber (`#FF6A00`)**: оперативный акцент срочности/уведомлений (экспресс-готовность, лист ожидания, рейтинги).
+- **Text (`#0F172A` / Muted `#475569`) & Hairline Borders (`#E7E0D6`)**: высокий контраст WCAG AA на светлом фоне и при включённом режиме ГОСТ Р 52872-2019 (`[data-a11y="true"]`).
 
 ## Typography
-- **Display & Headings (`Unbounded`)**: Geometric Cyrillic-native display face for clear section anchors and hero hierarchy without generic stretched sans defaults.
-- **Brand Handwriting (`Marck Script`)**: Exclusively used for the «Радости» wordmark inside the postal seal/logo and commemorative preview mockups—never for body copy or UI labels.
-- **UI & Body (`Golos Text`)**: Clean modern Russian UI sans-serif engineered for dense product specs, tabs, forms, and admin tables.
-- **Prices & Turnaround (`JetBrains Mono`, `tabular-nums`)**: Monospaced numeric rhythm for exact ₽ pricing (`300 ₽`, `400 ₽`, `1 500 ₽`), frame sizes (`А5`, `А4`, `10×15`), and order codes.
+- **Strict 2-Font System (100% Self-Hosted Next Font Compilation)**: `Unbounded` (акцидентные заголовки и логотип) и `Golos Text` с `font-variant-numeric: tabular-nums` (основной текст, формы, цены в ₽, ID заказов, бонусы, остатки). Третий/четвёртый веб-шрифты (`Marck Script`, `JetBrains Mono`) удалены по правилам `google-gemini/demolab` (`gemini-frontend-design`).
+- **Zero External CDN Leakage**: никаких `<link>` к `fonts.googleapis.com` или `fonts.gstatic.com`, подтверждено строгим `font-src 'self'` в Content-Security-Policy (соответствие требованиям 152-ФЗ о локализации и непередаче IP-адресов).
 
 ## Layout
-- Max content width `1280px` (`max-w-7xl`) with responsive horizontal padding (`px-4 sm:px-6 lg:px-8`).
-- Single sticky header (`Header`) keeping primary anchor navigation, working hours (`10:00–21:00`), phone/WhatsApp CTA, and quick `/admin` link accessible on desktop and via clean mobile menu/drawer on viewports down to `375px`.
-- Zero horizontal overflow at all widths (`overflow-x-hidden` guard only as backup—grid and flex containers must wrap naturally).
-- All clickable controls, category filter pills, form inputs, and icon buttons enforce `min-h-[44px]` and `min-w-[44px]` tap targets.
+- Контейнер витрины: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` с поддержкой мобильных вьюпортов `375px–430px` (`0px` горизонтального скролла).
+- Интерактивные цели: минимум `44×44px` (`min-h-[44px]`), модальные окна и шторки используют `100dvh` и `env(safe-area-inset-bottom)`.
+- Раздел секций главной страницы управляется из `/admin` («Структура сайта») без потери отступов и единой сетки `grid` (вместо хрупких flex-расчётов).
 
 ## Elevation & Depth
-- Cards rely primarily on crisp `1px` structural borders (`#E2E8F0`) and subtle tactile lift (`shadow-sm` to `shadow-md`) rather than heavy drop-shadows or blurry glassmorphism.
-- Postal airmail accents use disciplined CSS striped borders (`#E11D48` / `#FFFFFF` / `#1D4ED8`) strictly on postal parcel containers (order dispatch summary & contact card)—never plastered across unrelated sections.
-- Dark modal/lightbox overlays use `bg-slate-950/85` with guaranteed `>= 7:1` contrast for controls and captions.
+- Приоритет отдаётся тонким рамкам (`border border-[#E7E0D6]` или `divide-y divide-[#E7E0D6]`), лёгким тёплым теням `shadow-xs` / `shadow-sm` и тёмным градиентным подложкам (`from-black/80 via-black/20 to-transparent`) поверх фотографий — никогда без чисто-чёрных тяжёлых теней или фиолетового неонового свечения.
 
 ## Shapes
-- Outer showcase containers: `20px–28px` (`rounded-2xl` / `rounded-3xl`).
-- Interactive service/product cards: `16px–20px` (`rounded-2xl`).
-- Buttons, inputs, and tags: `10px–14px` (`rounded-xl`) to distinguish interactive affordances from cards.
-- Signature circular stamp logo (`rounded-full`) mirrors the shop's real avatar badge.
+- Согласованная шкала скруглений: пилюли статуса (`rounded-full`), поля ввода и малые кнопки (`rounded-xl`), карточки каталога (`rounded-2xl`), крупные блоки/секции/модалки (`rounded-3xl`).
 
-## Components
-- **Interactive Hero Showcase**: Live 4-item print studio preview switcher (Wooden-handle Mug, Collage Pillow, Metallic A5 Diploma, Custom T-Shirt) toggling between *Из наличия* and *На заказ* with live ₽ prices.
-- **Service Filter & Catalog Grid**: Full-title cards (zero truncation) displaying both *Из наличия* and *На заказ* prices, production time, specs table, and direct *Рассчитать и заказать* action scrolling cleanly into the order builder.
-- **Live Order Calculator & Print Previewer**: Real-time pricing engine applying the store's configurable `-20%` wholesale discount at `>= 10` mugs, live inscription preview directly rendered on SVG/visual item mockups (mug, diploma, pillow, t-shirt, license plate), 152-FZ consent checkbox, honeypot anti-spam field, `/api/orders` persistence, and prefilled WhatsApp / Telegram dispatch links.
-- **Portfolio Gallery + Modal Lightbox**: Filterable showcase with authentic store photography, source platform attribution (`Telegram Услуги`, `TikTok`, `YouTube Shorts`, `VK Клипы`, `Яндекс Карты`), Escape/backdrop close, and *Заказать похожий* shortcut.
-- **Persistent `/admin` Workspace**: Single-click demo sign-in (`pochta2026`), CRUD management for Services/Pricing, Portfolio, Retail Inventory status, Order Leads workflow (`new` → `printing` → `ready` → `done`), Store Settings / Promo Banner editor, JSON export for WordPress migration, and reset-to-defaults action.
+## Components & Open UI References
+- **Anti-Slop Section Rhythm (`google-gemini/demolab` / `gemini-frontend-design`)**: секции открываются сразу с `<h1>`/`<h2>` без декоративных eyebrow-капсул, без нумерации `01`–`06` и без нижней плашки характеристик в hero; вёрстка использует `border` / `divide-y`, типографическую иерархию и чистый текст без лишних длинных тире.
+- **SlidingTabs (`src/components/SlidingTabs.tsx`, `21ar/open-ui` Ref `1382587954`)**: сегментированный переключатель с GPU-индикатором (`transform: translate3d` + `width`), навигацией стрелками (`ArrowLeft`/`ArrowRight`/`Home`/`End`), уважением `prefers-reduced-motion` и высококонтрастной поддержкой ГОСТ Р 52872-2019. Применён в `HeroSection`, `GiftFinderSection` и `CartDrawer`.
+- **Add-to-Cart Thumbnail Spring Toast (`CartDrawer.tsx`, `21ar/open-ui` Refs `1661625660`, `1564132383`)**: пружинное уведомление `.toast-spring-enter` с миниатюрой товара `40×40px`, кнопками «Корзина» и «Оформить», плюс пульсация счётчика `.badge-pop` в шапке.
+- **Editorial Categorized FAQ Directory (`StudioFaqDirectory.tsx`)**: чистый список `divide-y` с текстовой категорией, плавным grid-аккордеоном и `FAQPage` JSON-LD.
+- **Tactile Motion Primitives (`globals.css`)**: `--ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`, тактильное нажатие `scale(0.975)` на `:active`, плавный вход контента вкладок `.tab-content-enter`, уважение `@media (prefers-reduced-motion: reduce)`.
+- **152-FZ Separate Consent Architecture**: каждая публичная форма (`/checkout`, калькулятор, «Купить в 1 клик», лист ожидания, отзывы/Q&A, корпоративный портал) ведёт на самостоятельный документ [/consent](file:///d:/Desktop/pochta/src/app/consent/page.tsx) и [/privacy](file:///d:/Desktop/pochta/src/app/privacy/page.tsx), а аналитика уважает отзыв согласия в `pochta_cookie_consent_v1`.
 
 ## Do's and Don'ts
-- **Do** keep every heading, card title, spec label, and badge readable in full (`whitespace-normal`, `flex-wrap`) — NEVER apply `truncate` or naive `.split(' ')[0]` slicing.
-- **Do** always preserve `shortLabel` fields in structured objects when compact tabs or tags need concise wording.
-- **Do** ensure white text appears ONLY on verified dark surfaces (`#0F172A`, `#BE123C`, `#E11D48` with `>= 4.5:1` / bold large text compliance).
-- **Do** enforce `min-h-[44px]` interactive tap targets on both Desktop (`1440×900`) and Mobile (`390×844`).
-- **Don't** invent placeholder addresses, fake metrics, or mock reviews — use verified data from `src/data/initial-data.ts`.
+- **Do** использовать явные GPU-дружественные CSS-свойства (`transition-colors`, `transition-transform`) и кривые `--ease-out-expo`.
+- **Don't** использовать `transition: all`, фиолетово-индиговые AI-градиенты (`purple-*`/`indigo-*`), эмодзи-шум в заголовках UI или внешние шрифты Google Fonts.
+- **Don't** нарушать режим доступности ГОСТ (`[data-a11y="true"]`): все новые блоки обязаны оставаться читаемыми в высококонтрастных темах (`bw`, `wb`, `blue`, `beige`, `brown`).

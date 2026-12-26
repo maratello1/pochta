@@ -1,26 +1,604 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #e11d48;
+  --color-primary-hover: #be123c;
+  --color-amber: #ff6a00;
+  --color-secondary: #0f172a;
+  --color-surface: #faf7f2;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f1ece3;
+  --color-on-surface: #0f172a;
+  --color-muted: #475569;
+  --color-border: #e2e8f0;
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-quint: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-surface);
+  --color-foreground: var(--color-on-surface);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-brand-amber: var(--color-amber);
+  --color-secondary: var(--color-secondary);
+  --font-sans: var(--font-golos-text), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-script: var(--font-unbounded), system-ui, sans-serif;
+  --font-mono: var(--font-golos-text), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-golos-text), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-unbounded), system-ui, sans-serif;
+}
+
+.font-script {
+  font-family: var(--font-unbounded), system-ui, sans-serif;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-golos-text), system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile postal airmail stripe strictly reserved for parcel & dispatch cards */
+.postal-airmail-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #e11d48 0px,
+    #e11d48 12px,
+    #ffffff 12px,
+    #ffffff 20px,
+    #1d4ed8 20px,
+    #1d4ed8 32px,
+    #ffffff 32px,
+    #ffffff 40px
+  );
+}
+
+/* Subtle paper dot pattern for studio surfaces */
+.studio-paper-grid {
+  background-color: #faf7f2;
+  background-image: radial-gradient(#d6cfc2 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Standard BVI-style Accessibility Mode (GOST R 52872-2019) */
+html[data-a11y="true"] {
+  --a11y-bg: #ffffff;
+  --a11y-card: #f8fafc;
+  --a11y-fg: #0f172a;
+  --a11y-border: #64748b;
+  --a11y-btn-bg: #0f172a;
+  --a11y-btn-fg: #ffffff;
+  font-size: 108% !important;
+}
+
+html[data-a11y="true"][data-a11y-scheme="bw"] {
+  --a11y-bg: #ffffff;
+  --a11y-card: #f8fafc;
+  --a11y-fg: #0f172a;
+  --a11y-border: #64748b;
+  --a11y-btn-bg: #0f172a;
+  --a11y-btn-fg: #ffffff;
+}
+
+html[data-a11y="true"][data-a11y-scheme="wb"] {
+  --a11y-bg: #09090b;
+  --a11y-card: #18181b;
+  --a11y-fg: #fafafa;
+  --a11y-border: #71717a;
+  --a11y-btn-bg: #fafafa;
+  --a11y-btn-fg: #09090b;
+}
+
+html[data-a11y="true"][data-a11y-scheme="blue"] {
+  --a11y-bg: #9dd1ff;
+  --a11y-card: #b8dfff;
+  --a11y-fg: #063462;
+  --a11y-border: #063462;
+  --a11y-btn-bg: #063462;
+  --a11y-btn-fg: #9dd1ff;
+}
+
+html[data-a11y="true"][data-a11y-scheme="beige"] {
+  --a11y-bg: #f7f3d6;
+  --a11y-card: #efe9be;
+  --a11y-fg: #4d4b43;
+  --a11y-border: #4d4b43;
+  --a11y-btn-bg: #4d4b43;
+  --a11y-btn-fg: #f7f3d6;
+}
+
+html[data-a11y="true"][data-a11y-scheme="brown"] {
+  --a11y-bg: #3b2716;
+  --a11y-card: #2b1c0f;
+  --a11y-fg: #a9e44d;
+  --a11y-border: #a9e44d;
+  --a11y-btn-bg: #a9e44d;
+  --a11y-btn-fg: #3b2716;
+}
+
+html[data-a11y="true"][data-a11y-size="normal"] {
+  font-size: 100% !important;
+}
+
+html[data-a11y="true"][data-a11y-size="lg"] {
+  font-size: 108% !important;
+}
+
+html[data-a11y="true"][data-a11y-size="xl"] {
+  font-size: 116% !important;
+}
+
+/* Keep the top BVI control bar stable and header nav row compact at A+/A++ */
+html[data-a11y="true"] [data-a11y-toolbar="true"],
+html[data-a11y="true"] [data-a11y-toolbar="true"] * {
+  font-family: var(--font-golos-text), system-ui, -apple-system, sans-serif !important;
+  font-size: 13px !important;
+  letter-spacing: normal !important;
+  line-height: 1.25 !important;
+}
+
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) {
+  font-size: 14px !important;
+}
+
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) > div {
+  gap: 8px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) nav {
+  gap: 2px !important;
+}
+
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) nav a {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  font-size: 14px !important;
+}
+
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) a[class*="bg-[#E11D48]"] {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  font-size: 14px !important;
+}
+
+/* Page surfaces */
+html[data-a11y="true"],
+html[data-a11y="true"] body,
+html[data-a11y="true"] main,
+html[data-a11y="true"] footer,
+html[data-a11y="true"] section,
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]),
+html[data-a11y="true"] .studio-paper-grid {
+  background-color: var(--a11y-bg) !important;
+  background-image: none !important;
+  color: var(--a11y-fg) !important;
+  border-color: var(--a11y-border) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Brand stamp emblem stays crisp in dark GOST BVI schemes */
+html[data-a11y="true"] [data-brand-stamp="true"],
+html[data-a11y="true"] [data-brand-stamp="true"] > div {
+  background-color: var(--a11y-card) !important;
+  background-image: none !important;
+  border-color: var(--a11y-border) !important;
+  box-shadow: none !important;
+}
+
+/* Cookie consent banner, floating cart toast & mobile sticky PDP action bar in GOST BVI schemes */
+html[data-a11y="true"] [data-cookie-banner="true"] > div,
+html[data-a11y="true"] [data-cookie-banner="true"] label,
+html[data-a11y="true"] [data-cookie-banner="true"] div[class*="bg-rose-50"],
+html[data-a11y="true"] [data-cart-toast="true"],
+html[data-a11y="true"] [data-mobile-pdp-bar="true"] {
+  background-color: var(--a11y-card) !important;
+  color: var(--a11y-fg) !important;
+  border-color: var(--a11y-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-a11y="true"] [data-cookie-banner="true"] :is(h2, p, span, strong, a, svg),
+html[data-a11y="true"] [data-cart-toast="true"] :is(div, span, svg),
+html[data-a11y="true"] [data-mobile-pdp-bar="true"] :is(div, p, span, strong, svg) {
+  color: var(--a11y-fg) !important;
+}
+
+html[data-a11y="true"] [data-cookie-banner="true"] button,
+html[data-a11y="true"] [data-cart-toast="true"] button,
+html[data-a11y="true"] [data-mobile-pdp-bar="true"] button {
+  background-color: var(--a11y-bg) !important;
+  color: var(--a11y-fg) !important;
+  border: 1px solid var(--a11y-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-a11y="true"] [data-cart-toast="true"] a[class*="bg-[#E11D48]"],
+html[data-a11y="true"] [data-cookie-banner="true"] button[class*="bg-[#E11D48]"],
+html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#E11D48]"],
+html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#0F172A]"],
+html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#0F766E]"] {
+  background-color: var(--a11y-btn-bg) !important;
+  color: var(--a11y-btn-fg) !important;
+  border: 1px solid var(--a11y-border) !important;
+}
+
+html[data-a11y="true"] [data-cart-toast="true"] a[class*="bg-[#E11D48]"] *,
+html[data-a11y="true"] [data-cookie-banner="true"] button[class*="bg-[#E11D48]"] *,
+html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#E11D48]"] *,
+html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#0F172A]"] *,
+html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#0F766E]"] * {
+  background-color: transparent !important;
+  color: var(--a11y-btn-fg) !important;
+}
+
+/* Card & container surfaces inside page sections (without expensive multi-wildcard scans) */
+html[data-a11y="true"] main :is(article, aside, form, blockquote, dl),
+html[data-a11y="true"] footer aside,
+html[data-a11y="true"] :is(main, footer) :is(.rounded-xl, .rounded-2xl, .rounded-3xl, [class*="rounded-["], .postal-airmail-border),
+html[data-a11y="true"] footer > div > div {
+  background-color: var(--a11y-card) !important;
+  background-image: none !important;
+  color: var(--a11y-fg) !important;
+  border-color: var(--a11y-border) !important;
+  box-shadow: none !important;
+}
+
+/* Ensure media aspect boxes never expose pale cream fills when images are disabled */
+html[data-a11y="true"][data-a11y-images="none"] main [class*="aspect-"] {
+  background-color: var(--a11y-card) !important;
+  border-bottom: 1px solid var(--a11y-border) !important;
+}
+
+/* Keep full-frame image overlay scrims transparent so product photos stay visible */
+html[data-a11y="true"] main .inset-0 {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* High-contrast caption strip at bottom edge of photo cards */
+html[data-a11y="true"] main .inset-x-0.bottom-0 {
+  background-color: var(--a11y-card) !important;
+  border-top: 1px solid var(--a11y-border) !important;
+}
+
+/* Page typography */
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) :is(div, h1, h2, p, span, a),
+html[data-a11y="true"] main :is(div, h1, h2, h3, h4, h5, h6, p, span, a, label, strong, em, small, dt, dd, li, blockquote, time, code),
+html[data-a11y="true"] footer :is(div, h1, h2, h3, p, span, a, small, dt, dd, li) {
+  color: var(--a11y-fg) !important;
+}
+
+/* Strip tinted backgrounds from inline pill badges inside page content */
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) span,
+html[data-a11y="true"] main :is(span, mark, code),
+html[data-a11y="true"] footer span {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: var(--a11y-border) !important;
+}
+
+/* Give floating photo badges solid scheme-matched pills so they stay readable over photos & in no-image mode */
+html[data-a11y="true"] main [class*="aspect-"] span[class*="rounded-full"] {
+  background-color: var(--a11y-card) !important;
+  color: var(--a11y-fg) !important;
+  border: 1px solid var(--a11y-border) !important;
+}
+
+/* Underlined prose links without boxy borders */
+html[data-a11y="true"] :is(main, footer) a:not([class*="bg-"]):not([class*="border"]) {
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+}
+
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) nav a {
+  background-color: transparent !important;
+  color: var(--a11y-fg) !important;
+}
+
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) nav a[class*="bg-white"] {
+  background-color: var(--a11y-card) !important;
+  border: 1px solid var(--a11y-border) !important;
+}
+
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) nav a:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+}
+
+/* Inputs & secondary buttons inside page content (excluding top BVI toolbar) */
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) :where(button, a[class*="border"]),
+html[data-a11y="true"] main :where(button, select, textarea, input:not([type="checkbox"]):not([type="radio"])),
+html[data-a11y="true"] :where(main, footer) a[class*="border"] {
+  background-color: var(--a11y-bg) !important;
+  background-image: none !important;
+  color: var(--a11y-fg) !important;
+  border: 1px solid var(--a11y-border) !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+html[data-a11y="true"] main :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--a11y-fg);
+  border: 1px solid var(--a11y-border) !important;
+}
+
+/* Primary CTAs & active filter/toggle buttons inside page content */
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) :is(a[class*="bg-[#E11D48]"], button[aria-pressed="true"], button[aria-label*="Корзина"]),
+html[data-a11y="true"] main :is(a[class*="bg-[#E11D48]"], a[class*="bg-[#0F172A]"], button[aria-pressed="true"], button[type="submit"], button[class*="bg-[#E11D48]"], button[class*="bg-[#0F172A]"], button[class*="bg-[#0F766E]"]) {
+  background-color: var(--a11y-btn-bg) !important;
+  color: var(--a11y-btn-fg) !important;
+  border: 1px solid var(--a11y-border) !important;
+  text-decoration: none !important;
+}
+
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) :is(a[class*="bg-[#E11D48]"], button[aria-pressed="true"], button[aria-label*="Корзина"]) *,
+html[data-a11y="true"] main :is(a[class*="bg-[#E11D48]"], a[class*="bg-[#0F172A]"], button[aria-pressed="true"], button[type="submit"], button[class*="bg-[#E11D48]"], button[class*="bg-[#0F172A]"], button[class*="bg-[#0F766E]"]) * {
+  background-color: transparent !important;
+  color: var(--a11y-btn-fg) !important;
+}
+
+html[data-a11y="true"] :is(main, footer) svg,
+html[data-a11y="true"] header > div:not([data-a11y-toolbar="true"]) svg {
+  color: currentColor !important;
+}
+
+html[data-a11y="true"] :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--a11y-fg) !important;
+  outline-offset: 2px !important;
+}
+
+/* Inherited font family override (avoids heavy * universal selector traversal across SVG trees) */
+html[data-a11y="true"][data-a11y-font="sans"] body,
+html[data-a11y="true"][data-a11y-font="sans"] :is(.font-display, .font-script, .font-mono-num, button, input, select, textarea) {
+  font-family: var(--font-golos-text), Arial, Helvetica, sans-serif !important;
+}
+
+html[data-a11y="true"][data-a11y-font="serif"] body,
+html[data-a11y="true"][data-a11y-font="serif"] :is(.font-display, .font-script, .font-mono-num, button, input, select, textarea) {
+  font-family: Georgia, "Times New Roman", Times, serif !important;
+}
+
+/* Comfortable spacing only on readable prose (never distorting headings/nav/buttons) */
+html[data-a11y="true"][data-a11y-spacing="normal"] main p,
+html[data-a11y="true"][data-a11y-spacing="normal"] main li,
+html[data-a11y="true"][data-a11y-spacing="normal"] main dd,
+html[data-a11y="true"][data-a11y-spacing="normal"] main blockquote,
+html[data-a11y="true"][data-a11y-spacing="normal"] article p,
+html[data-a11y="true"][data-a11y-spacing="normal"] article li {
+  line-height: 1.55 !important;
+}
+
+html[data-a11y="true"][data-a11y-spacing="md"] main p,
+html[data-a11y="true"][data-a11y-spacing="md"] main li,
+html[data-a11y="true"][data-a11y-spacing="md"] main dd,
+html[data-a11y="true"][data-a11y-spacing="md"] main blockquote,
+html[data-a11y="true"][data-a11y-spacing="md"] article p,
+html[data-a11y="true"][data-a11y-spacing="md"] article li {
+  letter-spacing: 0.04em !important;
+  line-height: 1.7 !important;
+}
+
+html[data-a11y="true"][data-a11y-spacing="lg"] main p,
+html[data-a11y="true"][data-a11y-spacing="lg"] main li,
+html[data-a11y="true"][data-a11y-spacing="lg"] main dd,
+html[data-a11y="true"][data-a11y-spacing="lg"] main blockquote,
+html[data-a11y="true"][data-a11y-spacing="lg"] article p,
+html[data-a11y="true"][data-a11y-spacing="lg"] article li {
+  letter-spacing: 0.08em !important;
+  line-height: 1.9 !important;
+}
+
+html[data-a11y="true"][data-a11y-images="grayscale"] img {
+  filter: grayscale(100%) contrast(115%) !important;
+}
+
+html[data-a11y="true"][data-a11y-images="none"] img {
+  display: none !important;
+}
+
+/* Mockup customizer typography & explicit ink color inheritance inside SVG foreignObject */
+[data-mockup-font="display"] svg foreignObject div > span:last-child {
+  font-family: var(--font-unbounded), system-ui, sans-serif !important;
+  font-size: 11px !important;
+}
+
+[data-mockup-font="script"] svg foreignObject div > span:last-child {
+  font-family: "Segoe Script", Georgia, cursive !important;
+  font-size: 15px !important;
+  line-height: 1.15 !important;
+}
+
+[data-mockup-ink-active="true"] svg foreignObject div > span:last-child {
+  color: var(--mockup-ink) !important;
+}
+
+/* Ensure SlidingTabs remains high-contrast in all GOST BVI schemes */
+html[data-a11y="true"] [role="tablist"] {
+  background-color: var(--a11y-card) !important;
+  border-color: var(--a11y-border) !important;
+}
+
+html[data-a11y="true"] [data-sliding-indicator="true"] {
+  background-color: var(--a11y-btn-bg) !important;
+  transition: none !important;
+}
+
+html[data-a11y="true"] [role="tablist"] button[role="tab"] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: var(--a11y-fg) !important;
+}
+
+html[data-a11y="true"] [role="tablist"] button[role="tab"][aria-selected="true"] {
+  background-color: var(--a11y-btn-bg) !important;
+  color: var(--a11y-btn-fg) !important;
+}
+
+html[data-a11y="true"] [role="tablist"] button[role="tab"][aria-selected="true"] * {
+  color: var(--a11y-btn-fg) !important;
+}
+
+/* Smooth FAQ grid accordion & open-ui tactile motion primitives */
+.faq-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-out-expo);
+}
+
+.faq-accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes drawerEnter {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes tabContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastSpringEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.modal-enter {
+  animation: modalEnter 220ms var(--ease-out-expo) both;
+}
+
+.drawer-enter {
+  animation: drawerEnter 280ms var(--ease-drawer) both;
+}
+
+.tab-content-enter {
+  animation: tabContentEnter 180ms var(--ease-out-expo) both;
+}
+
+.toast-spring-enter {
+  animation: toastSpringEnter 320ms var(--ease-out-expo) both;
+}
+
+.badge-pop {
+  animation: badgePop 240ms var(--ease-out-expo) both;
+}
+
+button:not(:disabled) {
+  transition:
+    transform 150ms var(--ease-out-expo),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-accordion-content,
+  .modal-enter,
+  .drawer-enter,
+  .tab-content-enter,
+  .toast-spring-enter,
+  .badge-pop,
+  [data-sliding-indicator="true"],
+  button:not(:disabled) {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  button:not(:disabled):active {
+    transform: none !important;
+  }
+}
+
+/* Studio workshop ticket print styles for /admin order sheet printing */
+.print-only-ticket {
+  display: none;
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body.printing-workshop-ticket > *:not(#workshop-print-portal),
+  body.printing-corporate-kp > *:not(#corporate-kp-portal) {
+    display: none !important;
+  }
+
+  .print-only-ticket {
+    display: block !important;
+  }
 }
