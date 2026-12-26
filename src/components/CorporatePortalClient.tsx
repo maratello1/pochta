@@ -396,11 +396,11 @@ export function CorporatePortalClient({
             </span>
           </div>
 
-          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#111318]">
             Брендированный мерч, кружки и дипломы для компаний, классов и команд
           </h1>
 
-          <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#475569]">
+          <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#525866]">
             Изготавливаем кружки с логотипом, именные футболки и шопперы,
             металлические дипломы и наборы подарков на выпускные, турниры и
             корпоративы в Нальчике и по КБР. Работаем по карте, QR/СБП или с
@@ -413,10 +413,10 @@ export function CorporatePortalClient({
                 <GraduationCap className="h-4 w-4" />
                 <span>Школам и вузам</span>
               </div>
-              <p className="text-sm font-bold text-[#0F172A]">
+              <p className="text-sm font-bold text-[#111318]">
                 10–29 шт.: автоматическая скидка −{settings.discountPercent}%
               </p>
-              <p className="text-xs text-[#475569]">
+              <p className="text-xs text-[#525866]">
                 Наборы на выпускной, 1 сентября, день учителя и олимпиады.
               </p>
             </div>
@@ -426,10 +426,10 @@ export function CorporatePortalClient({
                 <Sparkles className="h-4 w-4" />
                 <span>Спортивным клубам и компаниям</span>
               </div>
-              <p className="text-sm font-bold text-[#0F172A]">
+              <p className="text-sm font-bold text-[#111318]">
                 30–49 шт.: приоритетный слот печати и проверка макета
               </p>
-              <p className="text-xs text-[#475569]">
+              <p className="text-xs text-[#525866]">
                 Поможем бесплатно адаптировать логотип, номера игроков и ФИО.
               </p>
             </div>
@@ -439,10 +439,10 @@ export function CorporatePortalClient({
                 <FileSpreadsheet className="h-4 w-4" />
                 <span>Крупным заказчикам 50+ шт.</span>
               </div>
-              <p className="text-sm font-bold text-[#0F172A]">
+              <p className="text-sm font-bold text-[#111318]">
                 Счёт для юрлиц, закрывающие документы и персональное КП
               </p>
-              <p className="text-xs text-[#475569]">
+              <p className="text-xs text-[#525866]">
                 Отправка партий по Нальчику, КБР и через СДЭК/ПВЗ Ozon.
               </p>
             </div>
@@ -459,10 +459,10 @@ export function CorporatePortalClient({
                     <span className="font-mono-num text-xs font-bold uppercase tracking-wider text-[#0F766E]">
                       Корпоративная заявка принята · {createdOrder.id}
                     </span>
-                    <h2 className="mt-1 font-display text-2xl font-extrabold text-[#0F172A]">
+                    <h2 className="mt-1 font-display text-2xl font-extrabold text-[#111318]">
                       Спасибо, {createdOrder.customerName}!
                     </h2>
-                    <p className="mt-1 text-sm text-[#475569]">
+                    <p className="mt-1 text-sm text-[#525866]">
                       Запрос передан мастеру студии. Вы можете сразу отправить
                       логотип или список участников в WhatsApp / Telegram или
                       распечатать КП справа.
@@ -494,14 +494,14 @@ export function CorporatePortalClient({
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href={`/orders?id=${encodeURIComponent(createdOrder.id)}`}
-                    className="inline-flex min-h-[44px] items-center rounded-xl bg-[#0F172A] px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#E11D48]"
+                    className="inline-flex min-h-[44px] items-center rounded-xl bg-[#111318] px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#E11D48]"
                   >
                     Отследить заявку →
                   </Link>
                   <button
                     type="button"
                     onClick={() => setCreatedOrder(null)}
-                    className="inline-flex min-h-[44px] items-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-2 text-xs sm:text-sm font-bold text-[#0F172A]"
+                    className="inline-flex min-h-[44px] items-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-4 py-2 text-xs sm:text-sm font-bold text-[#111318]"
                   >
                     Рассчитать ещё один тираж
                   </button>
@@ -510,16 +510,16 @@ export function CorporatePortalClient({
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-8 shadow-sm space-y-5"
+                className="rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-8 shadow-sm space-y-5"
               >
-                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
                   1. Параметры оптового тиража
                 </h2>
 
                 <div>
                   <label
                     htmlFor="corp-service"
-                    className="mb-1.5 block text-sm font-bold text-[#0F172A]"
+                    className="mb-1.5 block text-sm font-bold text-[#111318]"
                   >
                     Изделие для брендирования
                   </label>
@@ -527,7 +527,7 @@ export function CorporatePortalClient({
                     id="corp-service"
                     value={selectedService?.id ?? ""}
                     onChange={(e) => setSelectedServiceId(e.target.value)}
-                    className="min-h-[46px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                    className="min-h-[46px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#111318] focus:border-[#E11D48] focus:bg-white focus:outline-none"
                   >
                     {wholesaleServices.map((srv) => (
                       <option key={srv.id} value={srv.id}>
@@ -540,7 +540,7 @@ export function CorporatePortalClient({
                 {selectedService?.variants &&
                   selectedService.variants.length > 0 && (
                     <div>
-                      <span className="mb-1.5 block text-sm font-bold text-[#0F172A]">
+                      <span className="mb-1.5 block text-sm font-bold text-[#111318]">
                         Вариант исполнения
                       </span>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -560,7 +560,7 @@ export function CorporatePortalClient({
                               className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-colors ${
                                 selected
                                   ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                                  : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A]"
+                                  : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318]"
                               }`}
                             >
                               <span>{variant.label}</span>
@@ -577,7 +577,7 @@ export function CorporatePortalClient({
                 <div className="space-y-2">
                   <label
                     htmlFor="corp-qty"
-                    className="block text-sm font-bold text-[#0F172A]"
+                    className="block text-sm font-bold text-[#111318]"
                   >
                     Тираж (штук): от 10 шт. скидка −{settings.discountPercent}%
                   </label>
@@ -589,8 +589,8 @@ export function CorporatePortalClient({
                         onClick={() => setQuantity(preset)}
                         className={`min-h-[44px] rounded-xl border px-3.5 text-xs sm:text-sm font-bold transition-colors ${
                           quantity === preset
-                            ? "border-[#0F172A] bg-[#0F172A] text-white"
-                            : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]"
+                            ? "border-[#111318] bg-[#111318] text-white"
+                            : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]"
                         }`}
                       >
                         {preset} шт.
@@ -611,7 +611,7 @@ export function CorporatePortalClient({
                         );
                       }}
                       aria-label="Своё количество"
-                      className="min-h-[44px] w-24 rounded-xl border border-[#E7E0D6] bg-white px-3 text-center font-mono-num text-sm font-extrabold text-[#0F172A]"
+                      className="min-h-[44px] w-24 rounded-xl border border-[#E4E7EC] bg-white px-3 text-center font-mono-num text-sm font-extrabold text-[#111318]"
                     />
                     <button
                       type="button"
@@ -628,7 +628,7 @@ export function CorporatePortalClient({
                   <div>
                     <label
                       htmlFor="corp-org"
-                      className="mb-1.5 block text-sm font-bold text-[#0F172A]"
+                      className="mb-1.5 block text-sm font-bold text-[#111318]"
                     >
                       Компания / школа / команда
                     </label>
@@ -639,13 +639,13 @@ export function CorporatePortalClient({
                       value={organizationName}
                       onChange={(e) => setOrganizationName(e.target.value)}
                       placeholder="Например: Гимназия №14 или ООО «Эльбрус»"
-                      className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm text-[#0F172A]"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm text-[#111318]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="corp-inn"
-                      className="mb-1.5 block text-sm font-bold text-[#0F172A]"
+                      className="mb-1.5 block text-sm font-bold text-[#111318]"
                     >
                       ИНН или дата мероприятия
                     </label>
@@ -656,7 +656,7 @@ export function CorporatePortalClient({
                       value={innOrTaxId}
                       onChange={(e) => setInnOrTaxId(e.target.value)}
                       placeholder="Если нужен счёт, или дата турнира"
-                      className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm text-[#0F172A]"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm text-[#111318]"
                     />
                   </div>
                 </div>
@@ -665,7 +665,7 @@ export function CorporatePortalClient({
                   <div>
                     <label
                       htmlFor="corp-task"
-                      className="mb-1.5 block text-sm font-bold text-[#0F172A]"
+                      className="mb-1.5 block text-sm font-bold text-[#111318]"
                     >
                       Что напечатать (логотип, ФИО, цвет)
                     </label>
@@ -675,13 +675,13 @@ export function CorporatePortalClient({
                       maxLength={140}
                       value={customText}
                       onChange={(e) => setCustomText(e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm text-[#0F172A]"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm text-[#111318]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="corp-deadline"
-                      className="mb-1.5 block text-sm font-bold text-[#0F172A]"
+                      className="mb-1.5 block text-sm font-bold text-[#111318]"
                     >
                       Желаемая дата готовности
                     </label>
@@ -692,7 +692,7 @@ export function CorporatePortalClient({
                       value={deadlineNote}
                       onChange={(e) => setDeadlineNote(e.target.value)}
                       placeholder="Например: к пятнице, 18:00"
-                      className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm text-[#0F172A]"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm text-[#111318]"
                     />
                   </div>
                 </div>
@@ -701,7 +701,7 @@ export function CorporatePortalClient({
                   <div>
                     <label
                       htmlFor="corp-name"
-                      className="mb-1.5 block text-sm font-bold text-[#0F172A]"
+                      className="mb-1.5 block text-sm font-bold text-[#111318]"
                     >
                       Контактное лицо *
                     </label>
@@ -714,13 +714,13 @@ export function CorporatePortalClient({
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Ваше имя"
-                      className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A]"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="corp-phone"
-                      className="mb-1.5 block text-sm font-bold text-[#0F172A]"
+                      className="mb-1.5 block text-sm font-bold text-[#111318]"
                     >
                       Телефон или WhatsApp *
                     </label>
@@ -732,7 +732,7 @@ export function CorporatePortalClient({
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="+7 (928) 000-00-00"
-                      className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A]"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318]"
                     />
                   </div>
                 </div>
@@ -740,7 +740,7 @@ export function CorporatePortalClient({
                 <div>
                   <label
                     htmlFor="corp-delivery"
-                    className="mb-1.5 block text-sm font-bold text-[#0F172A]"
+                    className="mb-1.5 block text-sm font-bold text-[#111318]"
                   >
                     Получение партии
                   </label>
@@ -748,7 +748,7 @@ export function CorporatePortalClient({
                     id="corp-delivery"
                     value={deliveryMethod}
                     onChange={(e) => setDeliveryMethod(e.target.value)}
-                    className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm font-semibold text-[#0F172A]"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#111318]"
                   >
                     {DELIVERY_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -771,7 +771,7 @@ export function CorporatePortalClient({
                   />
                 </div>
 
-                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 text-xs sm:text-sm leading-relaxed text-[#0F172A]">
+                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4 text-xs sm:text-sm leading-relaxed text-[#111318]">
                   <input
                     type="checkbox"
                     checked={consent}
@@ -823,16 +823,16 @@ export function CorporatePortalClient({
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="sticky top-24 rounded-3xl border border-[#E7E0D6] bg-white p-6 shadow-sm space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-dashed border-[#E7E0D6] pb-4">
+            <div className="sticky top-24 rounded-3xl border border-[#E4E7EC] bg-white p-6 shadow-sm space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-dashed border-[#E4E7EC] pb-4">
                 <div>
                   <span className="font-mono-num text-xs font-bold text-[#E11D48]">
                     КП № {proposalNumber} от {proposalMeta.dateLabel}
                   </span>
-                  <h2 className="mt-1 font-display text-lg font-extrabold text-[#0F172A]">
+                  <h2 className="mt-1 font-display text-lg font-extrabold text-[#111318]">
                     Студия «{settings.shopName}»
                   </h2>
-                  <p className="text-xs text-[#475569]">
+                  <p className="text-xs text-[#525866]">
                     {settings.legalForm} {settings.legalName} ·{" "}
                     {settings.phoneDisplay}
                   </p>
@@ -843,16 +843,16 @@ export function CorporatePortalClient({
                 <dl className="space-y-1.5 text-xs">
                   {organizationName.trim() && (
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#475569]">Заказчик:</dt>
-                      <dd className="text-right font-bold text-[#0F172A] break-words">
+                      <dt className="text-[#525866]">Заказчик:</dt>
+                      <dd className="text-right font-bold text-[#111318] break-words">
                         {organizationName.trim()}
                       </dd>
                     </div>
                   )}
                   {innOrTaxId.trim() && (
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[#475569]">ИНН / повод:</dt>
-                      <dd className="text-right font-semibold text-[#0F172A]">
+                      <dt className="text-[#525866]">ИНН / повод:</dt>
+                      <dd className="text-right font-semibold text-[#111318]">
                         {innOrTaxId.trim()}
                       </dd>
                     </div>
@@ -861,7 +861,7 @@ export function CorporatePortalClient({
               )}
 
               <div className="space-y-2">
-                <div className="text-xs font-bold text-[#475569]">
+                <div className="text-xs font-bold text-[#525866]">
                   Спецификация ({proposalLines.length} поз., {grandQuantity} шт.)
                 </div>
                 <ul className="space-y-2">
@@ -869,20 +869,20 @@ export function CorporatePortalClient({
                     <li
                       key={line.id}
                       data-kp-line="true"
-                      className="flex items-start justify-between gap-2 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] p-3 text-xs"
+                      className="flex items-start justify-between gap-2 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] p-3 text-xs"
                     >
                       <div className="min-w-0 space-y-0.5">
-                        <div className="font-bold text-[#0F172A] break-words">
+                        <div className="font-bold text-[#111318] break-words">
                           {idx + 1}. {line.shortLabel}
                         </div>
-                        <div className="text-[#475569]">
+                        <div className="text-[#525866]">
                           {line.variantLabel} · {line.quantity} шт. ×{" "}
                           {formatRub(line.effectiveUnitPrice)}
                           {line.wholesaleApplied ? ` (−${settings.discountPercent}%)` : ""}
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5">
-                        <span className="whitespace-nowrap font-mono-num font-extrabold text-[#0F172A]">
+                        <span className="whitespace-nowrap font-mono-num font-extrabold text-[#111318]">
                           {formatRub(line.finalTotal)}
                         </span>
                         {idx > 0 && (
@@ -890,7 +890,7 @@ export function CorporatePortalClient({
                             type="button"
                             onClick={() => handleRemoveExtraLine(line.id)}
                             aria-label={`Удалить позицию ${line.shortLabel}`}
-                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#475569] hover:border-[#E11D48] hover:text-[#E11D48]"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#525866] hover:border-[#E11D48] hover:text-[#E11D48]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -901,7 +901,7 @@ export function CorporatePortalClient({
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 space-y-1.5">
+              <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4 space-y-1.5">
                 {grandSavings > 0 && (
                   <div className="flex items-baseline justify-between text-xs font-bold text-[#0F766E]">
                     <span>Оптовая экономия (−{settings.discountPercent}%):</span>
@@ -911,14 +911,14 @@ export function CorporatePortalClient({
                   </div>
                 )}
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-bold text-[#0F172A]">
+                  <span className="font-bold text-[#111318]">
                     Итого к оплате:
                   </span>
                   <span className="whitespace-nowrap font-mono-num text-2xl font-extrabold text-[#E11D48]">
                     {formatRub(grandFinalTotal)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#475569]">
+                <p className="text-[11px] text-[#525866]">
                   {settings.address} · {settings.hours} · НДС не облагается
                 </p>
               </div>
@@ -927,7 +927,7 @@ export function CorporatePortalClient({
                 <button
                   type="button"
                   onClick={() => setKpPreviewOpen(true)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-xs font-bold text-white hover:bg-[#E11D48]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#111318] px-3.5 text-xs font-bold text-white hover:bg-[#E11D48]"
                 >
                   <Printer className="h-4 w-4 shrink-0" />
                   <span>Печать / PDF</span>
@@ -938,7 +938,7 @@ export function CorporatePortalClient({
                   className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3.5 text-xs font-bold transition-colors ${
                     kpDownloaded
                       ? "toast-spring-enter border-[#0F766E] bg-emerald-50 text-[#0F766E]"
-                      : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F172A]"
+                      : "border-[#E4E7EC] bg-white text-[#111318] hover:border-[#111318]"
                   }`}
                 >
                   {kpDownloaded ? (
@@ -955,7 +955,7 @@ export function CorporatePortalClient({
                 </button>
               </div>
 
-              <div className="no-print space-y-2 border-t border-dashed border-[#E7E0D6] pt-4 text-xs text-[#475569]">
+              <div className="no-print space-y-2 border-t border-dashed border-[#E4E7EC] pt-4 text-xs text-[#525866]">
                 <p>
                   Нужна персональная подборка подарочных боксов или макет с
                   логотипом до оплаты? Напишите нашему мастеру напрямую:
@@ -995,14 +995,14 @@ export function CorporatePortalClient({
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
         >
           <div
-            className="no-print fixed inset-0 bg-[#0F172A]/65 backdrop-blur-xs"
+            className="no-print fixed inset-0 bg-[#111318]/65 backdrop-blur-xs"
             onClick={() => setKpPreviewOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border-2 border-[#0F172A] bg-white shadow-2xl">
+          <div className="relative z-10 max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border-2 border-[#111318] bg-white shadow-2xl">
             <div className="postal-airmail-border h-2.5 w-full" aria-hidden="true" />
             <div className="p-6 sm:p-8 space-y-5">
-              <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E0D6] pb-3">
+              <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E7EC] pb-3">
                 <span className="font-mono-num text-xs font-bold text-[#E11D48]">
                   Предпросмотр A4 · КП № {proposalNumber}
                 </span>
@@ -1010,7 +1010,7 @@ export function CorporatePortalClient({
                   <button
                     type="button"
                     onClick={handleDownloadKpHtml}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-xs font-bold text-[#0F172A] hover:border-[#0F172A]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-xs font-bold text-[#111318] hover:border-[#111318]"
                   >
                     <Download className="h-4 w-4 shrink-0" />
                     <span>Скачать .html</span>
@@ -1018,7 +1018,7 @@ export function CorporatePortalClient({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-xs font-bold text-white hover:bg-[#E11D48]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#111318] px-4 text-xs font-bold text-white hover:bg-[#E11D48]"
                   >
                     <Printer className="h-4 w-4 shrink-0" />
                     <span>Распечатать / Сохранить PDF</span>
@@ -1027,16 +1027,16 @@ export function CorporatePortalClient({
                     type="button"
                     onClick={() => setKpPreviewOpen(false)}
                     aria-label="Закрыть предпросмотр КП"
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-dashed border-[#E7E0D6] pb-4">
-                <div className="space-y-0.5 text-xs text-[#475569]">
-                  <p className="font-display text-xl font-extrabold text-[#0F172A]">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-dashed border-[#E4E7EC] pb-4">
+                <div className="space-y-0.5 text-xs text-[#525866]">
+                  <p className="font-display text-xl font-extrabold text-[#111318]">
                     ПОЧТА <span className="text-[#E11D48]">Радости</span>
                   </p>
                   <p>{settings.legalForm} {settings.legalName}</p>
@@ -1048,38 +1048,38 @@ export function CorporatePortalClient({
                   <p className="font-display text-base font-extrabold text-[#E11D48]">
                     КП № {proposalNumber}
                   </p>
-                  <p className="text-xs text-[#475569]">от {proposalMeta.dateLabel}</p>
-                  <p className="text-xs text-[#475569]">Действует 14 дней</p>
+                  <p className="text-xs text-[#525866]">от {proposalMeta.dateLabel}</p>
+                  <p className="text-xs text-[#525866]">Действует 14 дней</p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-1.5 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 text-xs text-[#0F172A]">
+              <div className="grid grid-cols-1 gap-1.5 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4 text-xs text-[#111318]">
                 {organizationName.trim() && (
                   <p>
-                    <span className="text-[#475569]">Заказчик: </span>
+                    <span className="text-[#525866]">Заказчик: </span>
                     <strong>{organizationName.trim()}</strong>
                   </p>
                 )}
                 {innOrTaxId.trim() && (
                   <p>
-                    <span className="text-[#475569]">ИНН / событие: </span>
+                    <span className="text-[#525866]">ИНН / событие: </span>
                     {innOrTaxId.trim()}
                   </p>
                 )}
                 {(customerName.trim() || customerPhone.trim()) && (
                   <p>
-                    <span className="text-[#475569]">Контакт: </span>
+                    <span className="text-[#525866]">Контакт: </span>
                     {[customerName.trim(), customerPhone.trim()].filter(Boolean).join(", ")}
                   </p>
                 )}
                 {deadlineNote.trim() && (
                   <p>
-                    <span className="text-[#475569]">Желаемый срок: </span>
+                    <span className="text-[#525866]">Желаемый срок: </span>
                     {deadlineNote.trim()}
                   </p>
                 )}
                 <p>
-                  <span className="text-[#475569]">Получение: </span>
+                  <span className="text-[#525866]">Получение: </span>
                   {deliveryMethod}
                 </p>
               </div>
@@ -1087,7 +1087,7 @@ export function CorporatePortalClient({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#E7E0D6] bg-[#FAF7F2] text-[#475569]">
+                    <tr className="border-b border-[#E4E7EC] bg-[#F4F5F7] text-[#525866]">
                       <th className="p-2">#</th>
                       <th className="p-2">Позиция и формат</th>
                       <th className="p-2 text-right">Тираж</th>
@@ -1097,11 +1097,11 @@ export function CorporatePortalClient({
                   </thead>
                   <tbody>
                     {proposalLines.map((line, idx) => (
-                      <tr key={`modal-${line.id}`} className="border-b border-[#E7E0D6]">
+                      <tr key={`modal-${line.id}`} className="border-b border-[#E4E7EC]">
                         <td className="p-2 font-mono-num">{idx + 1}</td>
                         <td className="p-2">
-                          <div className="font-bold text-[#0F172A]">{line.serviceTitle}</div>
-                          <div className="text-[#475569]">{line.variantLabel}</div>
+                          <div className="font-bold text-[#111318]">{line.serviceTitle}</div>
+                          <div className="text-[#525866]">{line.variantLabel}</div>
                         </td>
                         <td className="p-2 text-right whitespace-nowrap font-mono-num">
                           {line.quantity} шт.
@@ -1109,7 +1109,7 @@ export function CorporatePortalClient({
                         <td className="p-2 text-right whitespace-nowrap font-mono-num">
                           {formatRub(line.effectiveUnitPrice)}
                         </td>
-                        <td className="p-2 text-right whitespace-nowrap font-mono-num font-bold text-[#0F172A]">
+                        <td className="p-2 text-right whitespace-nowrap font-mono-num font-bold text-[#111318]">
                           {formatRub(line.finalTotal)}
                         </td>
                       </tr>
@@ -1118,9 +1118,9 @@ export function CorporatePortalClient({
                 </table>
               </div>
 
-              <div className="ml-auto max-w-xs space-y-1.5 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 text-xs">
+              <div className="ml-auto max-w-xs space-y-1.5 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#475569]">Всего изделий:</span>
+                  <span className="text-[#525866]">Всего изделий:</span>
                   <strong>{grandQuantity} шт.</strong>
                 </div>
                 {grandSavings > 0 && (
@@ -1135,7 +1135,7 @@ export function CorporatePortalClient({
                     {formatRub(grandFinalTotal)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#475569]">
+                <p className="text-[11px] text-[#525866]">
                   НДС не облагается. Оплата картой, СБП или по счёту.
                 </p>
               </div>

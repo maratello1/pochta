@@ -279,13 +279,13 @@ export function ServiceDetailClient({
         />
 
         {service.category === "photo_print" && (
-          <div className="mb-6 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-8 shadow-sm space-y-5">
+          <div className="mb-6 rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-8 shadow-sm space-y-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="space-y-1">
-                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
                   Пакетная печать фото 10×15, 15×21 и K-pop карточек
                 </h2>
-                <p className="text-xs sm:text-sm text-[#475569]">
+                <p className="text-xs sm:text-sm text-[#525866]">
                   Загрузите до 20 снимков сразу, проверьте пропорции и отправьте весь тираж в корзину одним кликом.
                 </p>
               </div>
@@ -304,9 +304,9 @@ export function ServiceDetailClient({
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-8 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-8 shadow-sm lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-8 shadow-sm lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F3EDE2]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F4F5F7]">
               <SafeImage
                 src={service.imageUrl}
                 alt={service.title}
@@ -324,7 +324,7 @@ export function ServiceDetailClient({
                   </span>
                 )}
                 {service.wholesaleEligible && (
-                  <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-[#0F172A]/90 px-3 py-1 text-xs font-bold text-white">
+                  <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-[#111318]/90 px-3 py-1 text-xs font-bold text-white">
                     <Percent className="h-3.5 w-3.5 text-[#FF6A00]" />
                     <span>Опт −{settings.discountPercent}%</span>
                   </span>
@@ -338,10 +338,10 @@ export function ServiceDetailClient({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#FAF7F2] p-4">
+            <div className="rounded-2xl bg-[#F4F5F7] p-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-[#E11D48]">
                 <span>Живое превью фото и надписи</span>
-                <span className="text-[#475569]">{service.shortLabel}</span>
+                <span className="text-[#525866]">{service.shortLabel}</span>
               </div>
               <ServiceMockupViewer
                 mockupType={service.mockupType}
@@ -375,19 +375,19 @@ export function ServiceDetailClient({
                 {engagement.ratingStats.count > 0 && (
                   <a
                     href="#engagement-section"
-                    className="inline-flex items-center gap-1 rounded-full border border-[#E7E0D6] bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#0F172A] hover:border-[#FF6A00]"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#E4E7EC] bg-[#F4F5F7] px-3 py-1 text-xs font-bold text-[#111318] hover:border-[#FF6A00]"
                   >
                     <Star className="h-3.5 w-3.5 fill-[#FF6A00] text-[#FF6A00]" />
                     <span className="font-mono-num">
                       {engagement.ratingStats.average.toFixed(1)}
                     </span>
-                    <span className="text-[#475569]">
+                    <span className="text-[#525866]">
                       ({engagement.ratingStats.count})
                     </span>
                   </a>
                 )}
               </div>
-              <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[#0F172A]">
+              <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[#111318]">
                 {service.title}
               </h1>
               <div className="mt-2 font-mono-num text-base sm:text-lg font-extrabold text-[#E11D48]">
@@ -395,18 +395,18 @@ export function ServiceDetailClient({
               </div>
             </div>
 
-            <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
+            <p className="text-sm sm:text-base leading-relaxed text-[#525866]">
               {service.description}
             </p>
 
             {service.specs.length > 0 && (
-              <dl className="grid grid-cols-1 gap-3 border-y border-[#E7E0D6]/80 py-4 text-xs sm:text-sm sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-3 border-y border-[#E4E7EC]/80 py-4 text-xs sm:text-sm sm:grid-cols-2">
                 {service.specs.map((spec) => (
                   <div key={`${service.id}-${spec.label}`}>
-                    <dt className="text-xs font-medium text-[#475569]">
+                    <dt className="text-xs font-medium text-[#525866]">
                       {spec.label}
                     </dt>
-                    <dd className="font-bold text-[#0F172A]">{spec.value}</dd>
+                    <dd className="font-bold text-[#111318]">{spec.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -414,7 +414,7 @@ export function ServiceDetailClient({
 
             {variants.length > 0 ? (
               <div>
-                <span className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0F172A]">
+                <span className="mb-1.5 block text-xs sm:text-sm font-bold text-[#111318]">
                   Выберите формат и точную цену
                 </span>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -432,9 +432,9 @@ export function ServiceDetailClient({
                         className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-colors ${
                           selected
                             ? variant.mode === "stock"
-                              ? "border-[#0F172A] bg-[#0F172A] text-white"
+                              ? "border-[#111318] bg-[#111318] text-white"
                               : "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                            : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]/50"
+                            : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]/50"
                         }`}
                       >
                         <span>{variant.label}</span>
@@ -449,7 +449,7 @@ export function ServiceDetailClient({
             ) : (
               service.priceStock !== null && (
                 <div>
-                  <span className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0F172A]">
+                  <span className="mb-1.5 block text-xs sm:text-sm font-bold text-[#111318]">
                     Выберите формат
                   </span>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -459,7 +459,7 @@ export function ServiceDetailClient({
                       className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-colors ${
                         pricing.effectiveVariantMode === "order"
                           ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                          : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A]"
+                          : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318]"
                       }`}
                     >
                       На заказ с вашим фото ({service.priceOrder} ₽)
@@ -469,8 +469,8 @@ export function ServiceDetailClient({
                       onClick={() => setVariantMode("stock")}
                       className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-colors ${
                         pricing.effectiveVariantMode === "stock"
-                          ? "border-[#0F172A] bg-[#0F172A] text-white"
-                          : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A]"
+                          ? "border-[#111318] bg-[#111318] text-white"
+                          : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318]"
                       }`}
                     >
                       Готовая из наличия ({service.priceStock} ₽)
@@ -480,9 +480,9 @@ export function ServiceDetailClient({
               )
             )}
 
-            <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 sm:grid-cols-12">
+            <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4 sm:grid-cols-12">
               <div className="sm:col-span-5">
-                <span className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0F172A]">
+                <span className="mb-1.5 block text-xs sm:text-sm font-bold text-[#111318]">
                   Тираж (шт.)
                 </span>
                 <div className="flex items-center gap-2">
@@ -490,7 +490,7 @@ export function ServiceDetailClient({
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Уменьшить количество"
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48]"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -508,13 +508,13 @@ export function ServiceDetailClient({
                       );
                     }}
                     aria-label="Количество штук"
-                    className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-2 text-center font-mono-num text-base font-bold text-[#0F172A]"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-2 text-center font-mono-num text-base font-bold text-[#111318]"
                   />
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(500, q + 1))}
                     aria-label="Увеличить количество"
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48]"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -537,7 +537,7 @@ export function ServiceDetailClient({
                         className={`inline-flex min-h-[44px] items-center justify-center gap-1 whitespace-nowrap rounded-xl border px-2 font-mono-num text-xs font-bold transition-colors ${
                           active
                             ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                            : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F172A]"
+                            : "border-[#E4E7EC] bg-white text-[#111318] hover:border-[#111318]"
                         }`}
                       >
                         {isDiscountTier && <Tag className="h-3 w-3 shrink-0" />}
@@ -555,7 +555,7 @@ export function ServiceDetailClient({
               <div className="sm:col-span-7">
                 <label
                   htmlFor="service-detail-text"
-                  className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0F172A]"
+                  className="mb-1.5 block text-xs sm:text-sm font-bold text-[#111318]"
                 >
                   Текст на изделие / комментарий к фото
                 </label>
@@ -566,14 +566,14 @@ export function ServiceDetailClient({
                   value={customText}
                   onChange={(e) => setCustomText(e.target.value)}
                   placeholder="Введите надпись или идею для макета"
-                  className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 space-y-2.5">
+            <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111318]">
                   <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
                   <span>Помощь дизайнера студии (от 0 ₽)</span>
                 </span>
@@ -597,8 +597,8 @@ export function ServiceDetailClient({
                       aria-pressed={selected}
                       className={`flex min-h-[48px] flex-col items-start justify-start rounded-xl border p-3 text-left transition-[border-color,background-color] ${
                         selected
-                          ? "border-[#E11D48] bg-rose-50/70 text-[#0F172A]"
-                          : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F172A]/40"
+                          ? "border-[#E11D48] bg-rose-50/70 text-[#111318]"
+                          : "border-[#E4E7EC] bg-white text-[#111318] hover:border-[#111318]/40"
                       }`}
                     >
                       <span className="w-full text-xs font-bold leading-snug">
@@ -616,17 +616,17 @@ export function ServiceDetailClient({
               </div>
             </div>
 
-            <div className="space-y-3 rounded-2xl border border-[#E7E0D6] bg-white p-4">
+            <div className="space-y-3 rounded-2xl border border-[#E4E7EC] bg-white p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs font-semibold text-[#475569]">
+                  <span className="text-xs font-semibold text-[#525866]">
                     Расчёт стоимости ({quantity} ×{" "}
                     {pricing.wholesaleApplied && (
                       <span className="mr-1 line-through text-[#64748B]">
                         {formatRub(pricing.unitPrice)}
                       </span>
                     )}
-                    <span className="font-mono-num font-bold text-[#0F172A]">
+                    <span className="font-mono-num font-bold text-[#111318]">
                       {formatRub(effectiveUnitPrice)}
                     </span>
                     ):
@@ -662,7 +662,7 @@ export function ServiceDetailClient({
                 className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors ${
                   quoteCopied
                     ? "toast-spring-enter border-[#0F766E] bg-emerald-50 text-[#0F766E]"
-                    : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]"
+                    : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]"
                 }`}
               >
                 {quoteCopied ? (
@@ -702,7 +702,7 @@ export function ServiceDetailClient({
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E7E0D6] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E4E7EC] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#111318] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-[#0F766E]" />
                   <span>Прислать фото в WhatsApp</span>
@@ -734,7 +734,7 @@ export function ServiceDetailClient({
                   className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                     favorited
                       ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                      : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
+                      : "border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48] hover:text-[#E11D48]"
                   }`}
                 >
                   <Heart className={`h-4 w-4 shrink-0 ${favorited ? "fill-current" : ""}`} />
@@ -744,12 +744,12 @@ export function ServiceDetailClient({
             </div>
 
             {careGuide && (
-              <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 space-y-2">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+              <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4 space-y-2">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111318]">
                   <Info className="h-4 w-4 text-[#E11D48]" />
                   <span>{careGuide.title}</span>
                 </div>
-                <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-[#475569]">
+                <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-[#525866]">
                   {careGuide.points.map((point) => (
                     <li key={point}>• {point}</li>
                   ))}
@@ -758,19 +758,19 @@ export function ServiceDetailClient({
             )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-3.5 text-xs">
-                <div className="flex items-center gap-1.5 font-bold text-[#0F172A]">
+              <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-3.5 text-xs">
+                <div className="flex items-center gap-1.5 font-bold text-[#111318]">
                   <Clock className="h-4 w-4 shrink-0 text-[#E11D48]" />
                   <span>{etaInfo.pickupHeadline}</span>
                 </div>
-                <p className="mt-1 text-[#475569]">{etaInfo.pickupDetail}</p>
+                <p className="mt-1 text-[#525866]">{etaInfo.pickupDetail}</p>
               </div>
-              <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-3.5 text-xs">
-                <div className="flex items-center gap-1.5 font-bold text-[#0F172A]">
+              <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-3.5 text-xs">
+                <div className="flex items-center gap-1.5 font-bold text-[#111318]">
                   <Truck className="h-4 w-4 shrink-0 text-[#0F766E]" />
                   <span>{etaInfo.courierEstimate}</span>
                 </div>
-                <p className="mt-1 text-[#475569]">{etaInfo.ozonEstimate}</p>
+                <p className="mt-1 text-[#525866]">{etaInfo.ozonEstimate}</p>
               </div>
             </div>
 
@@ -792,13 +792,13 @@ export function ServiceDetailClient({
         </div>
 
         {complementaryProducts.length > 0 && (
-          <div className="mt-10 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-7 shadow-xs space-y-4">
+          <div className="mt-10 rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-7 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
                   Дополните печать готовым подарком
                 </h2>
-                <p className="text-xs sm:text-sm text-[#475569]">
+                <p className="text-xs sm:text-sm text-[#525866]">
                   Упаковка и сладкие дополнения
                 </p>
               </div>
@@ -829,7 +829,7 @@ export function ServiceDetailClient({
         {relatedServices.length > 0 && (
           <div className="mt-12 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
                 Другие услуги фотопечати
               </h2>
               <Link
@@ -853,13 +853,13 @@ export function ServiceDetailClient({
       {!drawerOpen && (
         <div
           data-mobile-pdp-bar="true"
-          className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-[#E7E0D6] bg-white/95 px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-[#E4E7EC] bg-white/95 px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden"
         >
           <div className="min-w-0">
             <div className="whitespace-nowrap font-mono-num text-lg font-extrabold leading-tight text-[#E11D48]">
               {formatRub(totalWithAssist)}
             </div>
-            <div className="truncate text-xs font-semibold text-[#475569]">
+            <div className="truncate text-xs font-semibold text-[#525866]">
               {quantity} шт.{pricing.wholesaleApplied ? ` · −${settings.discountPercent}%` : ""}
             </div>
           </div>

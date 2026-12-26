@@ -86,16 +86,16 @@ export function StudioFaqDirectory() {
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl space-y-2">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+          <h2 className="font-display text-2xl sm:text-[30px] font-extrabold tracking-[-0.02em] text-[#111318]">
             Частые вопросы о печати, доставке и бонусах
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-[#475569]">
+        <p className="text-sm text-[#525866]">
           Короткие и честные ответы без мелкого шрифта
         </p>
       </div>
 
-      <div className="border-y border-[#E7E0D6] divide-y divide-[#E7E0D6]">
+      <div className="border-y border-[#E4E7EC] divide-y divide-[#E4E7EC]">
         {FAQ_ITEMS.map((item) => {
           const isOpen = openNum === item.num;
           return (
@@ -104,18 +104,18 @@ export function StudioFaqDirectory() {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenNum(isOpen ? null : item.num)}
-                className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text-left transition-colors hover:bg-[#FAF7F2]/70 px-2 sm:px-3"
+                className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text-left transition-colors hover:bg-white/60 px-2"
               >
                 <span className="flex flex-col gap-0.5 min-w-0 sm:flex-row sm:items-baseline sm:gap-3">
-                  <span className="shrink-0 text-xs font-semibold text-[#0F766E]">
+                  <span className="shrink-0 text-sm font-semibold text-[#525866]">
                     {item.category}
                   </span>
-                  <span className="font-display text-sm sm:text-base font-bold text-[#0F172A] break-words">
+                  <span className="font-display text-base font-bold text-[#111318] break-words">
                     {item.question}
                   </span>
                 </span>
                 <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-[#475569] transition-transform duration-200 ${
+                  className={`h-5 w-5 shrink-0 text-[#525866] transition-transform duration-200 ${
                     isOpen ? "rotate-180 text-[#E11D48]" : ""
                   }`}
                 />
@@ -126,8 +126,8 @@ export function StudioFaqDirectory() {
                 className="faq-accordion-content"
               >
                 <div className="overflow-hidden">
-                  <div className="px-4 pb-4 pt-0 sm:px-6">
-                    <p className="text-xs sm:text-sm leading-relaxed text-[#475569]">
+                  <div className="px-2 pb-4 pt-0">
+                    <p className="max-w-3xl text-base leading-relaxed text-[#525866]">
                       {item.answer}
                     </p>
                   </div>

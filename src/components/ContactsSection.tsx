@@ -35,146 +35,145 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
     <>
       <section
         id="contacts"
-        className="bg-[#FAF7F2] py-12 sm:py-16"
+        className="bg-white"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="postal-airmail-border rounded-3xl p-2 shadow-lg">
-            <div className="grid grid-cols-1 gap-8 rounded-[20px] bg-white p-6 sm:p-8 lg:grid-cols-12">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="space-y-2">
-                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-                    Ждём вас на цокольном этаже (−1) ТРК «Галерея»
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#475569]">
-                    {settings.address} · индекс {settings.postalCode}
+        <div className="h-1.5 w-full postal-airmail-border" aria-hidden="true" />
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7 space-y-8">
+              <div className="space-y-2">
+                <h2 className="font-display text-2xl sm:text-[30px] font-extrabold tracking-[-0.02em] text-[#111318]">
+                  Ждём вас на цокольном этаже (−1) ТРК «Галерея»
+                </h2>
+                <p className="text-base text-[#525866]">
+                  {settings.address}, индекс {settings.postalCode}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 border-t border-[#E4E7EC] pt-6">
+                <div>
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#111318]">
+                    <Clock className="h-4 w-4 shrink-0 text-[#E11D48]" />
+                    <span>Режим работы</span>
+                  </div>
+                  <p className="mt-1.5 text-base font-semibold text-[#111318]">
+                    {settings.hours}
+                  </p>
+                  <p className="mt-0.5 text-sm text-[#525866]">
+                    Без перерывов и выходных
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 border-t border-[#E7E0D6]/70 pt-6">
-                  <div>
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E11D48]">
-                      <Clock className="h-4 w-4 shrink-0" />
-                      <span>Режим работы</span>
-                    </div>
-                    <p className="mt-1.5 text-sm font-bold text-[#0F172A]">
-                      {settings.hours}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#475569]">
-                      Без перерывов и выходных
-                    </p>
+                <div>
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#111318]">
+                    <Car className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
+                    <span>Транспорт и парковка</span>
                   </div>
+                  <p className="mt-1.5 text-base font-semibold text-[#111318]">
+                    {settings.landmark}
+                  </p>
+                  <p className="mt-0.5 text-sm text-[#525866]">
+                    {settings.parkingText}
+                  </p>
+                </div>
 
-                  <div>
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F766E]">
-                      <Car className="h-4 w-4 shrink-0" />
-                      <span>Транспорт и парковка</span>
-                    </div>
-                    <p className="mt-1.5 text-sm font-bold text-[#0F172A]">
-                      {settings.landmark}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#475569]">
-                      {settings.parkingText}
-                    </p>
+                <div>
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#111318]">
+                    <CreditCard className="h-4 w-4 shrink-0 text-[#0F766E]" />
+                    <span>Способы оплаты</span>
                   </div>
+                  <p className="mt-1.5 text-base font-semibold text-[#111318]">
+                    Карта, СБП, наличные
+                  </p>
+                  <p className="mt-0.5 text-sm text-[#525866]">
+                    Выставляем счёт для корпоративных заказов
+                  </p>
+                </div>
 
-                  <div>
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0284C7]">
-                      <CreditCard className="h-4 w-4 shrink-0" />
-                      <span>Способы оплаты</span>
-                    </div>
-                    <p className="mt-1.5 text-sm font-bold text-[#0F172A]">
-                      Карта, СБП / QR, наличные
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#475569]">
-                      Выставляем счёт для корпоративных заказов
-                    </p>
+                <div>
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#111318]">
+                    <Package className="h-4 w-4 shrink-0 text-[#E11D48]" />
+                    <span>Пункт выдачи и доставка</span>
                   </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#525866]">
+                    {settings.ozonNote}
+                  </p>
+                </div>
+              </div>
+            </div>
 
-                  <div>
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6A00]">
-                      <Package className="h-4 w-4 shrink-0" />
-                      <span>Пункт выдачи и доставка</span>
-                    </div>
-                    <p className="mt-1.5 text-xs sm:text-sm font-medium leading-snug text-[#0F172A]">
-                      {settings.ozonNote}
-                    </p>
-                  </div>
+            <div className="lg:col-span-5 flex flex-col justify-between border-t border-[#E4E7EC] pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0 space-y-6">
+              <div className="space-y-3">
+                <div className="text-sm font-semibold text-[#525866]">
+                  Прямая связь с мастером печати
+                </div>
+
+                <a
+                  href={`tel:+${settings.phoneRaw.replace(/^\+/, "")}`}
+                  className="flex min-h-[44px] items-center gap-3 text-xl font-bold text-[#111318] transition-colors hover:text-[#E11D48]"
+                >
+                  <Phone className="h-5 w-5 shrink-0 text-[#E11D48]" />
+                  <span className="font-mono-num">{settings.phoneDisplay}</span>
+                </a>
+
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="flex min-h-[44px] items-center gap-3 text-base font-medium text-[#525866] transition-colors hover:text-[#111318]"
+                >
+                  <Mail className="h-4 w-4 shrink-0" />
+                  <span>{settings.email}</span>
+                </a>
+
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 pt-2">
+                  <a
+                    href={settings.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0D9488]"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href={settings.telegramManagerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#E11D48]"
+                  >
+                    <Send className="h-4 w-4 shrink-0" />
+                    <span>{settings.telegramManagerHandle}</span>
+                  </a>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col justify-between border-t border-[#E7E0D6] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 space-y-5">
-                <div className="space-y-3">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                    Прямая связь с мастером печати
-                  </div>
-
-                  <a
-                    href={`tel:+${settings.phoneRaw.replace(/^\+/, "")}`}
-                    className="flex min-h-[44px] items-center gap-3 text-lg font-extrabold text-[#0F172A] transition-colors hover:text-[#E11D48]"
-                  >
-                    <Phone className="h-5 w-5 shrink-0 text-[#E11D48]" />
-                    <span className="font-mono-num">{settings.phoneDisplay}</span>
-                  </a>
-
-                  <a
-                    href={`mailto:${settings.email}`}
-                    className="flex min-h-[44px] items-center gap-3 text-sm font-semibold text-[#475569] transition-colors hover:text-[#0F172A]"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-[#475569]" />
-                    <span>{settings.email}</span>
-                  </a>
-
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 pt-1">
-                    <a
-                      href={settings.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#0F766E] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0D9488]"
-                    >
-                      <MessageCircle className="h-4 w-4 shrink-0" />
-                      <span>WhatsApp</span>
-                    </a>
-                    <a
-                      href={settings.telegramManagerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0369A1]"
-                    >
-                      <Send className="h-4 w-4 shrink-0" />
-                      <span>{settings.telegramManagerHandle}</span>
-                    </a>
-                  </div>
+              <div className="border-t border-[#E4E7EC] pt-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span className="text-[#525866]">
+                    Координаты навигатора
+                  </span>
+                  <span className="font-mono-num font-semibold text-[#111318]">
+                    43.476252, 43.573268
+                  </span>
                 </div>
-
-                <div className="border-t border-dashed border-[#E7E0D6] pt-4 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-[#475569]">
-                      Координаты навигатора:
-                    </span>
-                    <span className="font-mono-num font-bold text-[#0F172A]">
-                      43.476252, 43.573268
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <a
-                      href={YANDEX_MAPS_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5F0E8] px-3 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6] hover:text-[#E11D48]"
-                    >
-                      <span>Яндекс Карты</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                    <a
-                      href={TWOGIS_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5F0E8] px-3 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6] hover:text-[#0F766E]"
-                    >
-                      <span>Маршрут в 2ГИС</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <a
+                    href={YANDEX_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F4F5F7] px-3 py-2 text-sm font-semibold text-[#111318] transition-colors hover:bg-[#E4E7EC]"
+                  >
+                    <span>Яндекс Карты</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={TWOGIS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F4F5F7] px-3 py-2 text-sm font-semibold text-[#111318] transition-colors hover:bg-[#E4E7EC]"
+                  >
+                    <span>Маршрут в 2ГИС</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
             </div>
@@ -182,7 +181,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
         </div>
       </section>
 
-      <footer className="border-t border-[#1E293B] bg-[#0F172A] py-10 text-slate-200">
+      <footer className="bg-[#111318] py-12 text-slate-200">
         <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2">

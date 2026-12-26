@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   Sparkles,
   TicketPercent,
 } from "lucide-react";
@@ -236,16 +235,16 @@ export function GiftFinderSection({
   return (
     <section
       id="gift-finder"
-      className="border-b border-[#E7E0D6] bg-white py-12 sm:py-16"
+      className="bg-[#F4F5F7] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-2">
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+            <h2 className="font-display text-2xl sm:text-[30px] font-extrabold tracking-[-0.02em] text-[#111318]">
               {sectionConfig?.title ||
                 "Подбор подарка за 15 секунд или электронный сертификат"}
             </h2>
-            <p className="text-sm sm:text-base text-[#475569]">
+            <p className="text-base text-[#525866]">
               {sectionConfig?.subtitle ||
                 "Укажите получателя, повод и бюджет, и сразу покажем лучшие готовые подарки или фотосувениры. Не знаете, что выбрать? Оформите подарочный сертификат."}
             </p>
@@ -255,10 +254,11 @@ export function GiftFinderSection({
             ariaLabel="Режим подбора"
             value={activeTab}
             onChange={setActiveTab}
+            className="bg-white"
             options={[
               {
                 id: "finder",
-                activeTone: "rose",
+                activeTone: "dark",
                 label: (
                   <>
                     <Sparkles className="h-4 w-4 shrink-0" />
@@ -282,10 +282,10 @@ export function GiftFinderSection({
 
         {activeTab === "finder" ? (
           <div key="finder-panel" className="tab-content-enter space-y-6">
-            <div className="space-y-4 border-y border-[#E7E0D6]/70 py-5">
-              <div className="space-y-1.5">
-                <span className="block text-xs font-extrabold uppercase tracking-wider text-[#475569]">
-                  1. Кому выбираем подарок?
+            <div className="space-y-4 border-y border-[#E4E7EC] py-5">
+              <div className="space-y-2">
+                <span className="block text-sm font-semibold text-[#525866]">
+                  Кому выбираем подарок
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {RECIPIENT_OPTIONS.map((opt) => {
@@ -296,10 +296,10 @@ export function GiftFinderSection({
                         type="button"
                         onClick={() => setRecipient(opt.id)}
                         aria-pressed={selected}
-                        className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors ${
+                        className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                           selected
-                            ? "bg-[#E11D48] text-white shadow-2xs"
-                            : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                            ? "bg-[#111318] text-white"
+                            : "bg-white text-[#111318] hover:bg-[#E4E7EC]"
                         }`}
                       >
                         {opt.label}
@@ -310,9 +310,9 @@ export function GiftFinderSection({
               </div>
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                <div className="space-y-1.5 lg:col-span-7">
-                  <span className="block text-xs font-extrabold uppercase tracking-wider text-[#475569]">
-                    2. Повод или скорость
+                <div className="space-y-2 lg:col-span-7">
+                  <span className="block text-sm font-semibold text-[#525866]">
+                    Повод или скорость
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {OCCASION_OPTIONS.map((opt) => {
@@ -323,10 +323,10 @@ export function GiftFinderSection({
                           type="button"
                           onClick={() => setOccasion(opt.id)}
                           aria-pressed={selected}
-                          className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
+                          className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                             selected
-                              ? "bg-[#0F172A] text-white"
-                              : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                              ? "bg-[#111318] text-white"
+                              : "bg-white text-[#111318] hover:bg-[#E4E7EC]"
                           }`}
                         >
                           {opt.label}
@@ -336,9 +336,9 @@ export function GiftFinderSection({
                   </div>
                 </div>
 
-                <div className="space-y-1.5 lg:col-span-5">
-                  <span className="block text-xs font-extrabold uppercase tracking-wider text-[#475569]">
-                    3. Бюджет
+                <div className="space-y-2 lg:col-span-5">
+                  <span className="block text-sm font-semibold text-[#525866]">
+                    Бюджет
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {BUDGET_OPTIONS.map((opt) => {
@@ -349,10 +349,10 @@ export function GiftFinderSection({
                           type="button"
                           onClick={() => setBudget(opt.id)}
                           aria-pressed={selected}
-                          className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
+                          className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                             selected
-                              ? "bg-[#0F766E] text-white"
-                              : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                              ? "bg-[#E11D48] text-white"
+                              : "bg-white text-[#111318] hover:bg-[#E4E7EC]"
                           }`}
                         >
                           {opt.label}
@@ -365,9 +365,9 @@ export function GiftFinderSection({
             </div>
 
             {candidates.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#E7E0D6] bg-[#FAF7F2] p-8 text-center space-y-3">
-                <p className="text-sm font-bold text-[#0F172A]">
-                  По такому точному сочетанию фильтров позиций не найдено.
+              <div className="rounded-2xl bg-white p-8 text-center space-y-3">
+                <p className="text-base font-semibold text-[#111318]">
+                  По такому сочетанию фильтров позиций не найдено.
                 </p>
                 <button
                   type="button"
@@ -376,7 +376,7 @@ export function GiftFinderSection({
                     setOccasion("all");
                     setBudget("all");
                   }}
-                  className="inline-flex min-h-[44px] items-center rounded-xl bg-[#0F172A] px-5 text-xs sm:text-sm font-bold text-white hover:bg-[#E11D48]"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-[#111318] px-5 text-sm font-semibold text-white hover:bg-[#E11D48]"
                 >
                   Показать все идеи
                 </button>
@@ -393,14 +393,14 @@ export function GiftFinderSection({
                   candidates.length - visibleCandidates.length;
                 return (
                   <>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                       {visibleCandidates.map((item) => (
                         <article
                           key={item.key}
-                          className="flex flex-col justify-between rounded-2xl bg-[#FAF7F2] p-4 transition-colors hover:bg-[#F3EDE2]"
+                          className="flex flex-col justify-between rounded-2xl bg-white p-5 transition-colors hover:bg-white/95"
                         >
-                          <div className="flex items-start gap-3">
-                            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-white">
+                          <div className="flex items-start gap-4">
+                            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[#F4F5F7]">
                               <SafeImage
                                 src={item.imageUrl}
                                 alt={item.title}
@@ -409,27 +409,27 @@ export function GiftFinderSection({
                               />
                             </div>
                             <div className="min-w-0 flex-1 space-y-1">
-                              <span className="block text-[11px] font-bold uppercase tracking-wide text-[#0F766E]">
+                              <span className="block text-sm font-medium text-[#525866]">
                                 {item.tag}
                               </span>
-                              <h3 className="font-display text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug">
+                              <h3 className="font-display text-base font-bold text-[#111318] leading-snug">
                                 {item.title}
                               </h3>
-                              <div className="font-mono-num text-sm font-extrabold text-[#E11D48]">
+                              <div className="font-mono-num text-base font-bold text-[#E11D48]">
                                 {item.priceDisplay}
                               </div>
                             </div>
                           </div>
 
-                          <div className="mt-4 flex flex-wrap items-center gap-2 pt-3 border-t border-[#E7E0D6]/70">
+                          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E4E7EC] pt-3">
                             {item.kind === "service" ? (
                               <button
                                 type="button"
                                 onClick={() => onSelectService(item.id)}
-                                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-xs font-bold text-white hover:bg-[#E11D48]"
+                                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#111318] px-3.5 text-sm font-semibold text-white hover:bg-[#E11D48]"
                               >
-                                <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                                <span>Примерить в 3D/2D</span>
+                                <Sparkles className="h-4 w-4 shrink-0" />
+                                <span>Примерить макет</span>
                               </button>
                             ) : item.product ? (
                               (() => {
@@ -466,10 +466,9 @@ export function GiftFinderSection({
 
                             <Link
                               href={item.href}
-                              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl bg-white px-3 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6]"
+                              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#F4F5F7] px-3.5 text-sm font-semibold text-[#111318] hover:bg-[#E4E7EC]"
                             >
-                              <span>Открыть</span>
-                              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                              Открыть
                             </Link>
                           </div>
                         </article>
@@ -481,7 +480,7 @@ export function GiftFinderSection({
                         <button
                           type="button"
                           onClick={() => setShowMoreIdeas(true)}
-                          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#F5F0E8] px-5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+                          className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-[#111318] transition-colors hover:bg-[#E4E7EC]"
                         >
                           Показать ещё {hiddenIdeasCount} идеи
                         </button>

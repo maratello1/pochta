@@ -250,9 +250,9 @@ export function ProductDetailClient({
           ]}
         />
 
-        <div className="grid grid-cols-1 gap-8 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-8 shadow-sm lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-8 shadow-sm lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F3EDE2]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F4F5F7]">
               <SafeImage
                 src={product.imageUrl}
                 alt={product.title}
@@ -292,20 +292,20 @@ export function ProductDetailClient({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 border-t border-[#E7E0D6]/70 pt-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 border-t border-[#E4E7EC]/70 pt-4 sm:grid-cols-2">
               <div className="text-xs sm:text-sm">
-                <div className="flex items-center gap-1.5 font-bold text-[#0F172A]">
+                <div className="flex items-center gap-1.5 font-bold text-[#111318]">
                   <Clock className="h-4 w-4 shrink-0 text-[#E11D48]" />
                   <span>{etaInfo.pickupHeadline}</span>
                 </div>
-                <p className="mt-1 text-[#475569]">{etaInfo.pickupDetail}</p>
+                <p className="mt-1 text-[#525866]">{etaInfo.pickupDetail}</p>
               </div>
               <div className="text-xs sm:text-sm">
-                <div className="flex items-center gap-1.5 font-bold text-[#0F172A]">
+                <div className="flex items-center gap-1.5 font-bold text-[#111318]">
                   <Truck className="h-4 w-4 shrink-0 text-[#0F766E]" />
                   <span>{etaInfo.courierEstimate}</span>
                 </div>
-                <p className="mt-1 text-[#475569]">{etaInfo.ozonEstimate}</p>
+                <p className="mt-1 text-[#525866]">{etaInfo.ozonEstimate}</p>
               </div>
             </div>
           </div>
@@ -323,19 +323,19 @@ export function ProductDetailClient({
                 {engagement.ratingStats.count > 0 && (
                   <a
                     href="#engagement-section"
-                    className="inline-flex items-center gap-1 rounded-full border border-[#E7E0D6] bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#0F172A] hover:border-[#FF6A00]"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#E4E7EC] bg-[#F4F5F7] px-3 py-1 text-xs font-bold text-[#111318] hover:border-[#FF6A00]"
                   >
                     <Star className="h-3.5 w-3.5 fill-[#FF6A00] text-[#FF6A00]" />
                     <span className="font-mono-num">
                       {engagement.ratingStats.average.toFixed(1)}
                     </span>
-                    <span className="text-[#475569]">
+                    <span className="text-[#525866]">
                       ({engagement.ratingStats.count})
                     </span>
                   </a>
                 )}
               </div>
-              <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[#0F172A]">
+              <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[#111318]">
                 {product.title}
               </h1>
               <div className="mt-3 flex flex-wrap items-baseline gap-3">
@@ -345,26 +345,26 @@ export function ProductDetailClient({
                     : product.priceDisplay}
                 </span>
                 {activeVariant && (
-                  <span className="text-xs sm:text-sm font-medium text-[#475569]">
+                  <span className="text-xs sm:text-sm font-medium text-[#525866]">
                     Прайс позиции: {product.priceDisplay}
                   </span>
                 )}
                 {!activeVariant && estimate && unitPrice > 0 && (
-                  <span className="text-xs sm:text-sm font-medium text-[#475569]">
+                  <span className="text-xs sm:text-sm font-medium text-[#525866]">
                     Расчёт в корзине от базовой цены ({formatRub(unitPrice)})
                   </span>
                 )}
               </div>
             </div>
 
-            <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
+            <p className="text-sm sm:text-base leading-relaxed text-[#525866]">
               {product.description}
             </p>
 
-            <div className="space-y-4 border-t border-[#E7E0D6]/80 pt-5">
+            <div className="space-y-4 border-t border-[#E4E7EC]/80 pt-5">
               {variants.length > 0 && (
                 <div>
-                  <span className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0F172A]">
+                  <span className="mb-1.5 block text-xs sm:text-sm font-bold text-[#111318]">
                     Выберите вариант / размер
                   </span>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -379,7 +379,7 @@ export function ProductDetailClient({
                           className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-colors ${
                             selected
                               ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
-                              : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                              : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
                           }`}
                         >
                           <span>{variant.label}</span>
@@ -396,7 +396,7 @@ export function ProductDetailClient({
               <div>
                 <label
                   htmlFor="pdp-wrap"
-                  className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0F172A]"
+                  className="mb-1.5 block text-xs sm:text-sm font-bold text-[#111318]"
                 >
                   Подарочная упаковка
                 </label>
@@ -404,7 +404,7 @@ export function ProductDetailClient({
                   id="pdp-wrap"
                   value={wrapOption}
                   onChange={(e) => setWrapOption(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm font-semibold text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm font-semibold text-[#111318] focus:border-[#E11D48] focus:outline-none"
                 >
                   {WRAP_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -417,7 +417,7 @@ export function ProductDetailClient({
               <div>
                 <label
                   htmlFor="pdp-note"
-                  className="mb-1.5 block text-xs sm:text-sm font-bold text-[#0F172A]"
+                  className="mb-1.5 block text-xs sm:text-sm font-bold text-[#111318]"
                 >
                   Пожелание / выбор персонажа (необязательно)
                 </label>
@@ -428,13 +428,13 @@ export function ProductDetailClient({
                   value={giftNote}
                   onChange={(e) => setGiftNote(e.target.value)}
                   placeholder="Например: фигурка №3 или добавить открытку к подарку"
-                  className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
                 />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <div>
-                  <span className="mb-1 block text-xs font-bold text-[#475569]">
+                  <span className="mb-1 block text-xs font-bold text-[#525866]">
                     Количество
                   </span>
                   <div className="flex items-center gap-2">
@@ -445,7 +445,7 @@ export function ProductDetailClient({
                         setQuantity(() => Math.max(1, effectiveQuantity - 1))
                       }
                       aria-label="Уменьшить количество"
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
@@ -455,7 +455,7 @@ export function ProductDetailClient({
                       max={maxSelectableQty}
                       onCommit={(next) => setQuantity(Math.min(maxSelectableQty, next))}
                       ariaLabel="Количество штук"
-                      className="min-h-[44px] w-14 rounded-xl border border-[#E7E0D6] bg-white px-2 text-center font-mono-num text-base font-extrabold text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+                      className="min-h-[44px] w-14 rounded-xl border border-[#E4E7EC] bg-white px-2 text-center font-mono-num text-base font-extrabold text-[#111318] focus:border-[#E11D48] focus:outline-none"
                     />
                     <button
                       type="button"
@@ -468,7 +468,7 @@ export function ProductDetailClient({
                         )
                       }
                       aria-label="Увеличить количество"
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
@@ -484,7 +484,7 @@ export function ProductDetailClient({
                           className={`min-h-[44px] rounded-xl px-3 font-mono-num text-xs font-bold transition-colors ${
                             effectiveQuantity === preset
                               ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
-                              : "bg-[#F5F0E8] text-[#475569] hover:bg-[#EAE2D6] hover:text-[#0F172A]"
+                              : "bg-[#F4F5F7] text-[#525866] hover:bg-[#E4E7EC] hover:text-[#111318]"
                           }`}
                         >
                           {preset} шт.
@@ -504,7 +504,7 @@ export function ProductDetailClient({
 
                 {unitPrice > 0 && (
                   <div className="text-right">
-                    <span className="block text-xs font-semibold text-[#475569]">
+                    <span className="block text-xs font-semibold text-[#525866]">
                       Итого ({effectiveQuantity} шт.):
                     </span>
                     <span className="font-mono-num text-2xl font-extrabold text-[#E11D48]">
@@ -520,9 +520,9 @@ export function ProductDetailClient({
               <form
                 id="pdp-waitlist-form"
                 onSubmit={handleWaitlistSubmit}
-                className="rounded-2xl border-2 border-[#0F172A]/15 bg-[#FAF7F2] p-4 sm:p-5 space-y-3"
+                className="rounded-2xl border-2 border-[#111318]/15 bg-[#F4F5F7] p-4 sm:p-5 space-y-3"
               >
-                <div className="flex items-center gap-2 font-display text-sm sm:text-base font-extrabold text-[#0F172A]">
+                <div className="flex items-center gap-2 font-display text-sm sm:text-base font-extrabold text-[#111318]">
                   <Bell className="h-4 w-4 text-[#FF6A00]" />
                   <span>Уведомить о поступлении в ТРК «Галерея»</span>
                 </div>
@@ -536,7 +536,7 @@ export function ProductDetailClient({
                     onChange={(e) => setWlName(e.target.value)}
                     placeholder="Ваше имя *"
                     aria-label="Имя для листа ожидания"
-                    className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A]"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318]"
                   />
                   <input
                     type="text"
@@ -547,7 +547,7 @@ export function ProductDetailClient({
                     onChange={(e) => setWlContact(e.target.value)}
                     placeholder="Телефон или @telegram *"
                     aria-label="Контакт для листа ожидания"
-                    className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A]"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318]"
                   />
                 </div>
                 <div className="hidden" aria-hidden="true">
@@ -560,7 +560,7 @@ export function ProductDetailClient({
                     onChange={(e) => setWlHp(e.target.value)}
                   />
                 </div>
-                <label className="flex cursor-pointer items-start gap-2 text-xs text-[#475569]">
+                <label className="flex cursor-pointer items-start gap-2 text-xs text-[#525866]">
                   <input
                     type="checkbox"
                     checked={wlConsent}
@@ -593,7 +593,7 @@ export function ProductDetailClient({
                 <button
                   type="submit"
                   disabled={wlSubmitting || !wlConsent}
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#FF6A00] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#111318] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#FF6A00] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
                 >
                   <Bell className="h-4 w-4 shrink-0" />
                   <span>{wlSubmitting ? "Сохраняем..." : "Сообщить о завозе"}</span>
@@ -625,7 +625,7 @@ export function ProductDetailClient({
                   <button
                     type="button"
                     onClick={() => setQuickOrderOpen(true)}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E7E0D6] bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:border-[#FF6A00] hover:text-[#EA580C]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E4E7EC] bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-[#111318] transition-colors hover:border-[#FF6A00] hover:text-[#EA580C]"
                   >
                     <Zap className="h-4 w-4 shrink-0 text-[#FF6A00]" />
                     <span>Купить в 1 клик</span>
@@ -635,7 +635,7 @@ export function ProductDetailClient({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E7E0D6] bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E4E7EC] bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-[#111318] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0 text-[#0F766E]" />
                     <span>WhatsApp</span>
@@ -666,7 +666,7 @@ export function ProductDetailClient({
                     className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors ${
                       favorited
                         ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                        : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
+                        : "border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48] hover:text-[#E11D48]"
                     }`}
                   >
                     <Heart className={`h-4 w-4 shrink-0 ${favorited ? "fill-current" : ""}`} />
@@ -702,13 +702,13 @@ export function ProductDetailClient({
         </div>
 
         {complementaryProducts.length > 0 && (
-          <div className="mt-10 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-7 shadow-xs space-y-4">
+          <div className="mt-10 rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-7 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
                   С этим часто покупают
                 </h2>
-                <p className="text-xs sm:text-sm text-[#475569]">
+                <p className="text-xs sm:text-sm text-[#525866]">
                   Соберите идеальный подарок
                 </p>
               </div>
@@ -739,7 +739,7 @@ export function ProductDetailClient({
         {relatedProducts.length > 0 && (
           <div className="mt-12 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
                 Похожие подарки из этой категории
               </h2>
               <Link
@@ -763,7 +763,7 @@ export function ProductDetailClient({
       {!drawerOpen && !quickOrderOpen && (
         <div
           data-mobile-pdp-bar="true"
-          className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-[#E7E0D6] bg-white/95 px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-[#E4E7EC] bg-white/95 px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden"
         >
           <div className="min-w-0">
             <div className="whitespace-nowrap font-mono-num text-lg font-extrabold leading-tight text-[#E11D48]">
@@ -771,7 +771,7 @@ export function ProductDetailClient({
                 ? formatRub(unitPrice * effectiveQuantity)
                 : product.priceDisplay}
             </div>
-            <div className="truncate text-xs font-semibold text-[#475569]">
+            <div className="truncate text-xs font-semibold text-[#525866]">
               {isOutOfStock ? "Нет в наличии" : `${effectiveQuantity} шт.`}
             </div>
           </div>
@@ -782,7 +782,7 @@ export function ProductDetailClient({
                 const el = document.getElementById("pdp-waitlist-form");
                 el?.scrollIntoView({ behavior: "smooth", block: "center" });
               }}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2 text-xs sm:text-sm font-bold text-white"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111318] px-4 py-2 text-xs sm:text-sm font-bold text-white"
             >
               <Bell className="h-4 w-4 shrink-0" />
               <span>Сообщить о завозе</span>

@@ -33,10 +33,10 @@ export function BrandLogo({
       ? "font-sans text-[9.5px] font-extrabold tracking-[0.06em] text-[#E11D48]"
       : "font-sans text-[7px] font-extrabold tracking-[0.05em] text-[#E11D48]";
   const stampBottomClass = isSm
-    ? "font-sans -mt-0.5 text-[6px] sm:text-[6.5px] font-bold italic text-[#0F172A]"
+    ? "font-sans -mt-0.5 text-[6px] sm:text-[6.5px] font-bold italic text-[#111318]"
     : size === "lg"
-      ? "font-sans -mt-0.5 text-[9.5px] font-bold italic text-[#0F172A]"
-      : "font-sans -mt-0.5 text-[7px] font-bold italic text-[#0F172A]";
+      ? "font-sans -mt-0.5 text-[9.5px] font-bold italic text-[#111318]"
+      : "font-sans -mt-0.5 text-[7px] font-bold italic text-[#111318]";
 
   return (
     <div className={`inline-flex items-center shrink-0 ${isSm ? "gap-2 sm:gap-3" : "gap-3"}`}>
@@ -92,7 +92,7 @@ export function BrandLogo({
         <div className="flex min-w-0 flex-col leading-tight">
           <div className="flex items-baseline gap-1 sm:gap-1.5 whitespace-nowrap">
             <span
-              className={`font-display font-extrabold tracking-tight text-[#0F172A] ${
+              className={`font-display font-extrabold tracking-tight text-[#111318] ${
                 isSm ? "text-[13px] sm:text-base" : "text-sm sm:text-base"
               }`}
             >
@@ -145,14 +145,14 @@ export function SafeImage({
   if (!src || hasError) {
     return (
       <div
-        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F3EDE2] to-[#E7E0D6] p-4 text-center ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center bg-[#F4F5F7] p-4 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-[#E11D48]/30 bg-white text-[#E11D48] shadow-sm">
+        <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#E11D48] shadow-xs">
           <Gift className="h-6 w-6" />
         </div>
-        <span className="font-display text-xs font-semibold text-[#0F172A]">
+        <span className="font-display text-xs font-semibold text-[#111318]">
           {labelFallback}
         </span>
       </div>

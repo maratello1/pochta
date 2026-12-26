@@ -24,7 +24,7 @@ export default async function OfferPage() {
       subtitle="Условия заказа, оплаты (54-ФЗ), доставки и возврата товаров по ст. 494 ГК РФ и Закону РФ «О защите прав потребителей»."
     >
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           1. Общие положения и предмет оферты
         </h2>
         <p>
@@ -37,7 +37,7 @@ export default async function OfferPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           2. Порядок оформления заказа и согласования макета
         </h2>
         <p>
@@ -52,10 +52,10 @@ export default async function OfferPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           3. Оплата, применение ККТ (54-ФЗ) и получение заказа
         </h2>
-        <ul className="list-disc space-y-1.5 pl-5 text-[#475569]">
+        <ul className="list-disc space-y-1.5 pl-5 text-[#525866]">
           <li>
             Оплата принимается в рублях РФ наличными, банковской картой, через
             СБП / QR-код или по счёту для юридических лиц.
@@ -69,7 +69,7 @@ export default async function OfferPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           4. Условия возврата и обмена (ст. 26.1 ЗоЗПП)
         </h2>
         <p>{settings.returnPolicySummary}</p>

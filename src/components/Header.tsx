@@ -11,7 +11,6 @@ import {
   RotateCcw,
   Search,
   ShoppingBag,
-  Sparkles,
   User,
   X,
 } from "lucide-react";
@@ -138,7 +137,7 @@ const SCHEME_OPTIONS: {
   fg: string;
   border: string;
 }[] = [
-  { id: "bw", label: "Чёрным по белому", bg: "#FFFFFF", fg: "#0F172A", border: "#94A3B8" },
+  { id: "bw", label: "Чёрным по белому", bg: "#FFFFFF", fg: "#111318", border: "#94A3B8" },
   { id: "wb", label: "Белым по чёрному", bg: "#09090B", fg: "#FAFAFA", border: "#3F3F46" },
   { id: "blue", label: "Тёмно-синим по голубому", bg: "#9DD1FF", fg: "#063462", border: "#063462" },
   { id: "beige", label: "Коричневым по бежевому", bg: "#F7F3D6", fg: "#4D4B43", border: "#A8A29E" },
@@ -283,12 +282,12 @@ export function Header({ settings }: HeaderProps) {
           data-a11y-toolbar="true"
           role="region"
           aria-label="Панель настроек для слабовидящих (ГОСТ Р 52872-2019)"
-          className="border-b border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-[13px] leading-tight text-[#0F172A] sm:px-6 lg:px-8"
+          className="border-b border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-[13px] leading-tight text-[#111318] sm:px-6 lg:px-8"
         >
           <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <div className="flex items-center gap-1.5">
-                <span className="whitespace-nowrap font-semibold text-[#475569]">
+                <span className="whitespace-nowrap font-semibold text-[#525866]">
                   Размер:
                 </span>
                 <div className="inline-flex items-center rounded-lg border border-[#CBD5E1] bg-white p-0.5 shadow-2xs">
@@ -304,7 +303,7 @@ export function Header({ settings }: HeaderProps) {
                         aria-label={opt.title}
                         className={`inline-flex min-h-[44px] min-w-[44px] whitespace-nowrap items-center justify-center rounded-md px-2.5 text-[13px] font-bold transition-colors ${
                           active
-                            ? "bg-[#0F172A] text-white"
+                            ? "bg-[#111318] text-white"
                             : "text-[#334155] hover:bg-[#F1F5F9]"
                         }`}
                       >
@@ -316,7 +315,7 @@ export function Header({ settings }: HeaderProps) {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="whitespace-nowrap font-semibold text-[#475569]">
+                <span className="whitespace-nowrap font-semibold text-[#525866]">
                   Цвет:
                 </span>
                 <div className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white p-0.5 shadow-2xs">
@@ -337,7 +336,7 @@ export function Header({ settings }: HeaderProps) {
                           borderColor: item.border,
                         }}
                         className={`inline-flex min-h-[44px] min-w-[44px] whitespace-nowrap items-center justify-center rounded-md border px-2 text-[14px] font-extrabold transition-colors ${
-                          active ? "ring-2 ring-[#0F172A] ring-offset-1" : "opacity-90 hover:opacity-100"
+                          active ? "ring-2 ring-[#111318] ring-offset-1" : "opacity-90 hover:opacity-100"
                         }`}
                       >
                         Ц
@@ -348,7 +347,7 @@ export function Header({ settings }: HeaderProps) {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="whitespace-nowrap font-semibold text-[#475569]">
+                <span className="whitespace-nowrap font-semibold text-[#525866]">
                   Картинки:
                 </span>
                 <div className="inline-flex items-center rounded-lg border border-[#CBD5E1] bg-white p-0.5 shadow-2xs">
@@ -363,7 +362,7 @@ export function Header({ settings }: HeaderProps) {
                         title={opt.title}
                         className={`inline-flex min-h-[44px] min-w-[44px] whitespace-nowrap items-center justify-center rounded-md px-2.5 text-[13px] font-semibold transition-colors ${
                           active
-                            ? "bg-[#0F172A] text-white"
+                            ? "bg-[#111318] text-white"
                             : "text-[#334155] hover:bg-[#F1F5F9]"
                         }`}
                       >
@@ -375,7 +374,7 @@ export function Header({ settings }: HeaderProps) {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="whitespace-nowrap font-semibold text-[#475569]">
+                <span className="whitespace-nowrap font-semibold text-[#525866]">
                   Интервал:
                 </span>
                 <div className="inline-flex items-center rounded-lg border border-[#CBD5E1] bg-white p-0.5 shadow-2xs">
@@ -389,7 +388,7 @@ export function Header({ settings }: HeaderProps) {
                         aria-pressed={active}
                         className={`inline-flex min-h-[44px] whitespace-nowrap items-center justify-center rounded-md px-2.5 text-[13px] font-semibold transition-colors ${
                           active
-                            ? "bg-[#0F172A] text-white"
+                            ? "bg-[#111318] text-white"
                             : "text-[#334155] hover:bg-[#F1F5F9]"
                         }`}
                       >
@@ -401,7 +400,7 @@ export function Header({ settings }: HeaderProps) {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="whitespace-nowrap font-semibold text-[#475569]">
+                <span className="whitespace-nowrap font-semibold text-[#525866]">
                   Шрифт:
                 </span>
                 <div className="inline-flex items-center rounded-lg border border-[#CBD5E1] bg-white p-0.5 shadow-2xs">
@@ -415,7 +414,7 @@ export function Header({ settings }: HeaderProps) {
                         aria-pressed={active}
                         className={`inline-flex min-h-[44px] whitespace-nowrap items-center justify-center rounded-md px-2.5 text-[13px] font-semibold transition-colors ${
                           active
-                            ? "bg-[#0F172A] text-white"
+                            ? "bg-[#111318] text-white"
                             : "text-[#334155] hover:bg-[#F1F5F9]"
                         }`}
                       >
@@ -431,7 +430,7 @@ export function Header({ settings }: HeaderProps) {
               <button
                 type="button"
                 onClick={resetA11ySettings}
-                className="inline-flex min-h-[44px] whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 text-[13px] font-semibold text-[#0F172A] transition-colors hover:bg-[#F1F5F9]"
+                className="inline-flex min-h-[44px] whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 text-[13px] font-semibold text-[#111318] transition-colors hover:bg-[#F1F5F9]"
               >
                 <RotateCcw className="h-3.5 w-3.5 shrink-0" />
                 <span>Сбросить</span>
@@ -439,7 +438,7 @@ export function Header({ settings }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => updateA11y({ ...a11y, enabled: false })}
-                className="inline-flex min-h-[44px] whitespace-nowrap items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] px-3.5 text-[13px] font-bold text-white transition-colors hover:bg-[#1E293B]"
+                className="inline-flex min-h-[44px] whitespace-nowrap items-center justify-center gap-1.5 rounded-lg bg-[#111318] px-3.5 text-[13px] font-bold text-white transition-colors hover:bg-[#1E293B]"
               >
                 <Eye className="h-3.5 w-3.5 shrink-0" />
                 <span>Обычная версия</span>
@@ -450,25 +449,21 @@ export function Header({ settings }: HeaderProps) {
       )}
 
       {settings.promoActive && settings.promoBannerText.trim().length > 0 && (
-        <div className="bg-[#0F172A] px-3 py-2 text-center text-xs sm:text-sm font-medium text-white">
+        <div className="border-b border-[#E4E7EC] bg-[#F4F5F7] px-3 py-1.5 text-center text-[13px] font-medium text-[#525866]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#FF6A00] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
-              <Sparkles className="h-3 w-3" />
-              Акция
-            </span>
-            <span className="whitespace-normal leading-snug text-slate-100">
+            <span className="whitespace-normal leading-snug">
               {settings.promoBannerText}
             </span>
             {settings.promoAdErid && settings.promoAdErid.trim().length > 0 && (
-              <span className="rounded-md border border-slate-600 bg-slate-800 px-2 py-0.5 font-mono-num text-xs font-semibold text-slate-200">
-                Реклама · erid: {settings.promoAdErid.trim()}
+              <span className="font-mono-num text-[13px] text-[#525866]">
+                Реклама, erid: {settings.promoAdErid.trim()}
               </span>
             )}
           </div>
         </div>
       )}
 
-      <div className="border-b border-[#E7E0D6] bg-[#FAF7F2]/95 backdrop-blur-md">
+      <div className="border-b border-[#E4E7EC] bg-white/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 lg:px-6">
           <Link
             href="/"
@@ -494,10 +489,10 @@ export function Header({ settings }: HeaderProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex min-h-[44px] whitespace-nowrap items-center rounded-xl px-2 min-[1360px]:px-2.5 py-2 text-[13px] min-[1360px]:text-sm font-semibold transition-colors ${
+                  className={`inline-flex min-h-[44px] whitespace-nowrap items-center rounded-lg px-2.5 py-2 text-[13px] min-[1360px]:text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-white text-[#E11D48] shadow-2xs"
-                      : "text-[#0F172A] hover:bg-white hover:text-[#E11D48]"
+                      ? "bg-[#F4F5F7] text-[#E11D48] font-semibold"
+                      : "text-[#111318] hover:bg-[#F4F5F7] hover:text-[#E11D48]"
                   }`}
                 >
                   {item.label}
@@ -506,13 +501,13 @@ export function Header({ settings }: HeaderProps) {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Поиск по каталогу и услугам"
               title="Поиск по каталогу (Ctrl+K)"
-              className="inline-flex h-11 w-11 min-[1536px]:w-auto shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-xl border border-[#E7E0D6] bg-white min-[1536px]:px-3 py-2 text-xs font-bold text-[#0F172A] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="inline-flex h-11 w-11 min-[1536px]:w-auto shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-xl bg-transparent min-[1536px]:px-3 py-2 text-[13px] font-semibold text-[#111318] transition-colors hover:bg-[#F4F5F7] hover:text-[#E11D48]"
             >
               <Search className="h-4 w-4 shrink-0" />
               <span className="hidden min-[1536px]:inline">Поиск</span>
@@ -528,10 +523,10 @@ export function Header({ settings }: HeaderProps) {
                   : "Включить версию для слабовидящих (ГОСТ Р 52872-2019)"
               }
               title="Версия для слабовидящих (ГОСТ Р 52872-2019)"
-              className={`relative hidden min-[430px]:inline-flex h-11 w-11 lg:w-auto shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-xl border lg:px-2.5 min-[1536px]:px-3 py-2 text-xs font-bold transition-colors ${
+              className={`relative hidden min-[430px]:inline-flex h-11 w-11 lg:w-auto shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-xl lg:px-2.5 min-[1536px]:px-3 py-2 text-[13px] font-semibold transition-colors ${
                 a11y.enabled
-                  ? "border-[#0F172A] bg-[#0F172A] text-white"
-                  : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F172A]"
+                  ? "bg-[#111318] text-white"
+                  : "bg-transparent text-[#111318] hover:bg-[#F4F5F7]"
               }`}
             >
               <Eye className="h-4 w-4 shrink-0" />
@@ -545,10 +540,10 @@ export function Header({ settings }: HeaderProps) {
               href="/orders"
               aria-label="Личный кабинет и статус заказа"
               title="Личный кабинет и статус заказа"
-              className={`hidden md:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+              className={`hidden md:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
                 pathname === "/orders"
-                  ? "border-[#0F172A] bg-[#0F172A] text-white"
-                  : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
+                  ? "bg-[#111318] text-white"
+                  : "bg-transparent text-[#111318] hover:bg-[#F4F5F7] hover:text-[#E11D48]"
               }`}
             >
               <User className="h-4 w-4 shrink-0" />
@@ -559,11 +554,11 @@ export function Header({ settings }: HeaderProps) {
               onClick={() => openDrawer("favorites")}
               aria-label={`Избранное (${favoritesCount})`}
               title="Сохранённые подарки и услуги"
-              className="relative hidden md:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#0F172A] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="relative hidden md:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-transparent text-[#111318] transition-colors hover:bg-[#F4F5F7] hover:text-[#E11D48]"
             >
               <Heart className={`h-4 w-4 shrink-0 ${favoritesCount > 0 ? "fill-[#E11D48] text-[#E11D48]" : ""}`} />
               {favoritesCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#0F172A] px-1 font-mono-num text-[11px] font-extrabold text-white shadow-xs">
+                <span className="absolute -top-0.5 -right-0.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#111318] px-1 font-mono-num text-[11px] font-bold text-white">
                   {favoritesCount}
                 </span>
               )}
@@ -573,10 +568,10 @@ export function Header({ settings }: HeaderProps) {
               type="button"
               onClick={() => openDrawer("cart")}
               aria-label={`Корзина заказов (${totalCount} шт.)`}
-              className={`relative inline-flex h-11 w-11 sm:w-auto shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-xl border sm:px-3.5 py-2 text-xs sm:text-sm font-bold shadow-xs transition-colors ${
+              className={`relative inline-flex h-11 w-11 sm:w-auto shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-full sm:px-4 py-2 text-sm font-semibold transition-colors ${
                 pathname === "/cart" || pathname === "/checkout" || totalCount > 0
-                  ? "border-[#E11D48] bg-[#E11D48] text-white hover:bg-[#BE123C]"
-                  : "border-[#0F172A] bg-[#0F172A] text-white hover:border-[#E11D48] hover:bg-[#E11D48]"
+                  ? "bg-[#E11D48] text-white hover:bg-[#BE123C]"
+                  : "bg-[#111318] text-white hover:bg-[#E11D48]"
               }`}
             >
               <ShoppingBag className="h-4 w-4 shrink-0" />
@@ -584,7 +579,7 @@ export function Header({ settings }: HeaderProps) {
               {totalCount > 0 && (
                 <span
                   key={totalCount}
-                  className="badge-pop absolute -top-1.5 -right-1.5 sm:static inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1.5 font-mono-num text-[11px] font-extrabold text-[#E11D48] shadow-xs sm:shadow-none"
+                  className="badge-pop absolute -top-1 -right-1 sm:static inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1.5 font-mono-num text-[11px] font-bold text-[#E11D48]"
                 >
                   {totalCount}
                 </span>
@@ -595,7 +590,7 @@ export function Header({ settings }: HeaderProps) {
               href={settings.telegramManagerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center gap-2 rounded-xl bg-[#E11D48] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-[background-color,transform] duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
+              className="hidden sm:inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-[#E11D48] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#BE123C]"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
               <span>Написать</span>
@@ -604,7 +599,7 @@ export function Header({ settings }: HeaderProps) {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex xl:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#0F172A] transition-colors hover:border-[#E11D48]"
+              className="inline-flex xl:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-transparent text-[#111318] transition-colors hover:bg-[#F4F5F7]"
               aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
               aria-expanded={mobileOpen}
             >
@@ -626,17 +621,17 @@ export function Header({ settings }: HeaderProps) {
           className="fixed inset-0 z-50 xl:hidden"
         >
           <div
-            className="fixed inset-0 bg-[#0F172A]/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#111318]/60 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 mx-3 mt-3 max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 shadow-2xl">
-            <div className="mb-3 flex items-center justify-between border-b border-[#E7E0D6] pb-3">
+          <div className="relative z-10 mx-3 mt-3 max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-[#E4E7EC] bg-white p-4 shadow-2xl">
+            <div className="mb-3 flex items-center justify-between border-b border-[#E4E7EC] pb-3">
               <BrandLogo variant="balloon" size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#0F172A]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#111318]"
                 aria-label="Свернуть панель меню"
               >
                 <X className="h-5 w-5" />
@@ -649,7 +644,7 @@ export function Header({ settings }: HeaderProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center justify-between rounded-xl bg-white px-4 py-2.5 text-base font-semibold text-[#0F172A] border border-[#E7E0D6]/70"
+                  className="flex min-h-[44px] items-center justify-between rounded-xl bg-white px-4 py-2.5 text-base font-semibold text-[#111318] border border-[#E4E7EC]/70"
                 >
                   <span>
                     {item.label}
@@ -668,7 +663,7 @@ export function Header({ settings }: HeaderProps) {
                   setMobileOpen(false);
                   openDrawer("favorites");
                 }}
-                className="flex min-h-[44px] items-center justify-between rounded-xl bg-white px-4 py-2.5 text-base font-semibold text-[#0F172A] border border-[#E7E0D6]/70"
+                className="flex min-h-[44px] items-center justify-between rounded-xl bg-white px-4 py-2.5 text-base font-semibold text-[#111318] border border-[#E4E7EC]/70"
               >
                 <span className="inline-flex items-center gap-2">
                   <Heart className="h-4 w-4 text-[#E11D48]" />
@@ -687,8 +682,8 @@ export function Header({ settings }: HeaderProps) {
                 aria-pressed={a11y.enabled}
                 className={`mt-1 flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${
                   a11y.enabled
-                    ? "border-[#0F172A] bg-[#0F172A] text-white"
-                    : "border-[#E7E0D6] bg-white text-[#0F172A]"
+                    ? "border-[#111318] bg-[#111318] text-white"
+                    : "border-[#E4E7EC] bg-white text-[#111318]"
                 }`}
               >
                 <Eye className="h-4 w-4 shrink-0" />

@@ -105,14 +105,14 @@ export function CookieConsentBanner() {
       aria-label="Уведомление об использовании файлов cookie"
       className="fixed inset-x-0 bottom-0 z-50 p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:p-4"
     >
-      <div className="mx-auto max-h-[82dvh] max-w-5xl overflow-y-auto rounded-2xl border border-[#0F172A]/20 bg-white/95 px-4 py-3 shadow-xl backdrop-blur-md">
+      <div className="mx-auto max-h-[82dvh] max-w-5xl overflow-y-auto rounded-2xl border border-[#111318]/20 bg-white/95 px-4 py-3 shadow-xl backdrop-blur-md">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
             <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-[#E11D48] sm:mt-0">
               <Cookie className="h-4 w-4" />
             </div>
-            <p className="text-xs sm:text-sm leading-snug text-[#475569]">
-              <strong className="font-bold text-[#0F172A]">Cookie (152-ФЗ): </strong>
+            <p className="text-xs sm:text-sm leading-snug text-[#525866]">
+              <strong className="font-bold text-[#111318]">Cookie (152-ФЗ): </strong>
               используем технические cookie для корзины и заявок. Аналитика
               отключена до вашего согласия.{" "}
               <Link
@@ -128,7 +128,7 @@ export function CookieConsentBanner() {
             <button
               type="button"
               onClick={() => savePreferences(false)}
-              className="inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center whitespace-nowrap rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-bold text-[#0F172A] hover:border-[#0F172A]"
+              className="inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center whitespace-nowrap rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3 py-2 text-xs font-bold text-[#111318] hover:border-[#111318]"
             >
               Только обязательные
             </button>
@@ -136,7 +136,7 @@ export function CookieConsentBanner() {
               type="button"
               onClick={() => setSettingsExpanded((prev) => !prev)}
               aria-expanded={settingsExpanded}
-              className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl border border-[#0F172A]/25 bg-white px-3 py-2 text-xs font-bold text-[#0F172A] hover:border-[#0F172A]"
+              className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl border border-[#111318]/25 bg-white px-3 py-2 text-xs font-bold text-[#111318] hover:border-[#111318]"
             >
               Настроить
             </button>
@@ -155,7 +155,7 @@ export function CookieConsentBanner() {
                   setForceOpen(false);
                 }}
                 aria-label="Закрыть настройки cookie"
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -164,9 +164,9 @@ export function CookieConsentBanner() {
         </div>
 
         {settingsExpanded && (
-          <div className="mt-3 space-y-3 border-t border-[#E7E0D6] pt-3">
+          <div className="mt-3 space-y-3 border-t border-[#E4E7EC] pt-3">
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <label className="flex min-h-[44px] items-start gap-2.5 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] p-3 text-xs sm:text-sm text-[#0F172A]">
+              <label className="flex min-h-[44px] items-start gap-2.5 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] p-3 text-xs sm:text-sm text-[#111318]">
                 <input
                   type="checkbox"
                   checked
@@ -175,13 +175,13 @@ export function CookieConsentBanner() {
                 />
                 <span>
                   <strong className="block">Обязательные технические cookie</strong>
-                  <span className="text-xs text-[#475569]">
+                  <span className="text-xs text-[#525866]">
                     Безопасность, работа калькулятора и сохранение настроек.
                   </span>
                 </span>
               </label>
 
-              <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-xl border border-[#E7E0D6] bg-white p-3 text-xs sm:text-sm text-[#0F172A] hover:border-[#E11D48]/50">
+              <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-xl border border-[#E4E7EC] bg-white p-3 text-xs sm:text-sm text-[#111318] hover:border-[#E11D48]/50">
                 <input
                   type="checkbox"
                   checked={analyticsEnabled}
@@ -192,7 +192,7 @@ export function CookieConsentBanner() {
                   <strong className="block">
                     Аналитические и функциональные cookie
                   </strong>
-                  <span className="text-xs text-[#475569]">
+                  <span className="text-xs text-[#525866]">
                     Статистика посещаемости и улучшение удобства каталога (без
                     согласия заблокированы).
                   </span>
@@ -201,14 +201,14 @@ export function CookieConsentBanner() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525866]">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#0F766E]" />
                 <span>Локализация и хранение данных в РФ</span>
               </span>
               <button
                 type="button"
                 onClick={() => savePreferences(analyticsEnabled)}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#0F172A] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#0F172A] hover:bg-[#FAF7F2]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#111318] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#111318] hover:bg-[#F4F5F7]"
               >
                 Сохранить выбор
               </button>

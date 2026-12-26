@@ -130,9 +130,9 @@ export function GiftCertificateStudio({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-      <div className="rounded-3xl border border-[#E7E0D6] bg-[#FAF7F2] p-5 sm:p-6 space-y-5 lg:col-span-6">
+      <div className="rounded-3xl bg-[#F4F5F7] p-5 sm:p-6 space-y-5 lg:col-span-6">
         <div>
-          <span className="mb-2 block text-xs font-bold text-[#0F172A]">
+          <span className="mb-2 block text-xs font-bold text-[#111318]">
             1. Номинал сертификата
           </span>
           <div className="flex flex-wrap gap-2">
@@ -147,7 +147,7 @@ export function GiftCertificateStudio({
                   className={`min-h-[44px] rounded-xl border px-4 font-mono-num text-sm font-extrabold transition-colors ${
                     selected
                       ? "border-[#E11D48] bg-[#E11D48] text-white shadow-xs"
-                      : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]"
+                      : "border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48]"
                   }`}
                 >
                   {formatRub(amt)}
@@ -158,7 +158,7 @@ export function GiftCertificateStudio({
         </div>
 
         <div>
-          <span className="mb-2 block text-xs font-bold text-[#0F172A]">
+          <span className="mb-2 block text-xs font-bold text-[#111318]">
             2. Оформление открытки
           </span>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -172,8 +172,8 @@ export function GiftCertificateStudio({
                   aria-pressed={selected}
                   className={`flex min-h-[48px] items-center gap-3 rounded-xl border px-3 py-2 text-left transition-colors ${
                     selected
-                      ? "border-[#0F172A] bg-white ring-1 ring-[#0F172A]"
-                      : "border-[#E7E0D6] bg-white/80 hover:border-[#0F172A]/50"
+                      ? "border-[#111318] bg-white ring-1 ring-[#111318]"
+                      : "border-[#E4E7EC] bg-white/80 hover:border-[#111318]/50"
                   }`}
                 >
                   <span
@@ -185,10 +185,10 @@ export function GiftCertificateStudio({
                     aria-hidden="true"
                   />
                   <span className="min-w-0">
-                    <span className="block truncate text-xs sm:text-sm font-bold text-[#0F172A]">
+                    <span className="block truncate text-xs sm:text-sm font-bold text-[#111318]">
                       {theme.label}
                     </span>
-                    <span className="block truncate text-[11px] text-[#475569]">
+                    <span className="block truncate text-[11px] text-[#525866]">
                       {theme.tagline}
                     </span>
                   </span>
@@ -202,7 +202,7 @@ export function GiftCertificateStudio({
           <div>
             <label
               htmlFor="cert-recipient"
-              className="mb-1.5 block text-xs font-bold text-[#0F172A]"
+              className="mb-1.5 block text-xs font-bold text-[#111318]"
             >
               3. Кому дарим
             </label>
@@ -213,13 +213,13 @@ export function GiftCertificateStudio({
               value={certRecipient}
               onChange={(e) => setCertRecipient(e.target.value)}
               placeholder="Например: Сестре Амине"
-              className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
             />
           </div>
           <div>
             <label
               htmlFor="cert-sender"
-              className="mb-1.5 block text-xs font-bold text-[#0F172A]"
+              className="mb-1.5 block text-xs font-bold text-[#111318]"
             >
               4. От кого (необязательно)
             </label>
@@ -230,7 +230,7 @@ export function GiftCertificateStudio({
               value={certSender}
               onChange={(e) => setCertSender(e.target.value)}
               placeholder="Например: От Марата"
-              className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
             />
           </div>
         </div>
@@ -238,7 +238,7 @@ export function GiftCertificateStudio({
         <div className="space-y-2">
           <label
             htmlFor="cert-message"
-            className="block text-xs font-bold text-[#0F172A]"
+            className="block text-xs font-bold text-[#111318]"
           >
             5. Тёплое пожелание
           </label>
@@ -248,7 +248,7 @@ export function GiftCertificateStudio({
             maxLength={140}
             value={certMessage}
             onChange={(e) => setCertMessage(e.target.value)}
-            className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+            className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
           />
           <div className="flex flex-wrap gap-1.5">
             {WISH_PRESETS.map((preset) => (
@@ -256,7 +256,7 @@ export function GiftCertificateStudio({
                 key={preset}
                 type="button"
                 onClick={() => setCertMessage(preset)}
-                className="min-h-[44px] rounded-xl border border-[#E7E0D6] bg-white px-3 text-xs font-semibold text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]"
+                className="min-h-[44px] rounded-xl border border-[#E4E7EC] bg-white px-3 text-xs font-semibold text-[#525866] hover:border-[#111318] hover:text-[#111318]"
               >
                 {preset}
               </button>
@@ -284,7 +284,7 @@ export function GiftCertificateStudio({
             type="button"
             disabled={certDownloading}
             onClick={() => void handleDownloadCertificate()}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E7E0D6] bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0F172A] hover:border-[#0F172A] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E4E7EC] bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#111318] hover:border-[#111318] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
           >
             <Download className="h-4 w-4 shrink-0" />
             <span>{certDownloading ? "Готовим PNG..." : "Скачать PNG"}</span>
@@ -296,7 +296,7 @@ export function GiftCertificateStudio({
             className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors ${
               textCopied
                 ? "toast-spring-enter border-[#0F766E] bg-emerald-50 text-[#0F766E]"
-                : "border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#0F172A]"
+                : "border-[#E4E7EC] bg-white text-[#111318] hover:border-[#111318]"
             }`}
           >
             {textCopied ? (
@@ -412,7 +412,7 @@ export function GiftCertificateStudio({
               </span>
               <span
                 className={`rounded-md px-2 py-0.5 font-mono-num text-[11px] font-bold ${
-                  previewIsDark ? "bg-slate-700 text-slate-100" : "bg-[#FAF7F2] text-[#0F172A]"
+                  previewIsDark ? "bg-slate-700 text-slate-100" : "bg-[#F4F5F7] text-[#111318]"
                 }`}
               >
                 {activeTheme.label}

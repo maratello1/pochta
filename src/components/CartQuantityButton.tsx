@@ -104,7 +104,7 @@ interface CartQuantityButtonProps {
 export function CartQuantityButton({
   addInput,
   addLabel = "В корзину",
-  idleClassName = "bg-[#0F172A] text-white hover:bg-[#E11D48]",
+  idleClassName = "bg-[#111318] text-white hover:bg-[#E11D48]",
   className = "",
 }: CartQuantityButtonProps) {
   const { items, addItem, updateQuantity } = useCart();

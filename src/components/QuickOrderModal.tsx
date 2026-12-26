@@ -164,19 +164,19 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
       aria-label="Быстрый заказ в 1 клик"
     >
       <div
-        className="fixed inset-0 bg-[#0F172A]/65 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#111318]/65 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="modal-enter relative z-10 max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E7E0D6] bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-7 shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-[#E7E0D6] pb-3.5">
+      <div className="modal-enter relative z-10 max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#E4E7EC] bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-7 shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-[#E4E7EC] pb-3.5">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
               <Zap className="h-3.5 w-3.5 text-[#FF6A00]" />
               <span>Быстрый заказ без корзины</span>
             </span>
-            <h2 className="mt-1.5 font-display text-lg sm:text-xl font-extrabold text-[#0F172A]">
+            <h2 className="mt-1.5 font-display text-lg sm:text-xl font-extrabold text-[#111318]">
               {createdOrder ? `Заявка ${createdOrder.id} создана!` : item.shortLabel}
             </h2>
           </div>
@@ -185,7 +185,7 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Закрыть окно быстрого заказа"
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -214,14 +214,14 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
               <Link
                 href={`/orders?id=${encodeURIComponent(createdOrder.id)}`}
                 onClick={onClose}
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-xl bg-[#0F172A] px-4 py-2 text-sm font-bold text-white hover:bg-[#E11D48]"
+                className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-xl bg-[#111318] px-4 py-2 text-sm font-bold text-white hover:bg-[#E11D48]"
               >
                 Отследить статус →
               </Link>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-2 text-sm font-bold text-[#0F172A]"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-4 py-2 text-sm font-bold text-[#111318]"
               >
                 Закрыть
               </button>
@@ -229,10 +229,10 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-3 text-xs sm:text-sm">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] px-4 py-3 text-xs sm:text-sm">
               <div className="min-w-0">
-                <div className="font-bold text-[#0F172A]">{item.title}</div>
-                <div className="text-[#475569]">
+                <div className="font-bold text-[#111318]">{item.title}</div>
+                <div className="text-[#525866]">
                   {item.variantLabel} · {item.quantity} шт.
                 </div>
               </div>
@@ -247,7 +247,7 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
               <div>
                 <label
                   htmlFor="quick-order-name"
-                  className="mb-1 block text-xs font-bold text-[#0F172A]"
+                  className="mb-1 block text-xs font-bold text-[#111318]"
                 >
                   Ваше имя *
                 </label>
@@ -260,14 +260,14 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Алина"
-                  className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="quick-order-phone"
-                  className="mb-1 block text-xs font-bold text-[#0F172A]"
+                  className="mb-1 block text-xs font-bold text-[#111318]"
                 >
                   Телефон / WhatsApp *
                 </label>
@@ -280,7 +280,7 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="+7 (928) 000-00-00"
-                  className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -288,7 +288,7 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
             <div>
               <label
                 htmlFor="quick-order-delivery"
-                className="mb-1 block text-xs font-bold text-[#0F172A]"
+                className="mb-1 block text-xs font-bold text-[#111318]"
               >
                 Получение
               </label>
@@ -296,7 +296,7 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
                 id="quick-order-delivery"
                 value={deliveryMethod}
                 onChange={(e) => setDeliveryMethod(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3 text-xs sm:text-sm font-semibold text-[#0F172A] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3 text-xs sm:text-sm font-semibold text-[#111318] focus:border-[#E11D48] focus:bg-white focus:outline-none"
               >
                 {DELIVERY_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -317,7 +317,7 @@ function QuickOrderModalInner({ open, onClose, item }: QuickOrderModalProps) {
               />
             </div>
 
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] p-3 text-xs leading-relaxed text-[#0F172A]">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] p-3 text-xs leading-relaxed text-[#111318]">
               <input
                 type="checkbox"
                 checked={consent}

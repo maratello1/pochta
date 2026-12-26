@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, Heart, Percent } from "lucide-react";
+import { Heart, Percent } from "lucide-react";
 import { SafeImage } from "@/components/BrandLogo";
 import { CartQuantityButton } from "@/components/CartQuantityButton";
 import { buildCartItemKey, useCart } from "@/components/CartProvider";
@@ -15,7 +15,8 @@ interface ServiceCardProps {
 }
 
 /**
- * Reusable print studio service card linking to /services/[id] with inline quantity stepper and calculator shortcut.
+ * Frameless gallery print service card with clean photography (zero decorative
+ * floating badges), crisp typographic hierarchy below, and two large action buttons.
  */
 export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
   const { items, updateQuantity, isFavorite, toggleFavorite } = useCart();
@@ -46,41 +47,15 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
     quickExactLine ?? (matchingLines.length === 1 ? matchingLines[0] : undefined);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E7E0D6]/80 bg-white shadow-xs transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#E11D48]/40 hover:shadow-lg">
-      <div className="group relative aspect-[16/10] w-full overflow-hidden bg-[#F3EDE2]">
-        <Link
-          href={`/services/${service.id}`}
-          className="block h-full w-full"
-        >
+    <article className="flex flex-col">
+      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F4F5F7]">
+        <Link href={`/services/${service.id}`} className="block h-full w-full">
           <SafeImage
             src={service.imageUrl}
             alt={service.title}
             labelFallback={service.shortLabel}
             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
-            aria-hidden="true"
-          />
-          <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-center gap-2 pr-14">
-            {service.badge && (
-              <span className="rounded-full bg-[#FF6A00] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
-                {service.badge}
-              </span>
-            )}
-            {service.wholesaleEligible && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#0F172A]/90 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
-                <Percent className="h-3 w-3 text-[#FF6A00]" />
-                <span>Опт −20%</span>
-              </span>
-            )}
-          </div>
-          <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
-              <Clock className="h-3.5 w-3.5 text-[#FF6A00]" />
-              <span>{service.turnaround}</span>
-            </span>
-          </div>
         </Link>
 
         <button
@@ -107,18 +82,23 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
               : `Сохранить в избранное: ${service.title}`
           }
           title={favorited ? "В избранном" : "В избранное"}
-          className={`absolute right-2.5 top-2.5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-xs backdrop-blur-xs transition-colors ${
+          className={`absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/92 shadow-xs backdrop-blur-xs transition-colors ${
             favorited
-              ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-              : "border-white/70 bg-white/90 text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
+              ? "text-[#E11D48]"
+              : "text-[#111318] hover:text-[#E11D48]"
           }`}
         >
           <Heart className={`h-4 w-4 shrink-0 ${favorited ? "fill-current" : ""}`} />
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-base sm:text-lg font-bold leading-snug text-[#0F172A]">
+      <div className="flex flex-1 flex-col pt-4">
+        <p className="text-sm text-[#525866]">
+          {service.turnaround}
+          {service.wholesaleEligible ? ", опт −20% от 10 шт." : ""}
+        </p>
+
+        <h3 className="mt-1 font-display text-base font-bold leading-snug text-[#111318]">
           <Link
             href={`/services/${service.id}`}
             className="transition-colors hover:text-[#E11D48]"
@@ -127,23 +107,23 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
           </Link>
         </h3>
 
-        <div className="mt-1.5 font-mono-num text-sm sm:text-base font-extrabold text-[#E11D48]">
+        <div className="mt-1 font-mono-num text-base font-bold text-[#E11D48]">
           {service.priceDisplay}
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#525866]">
           {service.description}
         </p>
 
         {service.specs.length > 0 && (
-          <dl className="mt-3.5 grid grid-cols-1 gap-1 border-t border-[#E7E0D6]/70 pt-3 text-xs">
-            {service.specs.map((spec) => (
+          <dl className="mt-3 grid grid-cols-1 gap-1 border-t border-[#E4E7EC] pt-3 text-sm">
+            {service.specs.slice(0, 2).map((spec) => (
               <div
                 key={`${service.id}-${spec.label}`}
                 className="flex flex-wrap items-baseline justify-between gap-2"
               >
-                <dt className="font-medium text-[#475569]">{spec.label}:</dt>
-                <dd className="text-right font-bold text-[#0F172A]">
+                <dt className="text-[#525866]">{spec.label}</dt>
+                <dd className="text-right font-semibold text-[#111318]">
                   {spec.value}
                 </dd>
               </div>
@@ -151,12 +131,12 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
           </dl>
         )}
 
-        <div className="mt-auto flex flex-col gap-2.5 pt-5">
+        <div className="mt-auto flex flex-col gap-2 pt-4">
           <div className="space-y-1.5">
             <CartQuantityButton
               addInput={serviceCartInput}
               addLabel="В корзину"
-              idleClassName="bg-[#E11D48] text-white shadow-xs hover:bg-[#BE123C]"
+              idleClassName="bg-[#E11D48] text-white hover:bg-[#BE123C]"
               className="w-full"
             />
             {inCartQty > 0 &&
@@ -166,7 +146,7 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
                 <button
                   type="button"
                   onClick={() => updateQuantity(singleLine.key, 10)}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-xl bg-emerald-50 px-3 text-xs font-bold text-[#0F766E] hover:bg-emerald-100"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-xl bg-emerald-50 px-3 text-sm font-semibold text-[#0F766E] hover:bg-emerald-100"
                 >
                   <Percent className="h-3.5 w-3.5 shrink-0" />
                   <span>Добавить до 10 шт. (опт −20%)</span>
@@ -178,18 +158,16 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
             <button
               type="button"
               onClick={() => onQuickCalculate(service.id)}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+              className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#F4F5F7] px-4 py-2.5 text-sm font-semibold text-[#111318] transition-colors hover:bg-[#E4E7EC]"
             >
-              <span>Рассчитать макет</span>
-              <ArrowRight className="h-4 w-4 shrink-0" />
+              Рассчитать макет
             </button>
           ) : (
             <Link
               href={`/services/${service.id}`}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+              className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#F4F5F7] px-4 py-2.5 text-sm font-semibold text-[#111318] transition-colors hover:bg-[#E4E7EC]"
             >
-              <span>Настроить и заказать</span>
-              <ArrowRight className="h-4 w-4 shrink-0" />
+              Настроить и заказать
             </Link>
           )}
         </div>

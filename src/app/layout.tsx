@@ -87,7 +87,7 @@ export default function RootLayout({
       lang="ru"
       className={`${unbounded.variable} ${golosText.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF7F2] text-[#0F172A]">
+      <body className="min-h-full flex flex-col bg-white text-[#111318]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

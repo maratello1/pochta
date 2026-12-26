@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Bell, Check, Heart } from "lucide-react";
+import { Bell, Heart } from "lucide-react";
 import { SafeImage } from "@/components/BrandLogo";
 import { CartQuantityButton } from "@/components/CartQuantityButton";
 import { useCart } from "@/components/CartProvider";
@@ -19,8 +19,8 @@ interface ProductCardProps {
 }
 
 /**
- * Reusable retail gift card linking to /product/[id] with a single primary cart CTA
- * and a subtle top-right wishlist toggle on the photo.
+ * Frameless gallery retail card with clean photography (zero floating pills),
+ * plain semantic stock text, and two large action buttons.
  */
 export function ProductCard({
   product,
@@ -37,12 +37,12 @@ export function ProductCard({
   const isOutOfStock = !product.inStock || product.stockQty === 0;
   const isLowStock =
     hasNumericStock && product.stockQty! > 0 && product.stockQty! <= 5;
-  const stockBadgeLabel = isOutOfStock
+  const stockLabel = isOutOfStock
     ? "Нет в наличии"
     : isLowStock
       ? `Осталось ${product.stockQty} шт.`
       : hasNumericStock
-        ? `В наличии · ${product.stockQty} шт.`
+        ? `В наличии, ${product.stockQty} шт.`
         : "В наличии в зале";
   const categoryLabel = getProductCategoryLabel(product.category);
   const cartAddInput = {
@@ -62,43 +62,15 @@ export function ProductCard({
   };
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E7E0D6] bg-white shadow-xs transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#E11D48]/40 hover:shadow-md">
-      <div className="group relative aspect-[4/3] w-full overflow-hidden bg-[#F3EDE2]">
-        <Link
-          href={`/product/${product.id}`}
-          className="block h-full w-full"
-        >
+    <article className="flex flex-col">
+      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F4F5F7]">
+        <Link href={`/product/${product.id}`} className="block h-full w-full">
           <SafeImage
             src={product.imageUrl}
             alt={product.title}
             labelFallback={product.shortLabel}
             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"
-            aria-hidden="true"
-          />
-          {product.badge && (
-            <div className="pointer-events-none absolute inset-x-3 top-3 pr-14">
-              <span className="inline-flex rounded-full bg-[#FF6A00] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
-                {product.badge}
-              </span>
-            </div>
-          )}
-          <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold backdrop-blur-xs ${
-                isOutOfStock
-                  ? "bg-slate-900/90 text-slate-200"
-                  : isLowStock
-                    ? "bg-amber-500/95 text-slate-950"
-                    : "bg-emerald-950/85 text-emerald-100"
-              }`}
-            >
-              {!isOutOfStock && <Check className="h-3 w-3" />}
-              <span>{stockBadgeLabel}</span>
-            </span>
-          </div>
         </Link>
 
         <button
@@ -124,18 +96,30 @@ export function ProductCard({
               : `Сохранить в избранное: ${product.title}`
           }
           title={favorited ? "В избранном" : "В избранное"}
-          className={`absolute right-2.5 top-2.5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-xs backdrop-blur-xs transition-colors ${
+          className={`absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/92 shadow-xs backdrop-blur-xs transition-colors ${
             favorited
-              ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-              : "border-white/70 bg-white/90 text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
+              ? "text-[#E11D48]"
+              : "text-[#111318] hover:text-[#E11D48]"
           }`}
         >
           <Heart className={`h-4 w-4 shrink-0 ${favorited ? "fill-current" : ""}`} />
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-display text-sm sm:text-base font-bold leading-snug text-[#0F172A]">
+      <div className="flex flex-1 flex-col pt-3.5">
+        <p
+          className={`text-sm font-medium ${
+            isOutOfStock
+              ? "text-[#525866]"
+              : isLowStock
+                ? "text-[#B45309]"
+                : "text-[#0F766E]"
+          }`}
+        >
+          {stockLabel}
+        </p>
+
+        <h3 className="mt-1 font-display text-base font-bold leading-snug text-[#111318]">
           <Link
             href={`/product/${product.id}`}
             className="transition-colors hover:text-[#E11D48]"
@@ -144,19 +128,19 @@ export function ProductCard({
           </Link>
         </h3>
 
-        <div className="mt-1.5 font-mono-num text-sm font-extrabold text-[#E11D48]">
+        <div className="mt-1 font-mono-num text-base font-bold text-[#E11D48]">
           {product.priceDisplay}
         </div>
 
-        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569]">
+        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#525866]">
           {product.description}
         </p>
 
-        <div className="mt-auto flex flex-col gap-2.5 pt-4">
+        <div className="mt-auto flex flex-col gap-2 pt-4">
           {isOutOfStock ? (
             <Link
               href={`/product/${product.id}`}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#FF6A00]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#111318] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#E11D48]"
             >
               <Bell className="h-4 w-4 shrink-0" />
               <span>Уведомить о поступлении</span>
@@ -165,17 +149,16 @@ export function ProductCard({
             <CartQuantityButton
               addInput={cartAddInput}
               addLabel="В корзину"
-              idleClassName="bg-[#E11D48] text-white shadow-xs hover:bg-[#BE123C]"
+              idleClassName="bg-[#E11D48] text-white hover:bg-[#BE123C]"
               className="w-full"
             />
           )}
 
           <Link
             href={`/product/${product.id}`}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#F4F5F7] px-4 py-2.5 text-sm font-semibold text-[#111318] transition-colors hover:bg-[#E4E7EC]"
           >
-            <span>Подробнее</span>
-            <ArrowRight className="h-4 w-4 shrink-0" />
+            Подробнее
           </Link>
         </div>
       </div>

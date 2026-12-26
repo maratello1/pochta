@@ -24,7 +24,7 @@ export default async function PrivacyPage() {
       subtitle="Редакция в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных»."
     >
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           1. Общие положения и сведения об Операторе
         </h2>
         <p>
@@ -38,22 +38,22 @@ export default async function PrivacyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           2. Какие персональные данные обрабатываются и с какой целью
         </h2>
-        <ul className="list-disc space-y-1.5 pl-5 text-[#475569]">
+        <ul className="list-disc space-y-1.5 pl-5 text-[#525866]">
           <li>
-            <strong className="text-[#0F172A]">Имя и номер телефона / контакт в мессенджере</strong>{" "}
+            <strong className="text-[#111318]">Имя и номер телефона / контакт в мессенджере</strong>{" "}
             — для расчёта стоимости заказа, согласования макета печати, уведомления о
             готовности подарка и организации выдачи в ТРК «Галерея» (-1 этаж) или доставки
             через ПВЗ Ozon, СДЭК, Почту России.
           </li>
           <li>
-            <strong className="text-[#0F172A]">Комментарий, текст пожелания и параметры изделия</strong>{" "}
+            <strong className="text-[#111318]">Комментарий, текст пожелания и параметры изделия</strong>{" "}
             — для персонализации кружки, футболки, диплома, рамки или сувенира.
           </li>
           <li>
-            <strong className="text-[#0F172A]">Технические файлы cookie и настройки интерфейса</strong>{" "}
+            <strong className="text-[#111318]">Технические файлы cookie и настройки интерфейса</strong>{" "}
             — для стабильной работы сайта, сохранения выбранного режима доступности
             (ГОСТ Р 52872-2019) и настроек согласия на cookie.
           </li>
@@ -61,7 +61,7 @@ export default async function PrivacyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           3. Локализация баз данных и передача третьим лицам
         </h2>
         <p>
@@ -76,7 +76,7 @@ export default async function PrivacyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           4. Использование cookie-файлов
         </h2>
         <p>
@@ -89,7 +89,7 @@ export default async function PrivacyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           5. Права субъекта персональных данных и контакты для обращений
         </h2>
         <p>

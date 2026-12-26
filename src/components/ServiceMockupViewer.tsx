@@ -35,7 +35,7 @@ export function ServiceMockupViewer({
   customization,
   onChangeCustomization,
   defaultMugView = "3d",
-  surfaceClassName = "flex min-h-[250px] flex-col items-center justify-center rounded-2xl bg-[#FAF7F2] p-3",
+  surfaceClassName = "flex min-h-[250px] flex-col items-center justify-center rounded-2xl bg-[#F4F5F7] p-3",
 }: ServiceMockupViewerProps) {
   const [mugViewMode, setMugViewMode] = useState<"3d" | "2d">(defaultMugView);
   const supports3D = isMugMockup(mockupType);
@@ -46,7 +46,7 @@ export function ServiceMockupViewer({
         <div
           role="group"
           aria-label="Режим предпросмотра кружки"
-          className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] p-1"
+          className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] p-1"
         >
           <button
             type="button"
@@ -55,7 +55,7 @@ export function ServiceMockupViewer({
             className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
               mugViewMode === "3d"
                 ? "bg-[#E11D48] text-white shadow-xs"
-                : "text-[#0F172A] hover:bg-white"
+                : "text-[#111318] hover:bg-white"
             }`}
           >
             <Box className="h-3.5 w-3.5 shrink-0" />
@@ -68,8 +68,8 @@ export function ServiceMockupViewer({
             aria-pressed={mugViewMode === "2d"}
             className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
               mugViewMode === "2d"
-                ? "bg-[#0F172A] text-white shadow-xs"
-                : "text-[#0F172A] hover:bg-white"
+                ? "bg-[#111318] text-white shadow-xs"
+                : "text-[#111318] hover:bg-white"
             }`}
           >
             <Layers className="h-3.5 w-3.5 shrink-0" />

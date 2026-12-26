@@ -1,12 +1,6 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
-import {
-  ArrowRight,
-  Clock,
-  Send,
-} from "lucide-react";
 import { SafeImage } from "@/components/BrandLogo";
 import { SlidingTabs } from "@/components/SlidingTabs";
 import { resolveStorefrontLayout } from "@/data/initial-data";
@@ -18,9 +12,12 @@ interface HeroSectionProps {
   onSelectService: (serviceId: string, variantMode?: "stock" | "order") => void;
 }
 
+const STUDIO_STAGE_IMAGE = "/images/hero-studio-stage.jpg";
+
 /**
- * Above-the-fold hero section styled as a craft-paper postal studio showcase
- * with an interactive switcher, direct Stock/Custom price toggle, and CMS-driven structure.
+ * Full-width editorial gallery hero with a monumental single-ink display headline,
+ * concise supporting copy, one primary action, and a wide interactive studio stage
+ * showcasing custom print photography generated for the studio workbench.
  */
 export function HeroSection({
   settings,
@@ -37,177 +34,124 @@ export function HeroSection({
       .map((id) => services.find((srv) => srv.id === id && srv.active))
       .filter((item): item is ServiceItem => Boolean(item));
 
-    if (picked.length > 0) return picked;
+    if (picked.length > 0) return picked.slice(0, 4);
     const fallback = services.filter((srv) => srv.active).slice(0, 4);
     return fallback.length > 0 ? fallback : services.slice(0, 4);
   }, [heroLayout.showcaseServiceIds, services]);
 
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState<number>(-1);
   const [priceMode, setPriceMode] = useState<"order" | "stock">("order");
 
   const activeService =
-    heroServices[selectedIndex < heroServices.length ? selectedIndex : 0] ??
-    heroServices[0] ??
-    services[0];
+    selectedIndex >= 0 && selectedIndex < heroServices.length
+      ? heroServices[selectedIndex]
+      : null;
 
-  const activePrice =
-    priceMode === "stock" && activeService?.priceStock !== null
-      ? activeService.priceStock
-      : activeService?.priceOrder ?? 400;
+  const targetService = activeService ?? heroServices[0] ?? services[0];
+  const stageImageSrc = activeService ? activeService.imageUrl : STUDIO_STAGE_IMAGE;
+  const stageAlt = activeService
+    ? activeService.title
+    : "Студийный стол Почты Радости: керамическая кружка с принтом, фотографии 10×15, металлический диплом и подарочная коробка";
 
   return (
-    <section className="studio-paper-grid relative overflow-hidden border-b border-[#E7E0D6] py-8 sm:py-12 lg:py-16">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        <div className="lg:col-span-7 space-y-6">
-          <div className="space-y-3">
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.12]">
-              {heroLayout.titleMain}{" "}
-              <span className="text-[#E11D48]">{heroLayout.titleAccent}</span>
-            </h1>
+    <section className="bg-white pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="hero-reveal mx-auto max-w-5xl text-center">
+          <h1 className="font-display text-[clamp(2rem,5.2vw,4.2rem)] font-extrabold tracking-[-0.03em] text-[#111318] leading-[1.03]">
+            {heroLayout.titleMain} {heroLayout.titleAccent}
+          </h1>
 
-            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-[#475569]">
-              {heroLayout.subtitle}
-            </p>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#525866]">
+            Кружки, футболки, дипломы на металле и готовые подарки в ТРК «Галерея», цокольный этаж.
+          </p>
 
-            <p className="text-sm font-medium text-[#475569]">
-              ТРК «Галерея», -1 этаж · {settings.hours} · 4.7★ в 2ГИС
-            </p>
-          </div>
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <SlidingTabs<"order" | "stock">
+              ariaLabel="Формат заказа"
+              value={priceMode}
+              onChange={setPriceMode}
+              options={[
+                {
+                  id: "order",
+                  label: "На заказ",
+                  activeTone: "dark",
+                },
+                {
+                  id: "stock",
+                  label: "Из наличия",
+                  activeTone: "dark",
+                },
+              ]}
+            />
 
-          <SlidingTabs<"order" | "stock">
-            ariaLabel="Формат заказа"
-            value={priceMode}
-            onChange={setPriceMode}
-            options={[
-              {
-                id: "order",
-                label: "На заказ с вашим фото",
-                activeTone: "rose",
-              },
-              {
-                id: "stock",
-                label: "Из наличия в зале",
-                activeTone: "dark",
-              },
-            ]}
-          />
-
-          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => {
-                if (activeService) {
-                  onSelectService(activeService.id, priceMode);
+                if (targetService) {
+                  onSelectService(targetService.id, priceMode);
                 }
               }}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-[#E11D48] px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-md shadow-rose-900/15 transition-[background-color,transform] duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
+              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center rounded-full bg-[#E11D48] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#BE123C]"
             >
-              <span>{heroLayout.primaryCtaText}</span>
-              <ArrowRight className="h-4 w-4 shrink-0" />
+              {activeService
+                ? `Настроить «${activeService.shortLabel}»`
+                : heroLayout.primaryCtaText}
             </button>
-
-            {heroLayout.secondaryCtaVisible && (
-              <a
-                href={settings.telegramManagerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border-2 border-[#0F172A] bg-white px-5 py-3.5 text-sm sm:text-base font-bold text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
-              >
-                <Send className="h-4 w-4 shrink-0" />
-                <span>Менеджер {settings.telegramManagerHandle}</span>
-              </a>
-            )}
-
-            {heroLayout.expressCtaVisible && (
-              <Link
-                href="/express"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-sky-300 bg-sky-50 px-4 py-3 text-xs sm:text-sm font-bold text-[#0369A1] transition-colors hover:border-[#0284C7] hover:bg-sky-100"
-              >
-                <Clock className="h-4 w-4 shrink-0" />
-                <span>Экспресс к ПВЗ Ozon (30 мин)</span>
-              </Link>
-            )}
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          {activeService && (
-            <div className="postal-airmail-border rounded-3xl p-2 shadow-xl shadow-slate-900/10">
-              <div className="rounded-[20px] bg-white p-4 sm:p-5">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[#E7E0D6] pb-3">
-                  <div>
-                    <h2 className="font-display text-base sm:text-lg font-bold text-[#0F172A]">
-                      {activeService.shortLabel}
-                    </h2>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-[13px] font-medium text-[#475569]">
-                      {priceMode === "stock" && activeService.priceStock !== null
-                        ? "В наличии в зале"
-                        : "На заказ"}
-                    </div>
-                    <div className="font-mono-num text-lg font-extrabold text-[#E11D48]">
-                      {activePrice}&nbsp;₽
-                    </div>
-                  </div>
-                </div>
+        <div className="mt-10 sm:mt-12">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9] w-full overflow-hidden rounded-3xl bg-[#F4F5F7]">
+            <SafeImage
+              key={stageImageSrc}
+              src={stageImageSrc}
+              alt={stageAlt}
+              priority
+              sizes="(max-width: 768px) 100vw, 1280px"
+              labelFallback="Почта Радости"
+              className="object-cover transition-transform duration-500"
+            />
+          </div>
 
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F3EDE2]">
-                  <SafeImage
-                    src={activeService.imageUrl}
-                    alt={activeService.title}
-                    priority
-                    labelFallback={activeService.shortLabel}
-                    className="object-cover transition-transform duration-500"
-                  />
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"
-                    aria-hidden="true"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                    <div className="mb-1 text-[13px] font-semibold text-white/90">
-                      {activeService.turnaround}
-                    </div>
-                    <p className="text-sm font-semibold leading-snug text-white drop-shadow-sm">
-                      {activeService.title}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-3.5 grid grid-cols-2 gap-2">
-                  {heroServices.map((srv, idx) => {
-                    const isSelected = idx === selectedIndex;
-                    return (
-                      <button
-                        key={srv.id}
-                        type="button"
-                        onClick={() => setSelectedIndex(idx)}
-                        className={`min-h-[44px] rounded-xl px-3 py-2 text-left text-[13px] font-bold transition-colors ${
-                          isSelected
-                            ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
-                            : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
-                        }`}
-                      >
-                        <span className="block leading-tight">{srv.shortLabel}</span>
-                        <span className="mt-0.5 block font-mono-num text-[13px] font-semibold text-[#475569]">
-                          от {srv.priceStock ?? srv.priceOrder}&nbsp;₽
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
+          <div
+            className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-b border-[#E4E7EC] pb-4 lg:grid-cols-4"
+            role="group"
+            aria-label="Популярные направления печати"
+          >
+            {heroServices.map((srv, idx) => {
+              const isSelected = idx === selectedIndex;
+              const price =
+                priceMode === "stock" && srv.priceStock !== null
+                  ? srv.priceStock
+                  : srv.priceOrder;
+              return (
                 <button
+                  key={srv.id}
                   type="button"
-                  onClick={() => onSelectService(activeService.id, priceMode)}
-                  className="mt-3.5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#E11D48]"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedIndex(isSelected ? -1 : idx)}
+                  className={`group min-h-[48px] rounded-xl px-3 py-2.5 text-left transition-colors ${
+                    isSelected
+                      ? "bg-[#111318] text-white"
+                      : "bg-transparent text-[#111318] hover:bg-[#F4F5F7]"
+                  }`}
                 >
-                  <span>Оформить «{activeService.shortLabel}»</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <span className="block text-sm font-semibold leading-snug">
+                    {srv.shortLabel}
+                  </span>
+                  <span
+                    className={`mt-0.5 block font-mono-num text-sm ${
+                      isSelected ? "text-slate-300" : "text-[#525866]"
+                    }`}
+                  >
+                    {priceMode === "stock" && srv.priceStock !== null
+                      ? `в наличии ${price} ₽`
+                      : `от ${price} ₽`}
+                  </span>
                 </button>
-              </div>
-            </div>
-          )}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

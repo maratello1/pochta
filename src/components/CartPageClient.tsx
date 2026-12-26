@@ -62,10 +62,10 @@ export function CartPageClient({
 
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#111318]">
               Корзина заказов
             </h1>
-            <p className="mt-1 text-sm text-[#475569]">
+            <p className="mt-1 text-sm text-[#525866]">
               Здесь можно объединить готовые подарки из зала и индивидуальную
               фотопечать в одну заявку.
             </p>
@@ -84,14 +84,14 @@ export function CartPageClient({
         </div>
 
         {items.length === 0 ? (
-          <div className="mt-8 rounded-3xl border border-dashed border-[#E7E0D6] bg-white p-8 sm:p-12 text-center shadow-xs">
+          <div className="mt-8 rounded-3xl border border-dashed border-[#E4E7EC] bg-white p-8 sm:p-12 text-center shadow-xs">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-50 text-[#E11D48]">
               <ShoppingBag className="h-8 w-8" />
             </div>
-            <h2 className="mt-4 font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+            <h2 className="mt-4 font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
               Ваша корзина пока пуста
             </h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm text-[#475569]">
+            <p className="mx-auto mt-2 max-w-lg text-sm text-[#525866]">
               Добавьте подарки из наличия в ТРК «Галерея» или настройте кружку,
               футболку и сувенир с вашим фото.
             </p>
@@ -105,14 +105,14 @@ export function CartPageClient({
               </Link>
               <Link
                 href="/services"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border-2 border-[#0F172A] bg-white px-6 py-3 text-sm font-bold text-[#0F172A] hover:bg-[#0F172A] hover:text-white"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border-2 border-[#111318] bg-white px-6 py-3 text-sm font-bold text-[#111318] hover:bg-[#111318] hover:text-white"
               >
                 <Sparkles className="h-4 w-4 shrink-0" />
                 <span>Выбрать печать на заказ</span>
               </Link>
               <Link
                 href="/box-builder"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] px-6 py-3 text-sm font-bold text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] px-6 py-3 text-sm font-bold text-[#111318] hover:border-[#E11D48] hover:text-[#E11D48]"
               >
                 <Gift className="h-4 w-4 shrink-0 text-[#E11D48]" />
                 <span>Собрать свой бокс</span>
@@ -128,11 +128,11 @@ export function CartPageClient({
                 return (
                   <article
                     key={item.key}
-                    className="flex flex-col gap-4 rounded-2xl border border-[#E7E0D6] bg-white p-4 sm:flex-row sm:items-center sm:p-5 shadow-xs"
+                    className="flex flex-col gap-4 rounded-2xl border border-[#E4E7EC] bg-white p-4 sm:flex-row sm:items-center sm:p-5 shadow-xs"
                   >
                     <Link
                       href={item.href}
-                      className="relative h-28 w-full shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-[#F3EDE2] sm:h-24 sm:w-32"
+                      className="relative h-28 w-full shrink-0 overflow-hidden rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] sm:h-24 sm:w-32"
                     >
                       <SafeImage
                         src={imageByItemId[item.itemId] ?? item.imageUrl}
@@ -155,28 +155,28 @@ export function CartPageClient({
                             ? "Услуга печати"
                             : "Подарок из зала"}
                         </span>
-                        <span className="text-xs font-medium text-[#475569]">
+                        <span className="text-xs font-medium text-[#525866]">
                           {item.variantLabel}
                         </span>
                       </div>
 
-                      <h2 className="font-display text-sm sm:text-base font-bold text-[#0F172A]">
+                      <h2 className="font-display text-sm sm:text-base font-bold text-[#111318]">
                         <Link href={item.href} className="hover:text-[#E11D48]">
                           {item.title}
                         </Link>
                       </h2>
 
                       {item.customText && (
-                        <p className="text-xs text-[#475569]">
+                        <p className="text-xs text-[#525866]">
                           Комментарий / текст: «{item.customText}»
                         </p>
                       )}
                       {isSafeImageDataUrl(item.customPhotoDataUrl) && (
-                        <div className="mt-1 inline-flex items-center gap-2.5 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-2.5 py-1.5">
+                        <div className="mt-1 inline-flex items-center gap-2.5 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-2.5 py-1.5">
                           <div
                             role="img"
                             aria-label={item.customPhotoName || "Макет покупателя"}
-                            className="h-10 w-10 shrink-0 rounded-lg border border-[#E7E0D6] bg-white bg-cover bg-center"
+                            className="h-10 w-10 shrink-0 rounded-lg border border-[#E4E7EC] bg-white bg-cover bg-center"
                             style={{
                               backgroundImage: `url("${item.customPhotoDataUrl}")`,
                             }}
@@ -185,7 +185,7 @@ export function CartPageClient({
                             <div className="font-bold text-[#0F766E]">
                               Ваш макет прикреплён
                             </div>
-                            <div className="max-w-[190px] truncate text-[#475569]">
+                            <div className="max-w-[190px] truncate text-[#525866]">
                               {item.customPhotoName || "photo.jpg"}
                             </div>
                           </div>
@@ -196,7 +196,7 @@ export function CartPageClient({
                         item.wholesaleEligible &&
                         !wholesaleApplied && (
                           <div className="mt-1 space-y-1">
-                            <div className="h-1.5 w-full max-w-[220px] overflow-hidden rounded-full bg-[#E7E0D6]">
+                            <div className="h-1.5 w-full max-w-[220px] overflow-hidden rounded-full bg-[#E4E7EC]">
                               <div
                                 className="h-full rounded-full bg-[#0F766E] transition-[width]"
                                 style={{
@@ -245,7 +245,7 @@ export function CartPageClient({
                             updateQuantity(item.key, item.quantity - 1)
                           }
                           aria-label={`Уменьшить количество: ${item.title}`}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]"
                         >
                           <Minus className="h-4 w-4" />
                         </button>
@@ -255,7 +255,7 @@ export function CartPageClient({
                           max={item.maxQty ?? 500}
                           ariaLabel={`Количество для ${item.title}`}
                           onCommit={(next) => updateQuantity(item.key, next)}
-                          className="min-h-[44px] w-14 rounded-xl border border-[#E7E0D6] bg-white px-2 text-center font-mono-num text-sm font-extrabold text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+                          className="min-h-[44px] w-14 rounded-xl border border-[#E4E7EC] bg-white px-2 text-center font-mono-num text-sm font-extrabold text-[#111318] focus:border-[#E11D48] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -267,7 +267,7 @@ export function CartPageClient({
                             updateQuantity(item.key, item.quantity + 1)
                           }
                           aria-label={`Увеличить количество: ${item.title}`}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -287,12 +287,12 @@ export function CartPageClient({
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-24 rounded-3xl border border-[#E7E0D6] bg-white p-6 shadow-sm space-y-5">
-                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F172A]">
+              <div className="sticky top-24 rounded-3xl border border-[#E4E7EC] bg-white p-6 shadow-sm space-y-5">
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#111318]">
                   Итого по заказу
                 </h2>
 
-                <div className="space-y-1.5 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-3 text-xs">
+                <div className="space-y-1.5 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-3 text-xs">
                   <div className="font-bold text-[#0F766E]">
                     {totals.subtotal >= 3000
                       ? "Открыты: подарочный пакет + бесплатная доставка по Нальчику!"
@@ -300,7 +300,7 @@ export function CartPageClient({
                         ? `Подарочный пакет включён · ещё ${formatRub(3000 - totals.subtotal)} до бесплатной доставки`
                         : `До подарочного пакета в подарок: ${formatRub(1500 - totals.subtotal)}`}
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#E7E0D6]">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#E4E7EC]">
                     <div
                       className="h-full rounded-full bg-[#0F766E] transition-[width]"
                       style={{
@@ -310,10 +310,10 @@ export function CartPageClient({
                   </div>
                 </div>
 
-                <dl className="space-y-2.5 border-y border-dashed border-[#E7E0D6] py-4 text-sm">
+                <dl className="space-y-2.5 border-y border-dashed border-[#E4E7EC] py-4 text-sm">
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="text-[#475569]">Позиций / единиц</dt>
-                    <dd className="font-mono-num font-bold text-[#0F172A]">
+                    <dt className="text-[#525866]">Позиций / единиц</dt>
+                    <dd className="font-mono-num font-bold text-[#111318]">
                       {items.length} поз. · {totals.totalCount} шт.
                     </dd>
                   </div>
@@ -326,7 +326,7 @@ export function CartPageClient({
                     </div>
                   )}
                   <div className="flex items-baseline justify-between gap-2 pt-1">
-                    <dt className="font-bold text-[#0F172A]">Сумма</dt>
+                    <dt className="font-bold text-[#111318]">Сумма</dt>
                     <dd className="font-mono-num text-2xl font-extrabold text-[#E11D48]">
                       {totals.subtotal > 0
                         ? formatRub(totals.subtotal)
@@ -336,7 +336,7 @@ export function CartPageClient({
                 </dl>
 
                 {totals.hasUnpricedItems && (
-                  <p className="text-xs leading-relaxed text-[#475569]">
+                  <p className="text-xs leading-relaxed text-[#525866]">
                     Некоторые позиции имеют цену «уточняйте в зале» — мастер
                     подскажет точную стоимость при подтверждении заявки.
                   </p>
@@ -350,7 +350,7 @@ export function CartPageClient({
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
 
-                <div className="flex flex-wrap justify-between gap-2 text-xs font-semibold text-[#475569]">
+                <div className="flex flex-wrap justify-between gap-2 text-xs font-semibold text-[#525866]">
                   <Link href="/catalog" className="hover:text-[#E11D48]">
                     + Добавить подарок
                   </Link>
@@ -364,13 +364,13 @@ export function CartPageClient({
         )}
 
         {items.length > 0 && visibleAddons.length > 0 && (
-          <div className="mt-10 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-7 shadow-xs space-y-4">
+          <div className="mt-10 rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-7 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="font-mono-num text-xs font-bold uppercase tracking-wider text-[#E11D48]">
                   Дополнить подарочный бокс
                 </span>
-                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F172A]">
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#111318]">
                   С этим часто берут к заказу
                 </h2>
               </div>
@@ -389,12 +389,12 @@ export function CartPageClient({
                 return (
                   <article
                     key={addon.id}
-                    className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-3.5"
+                    className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-3.5"
                   >
                     <div className="flex items-center gap-3">
                       <Link
                         href={`/product/${addon.id}`}
-                        className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-white"
+                        className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#E4E7EC] bg-white"
                       >
                         <SafeImage
                           src={addon.imageUrl}
@@ -406,7 +406,7 @@ export function CartPageClient({
                       <div className="min-w-0">
                         <Link
                           href={`/product/${addon.id}`}
-                          className="block font-display text-xs sm:text-sm font-bold leading-snug text-[#0F172A] hover:text-[#E11D48]"
+                          className="block font-display text-xs sm:text-sm font-bold leading-snug text-[#111318] hover:text-[#E11D48]"
                         >
                           {addon.shortLabel}
                         </Link>
@@ -433,7 +433,7 @@ export function CartPageClient({
                           href: `/product/${addon.id}`,
                         })
                       }
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#0F172A] bg-white px-3 py-2 text-xs font-bold text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#111318] bg-white px-3 py-2 text-xs font-bold text-[#111318] transition-colors hover:bg-[#111318] hover:text-white"
                     >
                       <Plus className="h-3.5 w-3.5 shrink-0" />
                       <span>Добавить к заказу</span>

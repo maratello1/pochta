@@ -307,7 +307,7 @@ export function PhotoBatchUploader({
     <div className="space-y-5">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-2">
-          <span className="block text-xs font-bold text-[#0F172A]">
+          <span className="block text-xs font-bold text-[#111318]">
             1. Формат отпечатков
           </span>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
@@ -323,13 +323,13 @@ export function PhotoBatchUploader({
                   aria-pressed={active}
                   className={`flex min-h-[48px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left transition-colors ${
                     active
-                      ? "border-[#E11D48] bg-rose-50 text-[#0F172A]"
-                      : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]"
+                      ? "border-[#E11D48] bg-rose-50 text-[#111318]"
+                      : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]"
                   }`}
                 >
                   <span className="min-w-0">
                     <span className="block text-xs sm:text-sm font-bold">{info.shortLabel}</span>
-                    <span className="block text-[11px] text-[#475569]">{info.hint}</span>
+                    <span className="block text-[11px] text-[#525866]">{info.hint}</span>
                   </span>
                   <span className="shrink-0 whitespace-nowrap font-mono-num text-xs sm:text-sm font-extrabold text-[#E11D48]">
                     {formatRub(price)}
@@ -341,7 +341,7 @@ export function PhotoBatchUploader({
         </div>
 
         <div className="space-y-2">
-          <span className="block text-xs font-bold text-[#0F172A]">
+          <span className="block text-xs font-bold text-[#111318]">
             2. Стиль полей
           </span>
           <div className="grid grid-cols-1 gap-2">
@@ -355,14 +355,14 @@ export function PhotoBatchUploader({
                   aria-pressed={active}
                   className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left transition-colors ${
                     active
-                      ? "border-[#0F172A] bg-[#0F172A] text-white"
-                      : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]"
+                      ? "border-[#111318] bg-[#111318] text-white"
+                      : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]"
                   }`}
                 >
                   <span className="text-xs sm:text-sm font-bold">{opt.label}</span>
                   <span
                     className={`text-[11px] font-medium ${
-                      active ? "text-slate-200" : "text-[#475569]"
+                      active ? "text-slate-200" : "text-[#525866]"
                     }`}
                   >
                     {opt.hint}
@@ -374,7 +374,7 @@ export function PhotoBatchUploader({
         </div>
 
         <div className="space-y-2">
-          <span className="block text-xs font-bold text-[#0F172A]">
+          <span className="block text-xs font-bold text-[#111318]">
             3. Фотобумага
           </span>
           <div className="grid grid-cols-2 gap-2">
@@ -389,7 +389,7 @@ export function PhotoBatchUploader({
                   className={`min-h-[44px] rounded-xl border px-3 text-xs sm:text-sm font-bold transition-colors ${
                     active
                       ? "border-[#0F766E] bg-emerald-50 text-[#0F766E]"
-                      : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]"
+                      : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]"
                   }`}
                 >
                   {opt.label}
@@ -397,7 +397,7 @@ export function PhotoBatchUploader({
               );
             })}
           </div>
-          <p className="rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] p-3 text-xs leading-relaxed text-[#475569]">
+          <p className="rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] p-3 text-xs leading-relaxed text-[#525866]">
             Срочная печать в зале ТРК «Галерея» от 15 минут. Загружайте до {MAX_BATCH_FILES} фото сразу, а для каждой карточки укажите число копий.
           </p>
         </div>
@@ -417,7 +417,7 @@ export function PhotoBatchUploader({
         className={`flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-6 text-center transition-colors ${
           dragActive
             ? "border-[#E11D48] bg-rose-50"
-            : "border-[#CBD5E1] bg-[#FAF7F2]"
+            : "border-[#CBD5E1] bg-[#F4F5F7]"
         }`}
       >
         <input
@@ -429,21 +429,21 @@ export function PhotoBatchUploader({
           onChange={(e) => void handleFiles(e.target.files)}
           className="sr-only"
         />
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#E11D48] shadow-xs border border-[#E7E0D6]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#E11D48] shadow-xs border border-[#E4E7EC]">
           <Upload className="h-5 w-5" />
         </div>
         <div className="space-y-1">
-          <p className="font-display text-sm sm:text-base font-bold text-[#0F172A]">
+          <p className="font-display text-sm sm:text-base font-bold text-[#111318]">
             Перетащите фотографии сюда или выберите с устройства
           </p>
-          <p className="text-xs text-[#475569]">
+          <p className="text-xs text-[#525866]">
             JPG, PNG или WebP · до {MAX_BATCH_FILES} файлов в пакете · авто-проверка пропорций
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           <label
             htmlFor={inputId}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#E11D48]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#111318] px-4 py-2 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#E11D48]"
           >
             <Images className="h-4 w-4 shrink-0" />
             <span>{processing ? "Обрабатываем..." : "Выбрать фото"}</span>
@@ -452,7 +452,7 @@ export function PhotoBatchUploader({
             type="button"
             disabled={processing}
             onClick={() => void handleLoadDemoBatch()}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E7E0D6] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E4E7EC] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#111318] hover:border-[#E11D48] hover:text-[#E11D48] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
           >
             <span>Загрузить демо-пакет (3 фото)</span>
           </button>
@@ -471,13 +471,13 @@ export function PhotoBatchUploader({
       {items.length > 0 && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-sm sm:text-base font-extrabold text-[#0F172A]">
+            <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111318]">
               Загруженные фото ({items.length} / {MAX_BATCH_FILES})
             </h3>
             <button
               type="button"
               onClick={() => setItems([])}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E7E0D6] bg-white px-3 text-xs font-bold text-[#475569] hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E4E7EC] bg-white px-3 text-xs font-bold text-[#525866] hover:border-[#E11D48] hover:text-[#E11D48]"
             >
               <Trash2 className="h-3.5 w-3.5 shrink-0" />
               <span>Очистить пакет</span>
@@ -492,10 +492,10 @@ export function PhotoBatchUploader({
                 <div
                   key={item.id}
                   data-batch-photo-card="true"
-                  className="flex flex-col gap-3 rounded-2xl border border-[#E7E0D6] bg-white p-3.5 sm:flex-row sm:items-center"
+                  className="flex flex-col gap-3 rounded-2xl border border-[#E4E7EC] bg-white p-3.5 sm:flex-row sm:items-center"
                 >
                   <div
-                    className={`h-20 w-20 shrink-0 overflow-hidden border border-[#E7E0D6] bg-[#FAF7F2] bg-cover bg-center ${
+                    className={`h-20 w-20 shrink-0 overflow-hidden border border-[#E4E7EC] bg-[#F4F5F7] bg-cover bg-center ${
                       styleId === "kpop" ? "rounded-xl" : "rounded-lg"
                     } ${styleId === "polaroid" ? "ring-4 ring-white ring-inset" : ""}`}
                     role="img"
@@ -505,14 +505,14 @@ export function PhotoBatchUploader({
 
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="truncate text-xs sm:text-sm font-bold text-[#0F172A]">
+                      <p className="truncate text-xs sm:text-sm font-bold text-[#111318]">
                         {item.name}
                       </p>
                       <button
                         type="button"
                         onClick={() => removePhoto(item.id)}
                         aria-label={`Удалить ${item.name}`}
-                        className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#475569] hover:border-[#E11D48] hover:text-[#E11D48]"
+                        className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#525866] hover:border-[#E11D48] hover:text-[#E11D48]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -534,7 +534,7 @@ export function PhotoBatchUploader({
                         className={`rounded-md px-2 py-0.5 font-mono-num text-[11px] font-semibold ${
                           lowRes
                             ? "bg-amber-50 text-amber-900"
-                            : "bg-[#FAF7F2] text-[#475569]"
+                            : "bg-[#F4F5F7] text-[#525866]"
                         }`}
                       >
                         {item.width}×{item.height} px{lowRes ? " (низкое)" : ""}
@@ -548,11 +548,11 @@ export function PhotoBatchUploader({
                           onClick={() => updateCopies(item.id, -1)}
                           disabled={item.copies <= 1}
                           aria-label={`Уменьшить копии ${item.name}`}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
                         >
                           <Minus className="h-4 w-4" />
                         </button>
-                        <span className="min-w-[48px] text-center font-mono-num text-sm font-extrabold text-[#0F172A]">
+                        <span className="min-w-[48px] text-center font-mono-num text-sm font-extrabold text-[#111318]">
                           {item.copies} шт.
                         </span>
                         <button
@@ -560,7 +560,7 @@ export function PhotoBatchUploader({
                           onClick={() => updateCopies(item.id, 1)}
                           disabled={item.copies >= 50}
                           aria-label={`Увеличить копии ${item.name}`}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -575,9 +575,9 @@ export function PhotoBatchUploader({
             })}
           </div>
 
-          <div className="flex flex-col gap-3 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="text-xs font-semibold text-[#475569]">
+              <div className="text-xs font-semibold text-[#525866]">
                 Итого по пакету: {items.length}{" "}
                 {pluralRu(items.length, "файл", "файла", "файлов")}, {totalPrints}{" "}
                 {pluralRu(totalPrints, "отпечаток", "отпечатка", "отпечатков")} (

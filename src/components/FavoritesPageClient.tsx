@@ -31,10 +31,10 @@ export function FavoritesPageClient({
 
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318]">
               Избранное ({favorites.length})
             </h1>
-            <p className="text-sm text-[#475569]">
+            <p className="text-sm text-[#525866]">
               Сохранённые подарки и услуги студии печати
             </p>
           </div>
@@ -43,7 +43,7 @@ export function FavoritesPageClient({
             <button
               type="button"
               onClick={clearFavorites}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E7E0D6] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#475569] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E4E7EC] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#525866] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
             >
               <Trash2 className="h-4 w-4 shrink-0" />
               <span>Очистить список</span>
@@ -52,14 +52,14 @@ export function FavoritesPageClient({
         </div>
 
         {favorites.length === 0 ? (
-          <div className="rounded-3xl border border-[#E7E0D6] bg-white p-8 sm:p-12 text-center space-y-4 shadow-xs">
+          <div className="rounded-3xl border border-[#E4E7EC] bg-white p-8 sm:p-12 text-center space-y-4 shadow-xs">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-[#E11D48]">
               <Heart className="h-7 w-7" />
             </div>
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
               В избранном пока пусто
             </h2>
-            <p className="mx-auto max-w-md text-sm sm:text-base text-[#475569]">
+            <p className="mx-auto max-w-md text-sm sm:text-base text-[#525866]">
               Нажимайте на сердечко в правом верхнем углу карточек товаров и услуг
               печати, чтобы сохранить понравившиеся подарки и вернуться к ним позже.
             </p>
@@ -73,7 +73,7 @@ export function FavoritesPageClient({
               </Link>
               <Link
                 href="/services"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] px-6 py-3 text-sm font-bold text-[#0F172A] hover:border-[#0F172A] hover:bg-white"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] px-6 py-3 text-sm font-bold text-[#111318] hover:border-[#111318] hover:bg-white"
               >
                 <Sparkles className="h-4 w-4 shrink-0 text-[#FF6A00]" />
                 <span>Услуги фотопечати</span>
@@ -98,9 +98,9 @@ export function FavoritesPageClient({
               return (
                 <article
                   key={fav.key}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E7E0D6] bg-white shadow-xs transition-shadow hover:shadow-md"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E4E7EC] bg-white shadow-xs transition-shadow hover:shadow-md"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3EDE2]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F5F7]">
                     <Link href={fav.href} className="block h-full w-full">
                       <SafeImage
                         src={fav.imageUrl}
@@ -137,7 +137,7 @@ export function FavoritesPageClient({
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                       {fav.categoryLabel}
                     </span>
-                    <h2 className="mt-1 font-display text-sm sm:text-base font-bold leading-snug text-[#0F172A]">
+                    <h2 className="mt-1 font-display text-sm sm:text-base font-bold leading-snug text-[#111318]">
                       <Link href={fav.href} className="hover:text-[#E11D48]">
                         {fav.title}
                       </Link>
@@ -174,7 +174,7 @@ export function FavoritesPageClient({
                       )}
                       <Link
                         href={fav.href}
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#0F172A]/20 bg-[#FAF7F2] px-4 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-white"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#111318]/20 bg-[#F4F5F7] px-4 py-2.5 text-sm font-bold text-[#111318] transition-colors hover:border-[#111318] hover:bg-white"
                       >
                         <span>
                           {isOutOfStock ? "Уведомить о завозе" : "Подробнее"}

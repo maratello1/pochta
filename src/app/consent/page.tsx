@@ -25,7 +25,7 @@ export default async function ConsentPage() {
       subtitle="Документ предоставляется пользователю перед простановкой отметки в чекбоксе формы заказа (ч. 1 ст. 9 152-ФЗ)."
     >
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           1. Волеизъявление пользователя (отдельный документ по ст. 9 152-ФЗ)
         </h2>
         <p>
@@ -44,10 +44,10 @@ export default async function ConsentPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           2. Перечень данных, цели обработки и локализация ресурсов
         </h2>
-        <ul className="list-disc space-y-1.5 pl-5 text-[#475569]">
+        <ul className="list-disc space-y-1.5 pl-5 text-[#525866]">
           <li>Имя / обращение клиента и текст публичного отзыва или вопроса (при отправке в карточке);</li>
           <li>Контактный номер телефона или аккаунт в WhatsApp / Telegram;</li>
           <li>Выбранная услуга или товар, надпись к макету, загружаемое изображение, бонусные начисления и способ получения.</li>
@@ -59,12 +59,12 @@ export default async function ConsentPage() {
           выдача/отправка покупки. Шрифты сайта загружаются исключительно с
           собственного сервера (без обращения к внешним серверам Google Fonts и
           без передачи IP-адресов за рубеж). Статус уведомления в Роскомнадзор:{" "}
-          <strong className="text-[#0F172A]">{settings.rknNoticeStatus}</strong>.
+          <strong className="text-[#111318]">{settings.rknNoticeStatus}</strong>.
         </p>
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+        <h2 className="font-display text-lg font-bold text-[#111318]">
           3. Перечень действий, срок и порядок отзыва согласия
         </h2>
         <p>

@@ -318,7 +318,7 @@ export function MockupCustomizerPanel({
   const qualityBadge = assessPrintQuality(value.photoWidth, value.photoHeight);
 
   return (
-    <div className="mt-4 space-y-3 border-t border-[#E7E0D6]/70 pt-4">
+    <div className="mt-4 space-y-3 border-t border-[#E4E7EC]/70 pt-4">
       <input
         ref={inputRef}
         id={inputId}
@@ -345,17 +345,17 @@ export function MockupCustomizerPanel({
         className={`rounded-xl border border-dashed p-3 transition-colors ${
           dragActive
             ? "border-[#E11D48] bg-rose-50/70"
-            : "border-[#CBD5E1] bg-[#FAF7F2]"
+            : "border-[#CBD5E1] bg-[#F4F5F7]"
         }`}
       >
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold text-[#0F172A]">
+            <p className="text-xs font-bold text-[#111318]">
               {hasPhoto
                 ? `Загружено фото: ${value.photoName || "изображение"}`
                 : "Примерьте ваше фото прямо на макете"}
             </p>
-            <p className="mt-0.5 text-[11px] text-[#475569]">
+            <p className="mt-0.5 text-[11px] text-[#525866]">
               {hasPhoto
                 ? "Потяните фото на превью мышью/пальцем или подгоните ползунками"
                 : "JPG, PNG или WebP · перетащите файл, выберите с устройства или откройте пример"}
@@ -368,7 +368,7 @@ export function MockupCustomizerPanel({
                 type="button"
                 disabled={disabled || processing}
                 onClick={() => void handleLoadSamplePhoto()}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6] hover:text-[#E11D48] disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#111318] transition-colors hover:bg-[#E4E7EC] hover:text-[#E11D48] disabled:opacity-50"
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FF6A00]" />
                 <span>Пример фото</span>
@@ -380,7 +380,7 @@ export function MockupCustomizerPanel({
               className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
                 disabled || processing
                   ? "cursor-not-allowed bg-slate-200 text-slate-500"
-                  : "bg-[#0F172A] text-white hover:bg-[#E11D48]"
+                  : "bg-[#111318] text-white hover:bg-[#E11D48]"
               }`}
             >
               {processing ? (
@@ -427,11 +427,11 @@ export function MockupCustomizerPanel({
               >
                 {qualityBadge.label}
               </span>
-              <span className="ml-1.5 text-[#475569]">· {qualityBadge.hint}</span>
+              <span className="ml-1.5 text-[#525866]">· {qualityBadge.hint}</span>
             </div>
           )}
           {uploadingOriginal && (
-            <span className="font-semibold text-[#475569]">
+            <span className="font-semibold text-[#525866]">
               Загружаем оригинал для печати…
             </span>
           )}
@@ -445,8 +445,8 @@ export function MockupCustomizerPanel({
       )}
 
       {showTextileZone && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E0D6]/60 pt-3">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#475569]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E7EC]/60 pt-3">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#525866]">
             <Layers className="h-3.5 w-3.5 text-[#0F766E]" />
             <span>Зона и формат печати:</span>
           </span>
@@ -462,7 +462,7 @@ export function MockupCustomizerPanel({
                   className={`inline-flex min-h-[44px] items-center rounded-xl px-3 text-[11px] font-bold transition-colors ${
                     selected
                       ? "bg-emerald-50 text-[#0F766E] ring-1 ring-[#0F766E]/40"
-                      : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                      : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
                   }`}
                 >
                   {zone.label}
@@ -474,8 +474,8 @@ export function MockupCustomizerPanel({
       )}
 
       {showApparelSize && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E0D6]/60 pt-3">
-          <span className="text-[11px] font-bold text-[#475569]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E7EC]/60 pt-3">
+          <span className="text-[11px] font-bold text-[#525866]">
             Размер изделия:
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -496,7 +496,7 @@ export function MockupCustomizerPanel({
                   className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-2.5 font-mono-num text-xs font-bold transition-colors ${
                     selected
                       ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/40"
-                      : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                      : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
                   }`}
                 >
                   {size}
@@ -507,8 +507,8 @@ export function MockupCustomizerPanel({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E0D6]/60 pt-3">
-        <span className="text-[11px] font-bold text-[#475569]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E7EC]/60 pt-3">
+        <span className="text-[11px] font-bold text-[#525866]">
           Цвет основы:
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -525,7 +525,7 @@ export function MockupCustomizerPanel({
                 className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-2.5 text-[11px] font-bold transition-colors ${
                   selected
                     ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/40"
-                    : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                    : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
                 }`}
               >
                 <span
@@ -547,9 +547,9 @@ export function MockupCustomizerPanel({
         </div>
       </div>
 
-      <div className="space-y-2.5 border-t border-[#E7E0D6]/60 pt-3">
+      <div className="space-y-2.5 border-t border-[#E4E7EC]/60 pt-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#475569]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#525866]">
             <Type className="h-3.5 w-3.5 text-[#E11D48]" />
             <span>Шрифт надписи:</span>
           </span>
@@ -565,8 +565,8 @@ export function MockupCustomizerPanel({
                   style={{ fontFamily: opt.cssFamily }}
                   className={`inline-flex min-h-[44px] items-center rounded-xl px-3 text-xs font-bold transition-colors ${
                     selected
-                      ? "bg-[#0F172A] text-white"
-                      : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                      ? "bg-[#111318] text-white"
+                      : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
                   }`}
                 >
                   {opt.label}
@@ -577,7 +577,7 @@ export function MockupCustomizerPanel({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#475569]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#525866]">
             <Palette className="h-3.5 w-3.5 text-[#FF6A00]" />
             <span>Цвет надписи:</span>
           </span>
@@ -594,7 +594,7 @@ export function MockupCustomizerPanel({
                   className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-2.5 text-[11px] font-bold transition-colors ${
                     selected
                       ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/40"
-                      : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                      : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
                   }`}
                 >
                   <span
@@ -609,7 +609,7 @@ export function MockupCustomizerPanel({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#475569]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#525866]">
             <Frame className="h-3.5 w-3.5 text-[#0F766E]" />
             <span>Оформление и рамка:</span>
           </span>
@@ -625,7 +625,7 @@ export function MockupCustomizerPanel({
                   className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-2.5 text-[11px] font-bold transition-colors ${
                     selected
                       ? "bg-emerald-50 text-[#0F766E] ring-1 ring-[#0F766E]/40"
-                      : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                      : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
                   }`}
                 >
                   {fr.id !== "none" && (
@@ -643,7 +643,7 @@ export function MockupCustomizerPanel({
 
         {onApplyCaption && (
           <div className="space-y-1.5 pt-1">
-            <span className="block text-[11px] font-bold text-[#475569]">
+            <span className="block text-[11px] font-bold text-[#525866]">
               Быстрые идеи пожелания:
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -656,7 +656,7 @@ export function MockupCustomizerPanel({
                   className={`inline-flex min-h-[44px] items-center rounded-xl px-2.5 text-[11px] font-semibold transition-colors ${
                     customText.trim() === preset.text
                       ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/40"
-                      : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                      : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
                   }`}
                 >
                   {preset.label}
@@ -677,16 +677,16 @@ export function MockupCustomizerPanel({
       )}
 
       {hasPhoto && (
-        <div className="space-y-2.5 border-t border-[#E7E0D6]/60 pt-3">
+        <div className="space-y-2.5 border-t border-[#E4E7EC]/60 pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center rounded-lg bg-[#F5F0E8] p-0.5">
+            <div className="inline-flex items-center rounded-lg bg-[#F4F5F7] p-0.5">
               <button
                 type="button"
                 onClick={() => onChange({ ...value, fitMode: "cover" })}
                 className={`inline-flex min-h-[44px] items-center gap-1 rounded-md px-2.5 text-[11px] font-bold transition-colors ${
                   value.fitMode === "cover"
-                    ? "bg-[#0F172A] text-white"
-                    : "text-[#475569] hover:text-[#0F172A]"
+                    ? "bg-[#111318] text-white"
+                    : "text-[#525866] hover:text-[#111318]"
                 }`}
               >
                 <Maximize2 className="h-3 w-3" />
@@ -697,8 +697,8 @@ export function MockupCustomizerPanel({
                 onClick={() => onChange({ ...value, fitMode: "contain" })}
                 className={`inline-flex min-h-[44px] items-center gap-1 rounded-md px-2.5 text-[11px] font-bold transition-colors ${
                   value.fitMode === "contain"
-                    ? "bg-[#0F172A] text-white"
-                    : "text-[#475569] hover:text-[#0F172A]"
+                    ? "bg-[#111318] text-white"
+                    : "text-[#525866] hover:text-[#111318]"
                 }`}
               >
                 <Minimize2 className="h-3 w-3" />
@@ -709,7 +709,7 @@ export function MockupCustomizerPanel({
             <button
               type="button"
               onClick={handleResetPlacement}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-[#F5F0E8] px-2.5 text-[11px] font-semibold text-[#475569] hover:bg-[#EAE2D6] hover:text-[#0F172A]"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-[#F4F5F7] px-2.5 text-[11px] font-semibold text-[#525866] hover:bg-[#E4E7EC] hover:text-[#111318]"
             >
               <RotateCcw className="h-3 w-3" />
               <span>По центру</span>
@@ -717,7 +717,7 @@ export function MockupCustomizerPanel({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span className="text-[11px] font-semibold text-[#475569]">
+            <span className="text-[11px] font-semibold text-[#525866]">
               Плашка надписи:
             </span>
             <div className="inline-flex flex-wrap items-center gap-1">
@@ -730,8 +730,8 @@ export function MockupCustomizerPanel({
                     onClick={() => onChange({ ...value, captionStyle: opt.id })}
                     className={`min-h-[44px] rounded-lg px-2.5 text-[11px] font-bold transition-colors ${
                       selected
-                        ? "bg-[#0F172A] text-white"
-                        : "bg-[#F5F0E8] text-[#475569] hover:bg-[#EAE2D6] hover:text-[#0F172A]"
+                        ? "bg-[#111318] text-white"
+                        : "bg-[#F4F5F7] text-[#525866] hover:bg-[#E4E7EC] hover:text-[#111318]"
                     }`}
                   >
                     {opt.label}
@@ -742,10 +742,10 @@ export function MockupCustomizerPanel({
           </div>
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <label className="block space-y-1 text-[11px] font-semibold text-[#475569]">
+            <label className="block space-y-1 text-[11px] font-semibold text-[#525866]">
               <span className="flex justify-between">
                 <span>Масштаб</span>
-                <span className="font-mono-num font-bold text-[#0F172A]">
+                <span className="font-mono-num font-bold text-[#111318]">
                   {value.zoom}%
                 </span>
               </span>
@@ -762,10 +762,10 @@ export function MockupCustomizerPanel({
               />
             </label>
 
-            <label className="block space-y-1 text-[11px] font-semibold text-[#475569]">
+            <label className="block space-y-1 text-[11px] font-semibold text-[#525866]">
               <span className="flex justify-between">
                 <span>Сдвиг ← →</span>
-                <span className="font-mono-num font-bold text-[#0F172A]">
+                <span className="font-mono-num font-bold text-[#111318]">
                   {value.offsetX > 0 ? `+${value.offsetX}` : value.offsetX}%
                 </span>
               </span>
@@ -782,10 +782,10 @@ export function MockupCustomizerPanel({
               />
             </label>
 
-            <label className="block space-y-1 text-[11px] font-semibold text-[#475569]">
+            <label className="block space-y-1 text-[11px] font-semibold text-[#525866]">
               <span className="flex justify-between">
                 <span>Сдвиг ↑ ↓</span>
-                <span className="font-mono-num font-bold text-[#0F172A]">
+                <span className="font-mono-num font-bold text-[#111318]">
                   {value.offsetY > 0 ? `+${value.offsetY}` : value.offsetY}%
                 </span>
               </span>
@@ -805,8 +805,8 @@ export function MockupCustomizerPanel({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E0D6]/60 pt-3">
-        <span className="text-[11px] text-[#475569]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E7EC]/60 pt-3">
+        <span className="text-[11px] text-[#525866]">
           Сохраните черновик в «Мои макеты» или скачайте карточку PNG для согласования
         </span>
         <div className="flex flex-wrap items-center gap-2">
@@ -817,7 +817,7 @@ export function MockupCustomizerPanel({
             className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-bold transition-colors disabled:opacity-50 ${
               draftSavedFlash
                 ? "bg-[#0F766E] text-white"
-                : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6] hover:text-[#0F766E]"
+                : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC] hover:text-[#0F766E]"
             }`}
           >
             <BookmarkPlus className="h-3.5 w-3.5 shrink-0" />
@@ -830,7 +830,7 @@ export function MockupCustomizerPanel({
             type="button"
             disabled={disabled || downloadingPng}
             onClick={() => void handleDownloadPreview()}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5F0E8] px-3.5 text-xs font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6] hover:text-[#E11D48] disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F4F5F7] px-3.5 text-xs font-bold text-[#111318] transition-colors hover:bg-[#E4E7EC] hover:text-[#E11D48] disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5 shrink-0" />
             <span>{downloadingPng ? "Сохраняем…" : "Скачать превью (PNG)"}</span>
@@ -839,9 +839,9 @@ export function MockupCustomizerPanel({
       </div>
 
       {savedDrafts.length > 0 && (
-        <div className="space-y-2 border-t border-[#E7E0D6]/60 pt-3">
+        <div className="space-y-2 border-t border-[#E4E7EC]/60 pt-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#475569]">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#525866]">
               Мои сохранённые макеты ({savedDrafts.length})
             </span>
             <span className="text-[11px] text-[#64748B]">
@@ -852,7 +852,7 @@ export function MockupCustomizerPanel({
             {savedDrafts.map((draft) => (
               <div
                 key={draft.id}
-                className="flex w-full max-w-full items-center justify-between gap-2 rounded-xl bg-[#FAF7F2] px-2.5 py-1.5 text-xs"
+                className="flex w-full max-w-full items-center justify-between gap-2 rounded-xl bg-[#F4F5F7] px-2.5 py-1.5 text-xs"
               >
                 <button
                   type="button"
@@ -866,12 +866,12 @@ export function MockupCustomizerPanel({
                       onApplyCaption(draft.customText);
                     }
                   }}
-                  className="flex min-h-[40px] min-w-0 flex-1 items-center gap-2 text-left font-bold text-[#0F172A] hover:text-[#E11D48]"
+                  className="flex min-h-[40px] min-w-0 flex-1 items-center gap-2 text-left font-bold text-[#111318] hover:text-[#E11D48]"
                 >
                   {draft.customization.photoDataUrl && (
                     <span
                       aria-hidden="true"
-                      className="inline-block h-7 w-7 shrink-0 rounded border border-[#E7E0D6] bg-white bg-cover bg-center"
+                      className="inline-block h-7 w-7 shrink-0 rounded border border-[#E4E7EC] bg-white bg-cover bg-center"
                       style={{
                         backgroundImage: `url("${draft.customization.photoDataUrl}")`,
                       }}

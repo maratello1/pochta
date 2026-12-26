@@ -51,12 +51,12 @@ export function ServicesCatalogClient({ services }: ServicesCatalogClientProps) 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Услуги студии печати" }]} />
 
-        <div className="flex flex-col gap-4 rounded-3xl border border-[#E7E0D6] bg-white p-6 sm:p-8 shadow-xs md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-8 shadow-xs md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-2">
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#111318]">
               Услуги фотопечати и сувениры на заказ
             </h1>
-            <p className="text-sm sm:text-base text-[#475569]">
+            <p className="text-sm sm:text-base text-[#525866]">
               Срочная печать от 15 минут. Откройте любую услугу, чтобы
               посмотреть характеристики, примерить надпись на превью и добавить
               тираж в корзину (от 10 штук действует оптовая скидка 20%).
@@ -73,7 +73,7 @@ export function ServicesCatalogClient({ services }: ServicesCatalogClientProps) 
             </Link>
             <Link
               href="/catalog"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#111318] transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
             >
               <span>Смотреть готовые подарки</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -81,7 +81,7 @@ export function ServicesCatalogClient({ services }: ServicesCatalogClientProps) 
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-[#E7E0D6] bg-white p-4">
+        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-[#E4E7EC] bg-white p-4">
           <div className="flex flex-wrap gap-2">
             {TABS.map((tab) => {
               const selected = activeCategory === tab.id;
@@ -93,7 +93,7 @@ export function ServicesCatalogClient({ services }: ServicesCatalogClientProps) 
                   className={`min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                     selected
                       ? "bg-[#E11D48] text-white shadow-sm"
-                      : "border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
+                      : "border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]"
                   }`}
                 >
                   {tab.label}
@@ -111,7 +111,7 @@ export function ServicesCatalogClient({ services }: ServicesCatalogClientProps) 
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Поиск услуги: кружка, футболка, диплом, пазл..."
                 aria-label="Поиск по услугам печати"
-                className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] pl-10 pr-4 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] pl-10 pr-4 text-sm text-[#111318] placeholder:text-[#64748B] focus:border-[#E11D48] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -122,7 +122,7 @@ export function ServicesCatalogClient({ services }: ServicesCatalogClientProps) 
               className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                 onlyToday
                   ? "border-[#FF6A00] bg-[#FF6A00] text-white shadow-sm"
-                  : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#FF6A00]"
+                  : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#FF6A00]"
               }`}
             >
               <Zap className="h-4 w-4 shrink-0" />

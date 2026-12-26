@@ -36,10 +36,10 @@ export function RecentlyViewedStrip({ excludeId }: RecentlyViewedStripProps) {
   return (
     <section
       aria-label="Вы недавно смотрели"
-      className="mt-10 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-7 shadow-xs space-y-4"
+      className="mt-10 rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-7 shadow-xs space-y-4"
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="inline-flex items-center gap-2 font-display text-lg sm:text-xl font-extrabold text-[#0F172A]">
+        <h2 className="inline-flex items-center gap-2 font-display text-lg sm:text-xl font-extrabold text-[#111318]">
           <History className="h-5 w-5 text-[#E11D48]" />
           <span>Вы недавно смотрели</span>
         </h2>
@@ -50,9 +50,9 @@ export function RecentlyViewedStrip({ excludeId }: RecentlyViewedStripProps) {
           <Link
             key={`${item.kind}-${item.id}`}
             href={item.href}
-            className="group flex items-center gap-3 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-2.5 transition-colors hover:border-[#E11D48] hover:bg-white"
+            className="group flex items-center gap-3 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-2.5 transition-colors hover:border-[#E11D48] hover:bg-white"
           >
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-white">
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#E4E7EC] bg-white">
               <SafeImage
                 src={item.imageUrl}
                 alt={item.shortLabel}
@@ -61,7 +61,7 @@ export function RecentlyViewedStrip({ excludeId }: RecentlyViewedStripProps) {
               />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="truncate font-display text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#E11D48]">
+              <div className="truncate font-display text-xs sm:text-sm font-bold text-[#111318] group-hover:text-[#E11D48]">
                 {item.shortLabel}
               </div>
               <div className="mt-0.5 font-mono-num text-xs font-extrabold text-[#E11D48]">

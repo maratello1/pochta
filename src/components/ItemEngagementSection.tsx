@@ -192,19 +192,19 @@ export function ItemEngagementSection({
   return (
     <section
       id="engagement-section"
-      className="mt-12 rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-8 shadow-xs space-y-6"
+      className="mt-12 rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-8 shadow-xs space-y-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E7E0D6] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E7EC] pb-4">
         <div>
           <span className="font-mono-num text-xs font-bold uppercase tracking-wider text-[#E11D48]">
             Опыт покупателей и вопросы мастеру
           </span>
-          <h2 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+          <h2 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
             Отзывы и вопросы: {targetTitle}
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 rounded-2xl bg-[#FAF7F2] p-1">
+        <div className="flex items-center gap-2 rounded-2xl bg-[#F4F5F7] p-1">
           <button
             type="button"
             onClick={() => setActiveTab("reviews")}
@@ -212,7 +212,7 @@ export function ItemEngagementSection({
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
               activeTab === "reviews"
                 ? "bg-[#E11D48] text-white shadow-xs"
-                : "text-[#0F172A] hover:bg-white"
+                : "text-[#111318] hover:bg-white"
             }`}
           >
             <Star className="h-4 w-4 shrink-0" />
@@ -224,8 +224,8 @@ export function ItemEngagementSection({
             aria-pressed={activeTab === "questions"}
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
               activeTab === "questions"
-                ? "bg-[#0F172A] text-white shadow-xs"
-                : "text-[#0F172A] hover:bg-white"
+                ? "bg-[#111318] text-white shadow-xs"
+                : "text-[#111318] hover:bg-white"
             }`}
           >
             <HelpCircle className="h-4 w-4 shrink-0" />
@@ -237,10 +237,10 @@ export function ItemEngagementSection({
       {activeTab === "reviews" ? (
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
-            <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-5 space-y-4">
+            <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-5 space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <div className="font-mono-num text-4xl font-extrabold text-[#0F172A]">
+                  <div className="font-mono-num text-4xl font-extrabold text-[#111318]">
                     {stats.count > 0 ? stats.average.toFixed(1) : "—"}
                   </div>
                   <div className="mt-1 flex items-center gap-1 text-[#FF6A00]">
@@ -255,7 +255,7 @@ export function ItemEngagementSection({
                       />
                     ))}
                   </div>
-                  <p className="mt-1 text-xs font-medium text-[#475569]">
+                  <p className="mt-1 text-xs font-medium text-[#525866]">
                     На основе {stats.count} отзывов
                   </p>
                 </div>
@@ -267,10 +267,10 @@ export function ItemEngagementSection({
                       stats.count > 0 ? Math.round((count / stats.count) * 100) : 0;
                     return (
                       <div key={star} className="flex items-center gap-2 text-xs">
-                        <span className="w-4 font-mono-num font-bold text-[#0F172A]">
+                        <span className="w-4 font-mono-num font-bold text-[#111318]">
                           {star}★
                         </span>
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#E7E0D6]">
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#E4E7EC]">
                           <div
                             className="h-full rounded-full bg-[#FF6A00]"
                             style={{ width: `${pct}%` }}
@@ -288,14 +288,14 @@ export function ItemEngagementSection({
 
             <form
               onSubmit={handleSubmitReview}
-              className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-5 space-y-3.5"
+              className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-5 space-y-3.5"
             >
-              <h3 className="font-display text-base font-extrabold text-[#0F172A]">
+              <h3 className="font-display text-base font-extrabold text-[#111318]">
                 Оставить отзыв
               </h3>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-[#475569]">Оценка:</span>
+                <span className="text-xs font-bold text-[#525866]">Оценка:</span>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
@@ -307,7 +307,7 @@ export function ItemEngagementSection({
                       className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border transition-colors ${
                         revRating >= star
                           ? "border-[#FF6A00] bg-amber-50 text-[#FF6A00]"
-                          : "border-[#E7E0D6] bg-white text-[#94A3B8]"
+                          : "border-[#E4E7EC] bg-white text-[#94A3B8]"
                       }`}
                     >
                       <Star
@@ -321,7 +321,7 @@ export function ItemEngagementSection({
               <div>
                 <label
                   htmlFor="engagement-rev-author"
-                  className="mb-1 block text-xs font-bold text-[#0F172A]"
+                  className="mb-1 block text-xs font-bold text-[#111318]"
                 >
                   Ваше имя *
                 </label>
@@ -334,7 +334,7 @@ export function ItemEngagementSection({
                   value={revAuthor}
                   onChange={(e) => setRevAuthor(e.target.value)}
                   placeholder="Например: Мадина"
-                  className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
                 />
               </div>
 
@@ -353,13 +353,13 @@ export function ItemEngagementSection({
                     value={revPros}
                     onChange={(e) => setRevPros(e.target.value)}
                     placeholder="Быстро, яркий принт"
-                    className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3 text-xs sm:text-sm text-[#0F172A]"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3 text-xs sm:text-sm text-[#111318]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="engagement-rev-cons"
-                    className="mb-1 block text-xs font-bold text-[#475569]"
+                    className="mb-1 block text-xs font-bold text-[#525866]"
                   >
                     Комментарий / нюансы
                   </label>
@@ -370,7 +370,7 @@ export function ItemEngagementSection({
                     value={revCons}
                     onChange={(e) => setRevCons(e.target.value)}
                     placeholder="Не обнаружено"
-                    className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3 text-xs sm:text-sm text-[#0F172A]"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3 text-xs sm:text-sm text-[#111318]"
                   />
                 </div>
               </div>
@@ -378,7 +378,7 @@ export function ItemEngagementSection({
               <div>
                 <label
                   htmlFor="engagement-rev-text"
-                  className="mb-1 block text-xs font-bold text-[#0F172A]"
+                  className="mb-1 block text-xs font-bold text-[#111318]"
                 >
                   Впечатления *
                 </label>
@@ -391,7 +391,7 @@ export function ItemEngagementSection({
                   value={revText}
                   onChange={(e) => setRevText(e.target.value)}
                   placeholder="Расскажите о качестве печати или подарка..."
-                  className="w-full rounded-xl border border-[#E7E0D6] bg-white p-3 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E4E7EC] bg-white p-3 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
                 />
               </div>
 
@@ -444,7 +444,7 @@ export function ItemEngagementSection({
 
           <div className="lg:col-span-7 space-y-4">
             {reviews.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#E7E0D6] bg-[#FAF7F2] p-8 text-center text-sm text-[#475569]">
+              <div className="rounded-2xl border border-dashed border-[#E4E7EC] bg-[#F4F5F7] p-8 text-center text-sm text-[#525866]">
                 Пока нет опубликованных отзывов об этой позиции. Станьте первым — ваш
                 опыт поможет другим покупателям!
               </div>
@@ -452,11 +452,11 @@ export function ItemEngagementSection({
               reviews.map((rev) => (
                 <article
                   key={rev.id}
-                  className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-5 space-y-3"
+                  className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-5 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-display text-sm sm:text-base font-extrabold text-[#0F172A]">
+                      <span className="font-display text-sm sm:text-base font-extrabold text-[#111318]">
                         {rev.authorName}
                       </span>
                       {rev.verifiedPurchase && (
@@ -484,29 +484,29 @@ export function ItemEngagementSection({
                   </div>
 
                   {rev.pros && (
-                    <p className="text-xs sm:text-sm text-[#0F172A]">
+                    <p className="text-xs sm:text-sm text-[#111318]">
                       <strong className="text-[#0F766E]">Достоинства:</strong>{" "}
                       {rev.pros}
                     </p>
                   )}
                   {rev.cons && (
-                    <p className="text-xs sm:text-sm text-[#0F172A]">
-                      <strong className="text-[#475569]">Нюансы:</strong>{" "}
+                    <p className="text-xs sm:text-sm text-[#111318]">
+                      <strong className="text-[#525866]">Нюансы:</strong>{" "}
                       {rev.cons}
                     </p>
                   )}
 
-                  <p className="text-sm leading-relaxed text-[#0F172A]">
+                  <p className="text-sm leading-relaxed text-[#111318]">
                     {rev.text}
                   </p>
 
                   {rev.adminReply && (
-                    <div className="rounded-xl border border-[#E7E0D6] bg-white p-3.5 text-xs sm:text-sm">
+                    <div className="rounded-xl border border-[#E4E7EC] bg-white p-3.5 text-xs sm:text-sm">
                       <div className="flex items-center gap-1.5 font-bold text-[#E11D48]">
                         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                         <span>Ответ студии «Почта Радости»</span>
                       </div>
-                      <p className="mt-1 text-[#475569]">{rev.adminReply}</p>
+                      <p className="mt-1 text-[#525866]">{rev.adminReply}</p>
                     </div>
                   )}
                 </article>
@@ -518,12 +518,12 @@ export function ItemEngagementSection({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <form
             onSubmit={handleSubmitQuestion}
-            className="lg:col-span-5 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-5 space-y-3.5 self-start"
+            className="lg:col-span-5 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-5 space-y-3.5 self-start"
           >
-            <h3 className="font-display text-base font-extrabold text-[#0F172A]">
+            <h3 className="font-display text-base font-extrabold text-[#111318]">
               Задать вопрос мастеру студии
             </h3>
-            <p className="text-xs text-[#475569]">
+            <p className="text-xs text-[#525866]">
               Уточните детали по размеру, материалу, упаковке или подготовке фото —
               мастер ответит и опубликует ответ здесь.
             </p>
@@ -531,7 +531,7 @@ export function ItemEngagementSection({
             <div>
               <label
                 htmlFor="engagement-q-author"
-                className="mb-1 block text-xs font-bold text-[#0F172A]"
+                className="mb-1 block text-xs font-bold text-[#111318]"
               >
                 Ваше имя *
               </label>
@@ -544,14 +544,14 @@ export function ItemEngagementSection({
                 value={qAuthor}
                 onChange={(e) => setQAuthor(e.target.value)}
                 placeholder="Тимур"
-                className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A]"
+                className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="engagement-q-text"
-                className="mb-1 block text-xs font-bold text-[#0F172A]"
+                className="mb-1 block text-xs font-bold text-[#111318]"
               >
                 Ваш вопрос *
               </label>
@@ -564,7 +564,7 @@ export function ItemEngagementSection({
                 value={qText}
                 onChange={(e) => setQText(e.target.value)}
                 placeholder="Например: есть ли в наличии на подарочную упаковку сегодня?"
-                className="w-full rounded-xl border border-[#E7E0D6] bg-white p-3 text-sm text-[#0F172A]"
+                className="w-full rounded-xl border border-[#E4E7EC] bg-white p-3 text-sm text-[#111318]"
               />
             </div>
 
@@ -607,7 +607,7 @@ export function ItemEngagementSection({
             <button
               type="submit"
               disabled={qSending}
-              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#E11D48] disabled:opacity-50"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#111318] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#E11D48] disabled:opacity-50"
             >
               <MessageSquare className="h-4 w-4 shrink-0" />
               <span>{qSending ? "Отправляем..." : "Задать вопрос"}</span>
@@ -616,28 +616,28 @@ export function ItemEngagementSection({
 
           <div className="lg:col-span-7 space-y-4">
             {questions.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#E7E0D6] bg-[#FAF7F2] p-8 text-center text-sm text-[#475569]">
+              <div className="rounded-2xl border border-dashed border-[#E4E7EC] bg-[#F4F5F7] p-8 text-center text-sm text-[#525866]">
                 Вопросов по этой позиции пока нет. Задайте первый вопрос мастеру!
               </div>
             ) : (
               questions.map((q) => (
                 <article
                   key={q.id}
-                  className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-5 space-y-3"
+                  className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-5 space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs text-[#64748B]">
-                    <span className="font-bold text-[#0F172A]">{q.authorName}</span>
+                    <span className="font-bold text-[#111318]">{q.authorName}</span>
                     <span className="font-mono-num">
                       {new Date(q.createdAt).toLocaleDateString("ru-RU")}
                     </span>
                   </div>
-                  <p className="text-sm font-bold text-[#0F172A]">{q.question}</p>
+                  <p className="text-sm font-bold text-[#111318]">{q.question}</p>
                   {q.answer && (
                     <div className="rounded-xl border border-emerald-200 bg-white p-3.5 text-xs sm:text-sm">
                       <div className="font-bold text-[#0F766E]">
                         Ответ «Почты Радости»
                       </div>
-                      <p className="mt-1 leading-relaxed text-[#475569]">
+                      <p className="mt-1 leading-relaxed text-[#525866]">
                         {q.answer}
                       </p>
                     </div>

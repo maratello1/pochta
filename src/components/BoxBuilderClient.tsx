@@ -373,11 +373,11 @@ export function BoxBuilderClient({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         <Breadcrumbs items={[{ label: "Собрать подарочный бокс" }]} />
 
-        <div className="rounded-3xl border border-[#E7E0D6] bg-white p-6 sm:p-8 shadow-xs space-y-3">
-          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
+        <div className="rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-8 shadow-xs space-y-3">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#111318]">
             Соберите свой подарочный бокс за 1 минуту
           </h1>
-          <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#475569]">
+          <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#525866]">
             Выберите коробку, объедините готовый подарок или персональную кружку с
             печатью за 30 минут, добавьте сладости и значки, а мы аккуратно
             упакуем всё с вашей тёплой открыткой на цокольном этаже ТРК «Галерея».
@@ -387,7 +387,7 @@ export function BoxBuilderClient({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8 space-y-6">
             {/* Step 1: Packaging */}
-            <div className="rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#E11D48]">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E11D48] text-white">
@@ -395,7 +395,7 @@ export function BoxBuilderClient({
                   </span>
                   <span>Упаковка бокса</span>
                 </span>
-                <span className="text-xs font-medium text-[#475569]">
+                <span className="text-xs font-medium text-[#525866]">
                   Крафт-наполнитель и лента на месте
                 </span>
               </div>
@@ -409,10 +409,10 @@ export function BoxBuilderClient({
                     className={`flex min-h-[72px] items-center gap-3 rounded-2xl border p-3.5 text-left transition-[border-color,background-color,box-shadow] ${
                       useGiftBox
                         ? "border-[#E11D48] bg-rose-50/70 ring-1 ring-[#E11D48]"
-                        : "border-[#E7E0D6] bg-[#FAF7F2] hover:border-[#0F172A]"
+                        : "border-[#E4E7EC] bg-[#F4F5F7] hover:border-[#111318]"
                     }`}
                   >
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-white">
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#E4E7EC] bg-white">
                       <SafeImage
                         src={packagingProduct.imageUrl}
                         alt={packagingProduct.shortLabel}
@@ -422,14 +422,14 @@ export function BoxBuilderClient({
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-display text-sm font-bold text-[#0F172A]">
+                        <span className="font-display text-sm font-bold text-[#111318]">
                           Подарочная коробка
                         </span>
                         {useGiftBox && (
                           <Check className="h-4 w-4 shrink-0 text-[#E11D48]" />
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs text-[#475569]">
+                      <p className="mt-0.5 text-xs text-[#525866]">
                         Подберём размер под ваш набор ({packagingProduct.priceDisplay})
                       </p>
                     </div>
@@ -442,15 +442,15 @@ export function BoxBuilderClient({
                   aria-pressed={!useGiftBox}
                   className={`flex min-h-[72px] items-center gap-3 rounded-2xl border p-3.5 text-left transition-[border-color,background-color,box-shadow] ${
                     !useGiftBox
-                      ? "border-[#0F172A] bg-[#0F172A] text-white"
-                      : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]"
+                      ? "border-[#111318] bg-[#111318] text-white"
+                      : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]"
                   }`}
                 >
                   <div
                     className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${
                       !useGiftBox
                         ? "bg-white/15 text-white"
-                        : "border border-[#E7E0D6] bg-white text-[#475569]"
+                        : "border border-[#E4E7EC] bg-white text-[#525866]"
                     }`}
                   >
                     <Package className="h-6 w-6" />
@@ -466,7 +466,7 @@ export function BoxBuilderClient({
                     </div>
                     <p
                       className={`mt-0.5 text-xs ${
-                        !useGiftBox ? "text-slate-300" : "text-[#475569]"
+                        !useGiftBox ? "text-slate-300" : "text-[#525866]"
                       }`}
                     >
                       Удобно, если дарите в своём пакете или нужно забрать быстрее
@@ -477,7 +477,7 @@ export function BoxBuilderClient({
             </div>
 
             {/* Step 2: Centerpiece */}
-            <div className="rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#E11D48]">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E11D48] text-white">
@@ -485,7 +485,7 @@ export function BoxBuilderClient({
                   </span>
                   <span>Главный подарок или печать</span>
                 </span>
-                <span className="text-xs font-medium text-[#475569]">
+                <span className="text-xs font-medium text-[#525866]">
                   Выберите центр композиции ({mainChoices.length} вариантов)
                 </span>
               </div>
@@ -519,7 +519,7 @@ export function BoxBuilderClient({
                       className={`flex flex-col overflow-hidden rounded-2xl border text-left transition-[border-color,background-color,box-shadow] ${
                         isSelected
                           ? "border-[#E11D48] bg-rose-50/70 ring-2 ring-[#E11D48]/30 shadow-sm"
-                          : "border-[#E7E0D6] bg-[#FAF7F2] hover:border-[#0F172A]/40"
+                          : "border-[#E4E7EC] bg-[#F4F5F7] hover:border-[#111318]/40"
                       }`}
                     >
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
@@ -533,7 +533,7 @@ export function BoxBuilderClient({
                           className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                             choice.kind === "service"
                               ? "bg-[#E11D48] text-white"
-                              : "bg-[#0F172A]/90 text-white"
+                              : "bg-[#111318]/90 text-white"
                           }`}
                         >
                           {choice.kind === "service" ? "С вашим фото" : "Из зала"}
@@ -545,7 +545,7 @@ export function BoxBuilderClient({
                         )}
                       </div>
                       <div className="flex flex-1 flex-col justify-between gap-1 p-3">
-                        <span className="font-display text-xs sm:text-sm font-bold leading-snug text-[#0F172A]">
+                        <span className="font-display text-xs sm:text-sm font-bold leading-snug text-[#111318]">
                           {item.shortLabel}
                         </span>
                         <span className="font-mono-num text-xs font-extrabold text-[#E11D48]">
@@ -558,11 +558,11 @@ export function BoxBuilderClient({
               </div>
 
               {activeMain?.kind === "service" && (
-                <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4 space-y-2">
+                <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <label
                       htmlFor="box-print-caption"
-                      className="text-xs sm:text-sm font-bold text-[#0F172A]"
+                      className="text-xs sm:text-sm font-bold text-[#111318]"
                     >
                       Надпись или пожелание на «{activeMain.service.shortLabel}»
                     </label>
@@ -580,14 +580,14 @@ export function BoxBuilderClient({
                     value={printCaption}
                     onChange={(e) => setPrintCaption(e.target.value)}
                     placeholder="Например: Любимому брату · Фото пришлю в WhatsApp"
-                    className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
                   />
                 </div>
               )}
             </div>
 
             {/* Step 3: Add-ons */}
-            <div className="rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#FF6A00]">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#FF6A00] text-white">
@@ -595,7 +595,7 @@ export function BoxBuilderClient({
                   </span>
                   <span>Сладости, значки и мелочи (до 4 шт.)</span>
                 </span>
-                <span className="font-mono-num text-xs font-bold text-[#475569]">
+                <span className="font-mono-num text-xs font-bold text-[#525866]">
                   Выбрано: {activeAddons.length} / 4
                 </span>
               </div>
@@ -612,10 +612,10 @@ export function BoxBuilderClient({
                       className={`flex min-h-[68px] items-center gap-3 rounded-2xl border p-3 text-left transition-[border-color,background-color,box-shadow] ${
                         selected
                           ? "border-[#0F766E] bg-emerald-50/60 ring-1 ring-[#0F766E]"
-                          : "border-[#E7E0D6] bg-[#FAF7F2] hover:border-[#0F172A]/40"
+                          : "border-[#E4E7EC] bg-[#F4F5F7] hover:border-[#111318]/40"
                       }`}
                     >
-                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-white">
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#E4E7EC] bg-white">
                         <SafeImage
                           src={addon.imageUrl}
                           alt={addon.shortLabel}
@@ -624,7 +624,7 @@ export function BoxBuilderClient({
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="font-display text-xs sm:text-sm font-bold text-[#0F172A]">
+                        <div className="font-display text-xs sm:text-sm font-bold text-[#111318]">
                           {addon.shortLabel}
                         </div>
                         <div className="font-mono-num text-xs font-bold text-[#E11D48]">
@@ -635,7 +635,7 @@ export function BoxBuilderClient({
                         className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                           selected
                             ? "bg-[#0F766E] text-white"
-                            : "border border-[#E7E0D6] bg-white text-[#475569]"
+                            : "border border-[#E4E7EC] bg-white text-[#525866]"
                         }`}
                       >
                         {selected ? (
@@ -651,7 +651,7 @@ export function BoxBuilderClient({
             </div>
 
             {/* Step 4: Card note */}
-            <div className="rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="rounded-3xl border border-[#E4E7EC] bg-white p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-mono-num text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0F766E] text-white">
@@ -664,7 +664,7 @@ export function BoxBuilderClient({
               <div className="space-y-3">
                 <label
                   htmlFor="box-card-note"
-                  className="block text-xs sm:text-sm font-bold text-[#0F172A]"
+                  className="block text-xs sm:text-sm font-bold text-[#111318]"
                 >
                   Текст на открытку или вкладыш в коробку
                 </label>
@@ -675,7 +675,7 @@ export function BoxBuilderClient({
                   value={cardNote}
                   onChange={(e) => setCardNote(e.target.value)}
                   placeholder="Напишите тёплые слова для получателя..."
-                  className="w-full rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-3 text-sm text-[#0F172A] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                  className="w-full rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] px-4 py-3 text-sm text-[#111318] focus:border-[#E11D48] focus:bg-white focus:outline-none"
                 />
 
                 <div className="flex flex-wrap gap-1.5">
@@ -687,7 +687,7 @@ export function BoxBuilderClient({
                       className={`min-h-[44px] rounded-xl border px-3 py-1.5 text-left text-xs font-semibold transition-colors ${
                         cardNote === idea
                           ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                          : "border-[#E7E0D6] bg-[#FAF7F2] text-[#475569] hover:text-[#0F172A]"
+                          : "border-[#E4E7EC] bg-[#F4F5F7] text-[#525866] hover:text-[#111318]"
                       }`}
                     >
                       {idea}
@@ -696,14 +696,14 @@ export function BoxBuilderClient({
                 </div>
 
                 {photoCardService && (
-                  <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-2.5 text-xs sm:text-sm">
+                  <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] px-4 py-2.5 text-xs sm:text-sm">
                     <input
                       type="checkbox"
                       checked={includePhotoCard}
                       onChange={(e) => setIncludePhotoCard(e.target.checked)}
                       className="h-5 w-5 shrink-0 accent-[#E11D48]"
                     />
-                    <span className="font-semibold text-[#0F172A]">
+                    <span className="font-semibold text-[#111318]">
                       Добавить плотную открытку с печатью текста (
                       {photoCardService.priceOrder} ₽)
                     </span>
@@ -717,12 +717,12 @@ export function BoxBuilderClient({
           <aside className="lg:col-span-4">
             <div className="sticky top-24 postal-airmail-border rounded-3xl p-2 shadow-xl shadow-slate-900/10">
               <div className="rounded-[20px] bg-white p-5 sm:p-6 space-y-5">
-                <div className="flex items-center justify-between gap-2 border-b border-dashed border-[#E7E0D6] pb-3">
+                <div className="flex items-center justify-between gap-2 border-b border-dashed border-[#E4E7EC] pb-3">
                   <div>
                     <span className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[#E11D48]">
                       Ваш состав бокса
                     </span>
-                    <h2 className="font-display text-lg font-extrabold text-[#0F172A]">
+                    <h2 className="font-display text-lg font-extrabold text-[#111318]">
                       Посылка радости
                     </h2>
                   </div>
@@ -733,11 +733,11 @@ export function BoxBuilderClient({
 
                 {/* Live card preview */}
                 {cardNote.trim().length > 0 && (
-                  <div className="rounded-2xl border border-dashed border-[#E11D48]/35 bg-[#FAF7F2] p-3.5">
+                  <div className="rounded-2xl border border-dashed border-[#E11D48]/35 bg-[#F4F5F7] p-3.5">
                     <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[#E11D48]">
                       Открытка внутри бокса
                     </div>
-                    <p className="mt-1 font-script text-lg leading-snug text-[#0F172A]">
+                    <p className="mt-1 font-script text-lg leading-snug text-[#111318]">
                       «{cardNote.trim()}»
                     </p>
                   </div>
@@ -746,10 +746,10 @@ export function BoxBuilderClient({
                 <ul className="space-y-2.5 text-xs sm:text-sm">
                   {useGiftBox && packagingProduct && (
                     <li className="flex items-center justify-between gap-2">
-                      <span className="text-[#475569]">
+                      <span className="text-[#525866]">
                         1. {packagingProduct.shortLabel}
                       </span>
-                      <span className="font-mono-num font-bold text-[#0F172A] shrink-0">
+                      <span className="font-mono-num font-bold text-[#111318] shrink-0">
                         {packagingProduct.priceDisplay}
                       </span>
                     </li>
@@ -757,7 +757,7 @@ export function BoxBuilderClient({
 
                   {activeMain && (
                     <li className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-[#0F172A]">
+                      <span className="font-bold text-[#111318]">
                         •{" "}
                         {activeMain.kind === "service"
                           ? activeMain.service.shortLabel
@@ -776,18 +776,18 @@ export function BoxBuilderClient({
                       key={`sum-${addon.id}`}
                       className="flex items-center justify-between gap-2"
                     >
-                      <span className="flex items-center gap-1.5 text-[#475569]">
+                      <span className="flex items-center gap-1.5 text-[#525866]">
                         <button
                           type="button"
                           onClick={() => toggleAddon(addon.id)}
                           aria-label={`Убрать ${addon.shortLabel}`}
-                          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#64748B] hover:border-[#E11D48] hover:text-[#E11D48]"
+                          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#64748B] hover:border-[#E11D48] hover:text-[#E11D48]"
                         >
                           <X className="h-4 w-4" />
                         </button>
                         <span>{addon.shortLabel}</span>
                       </span>
-                      <span className="font-mono-num font-bold text-[#0F172A] shrink-0">
+                      <span className="font-mono-num font-bold text-[#111318] shrink-0">
                         {addon.priceDisplay}
                       </span>
                     </li>
@@ -795,24 +795,24 @@ export function BoxBuilderClient({
 
                   {includePhotoCard && photoCardService && (
                     <li className="flex items-center justify-between gap-2">
-                      <span className="text-[#475569]">
+                      <span className="text-[#525866]">
                         • Открытка с пожеланием
                       </span>
-                      <span className="font-mono-num font-bold text-[#0F172A] shrink-0">
+                      <span className="font-mono-num font-bold text-[#111318] shrink-0">
                         {photoCardService.priceOrder} ₽
                       </span>
                     </li>
                   )}
                 </ul>
 
-                <div className="space-y-2 border-t border-dashed border-[#E7E0D6] pt-4">
+                <div className="space-y-2 border-t border-dashed border-[#E4E7EC] pt-4">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F766E]">
                     <Clock className="h-3.5 w-3.5 shrink-0" />
                     <span>{pricingSummary.readinessText}</span>
                   </div>
 
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-sm font-bold text-[#0F172A]">
+                    <span className="text-sm font-bold text-[#111318]">
                       Бокс ({pricingSummary.itemCount} поз.):
                     </span>
                     <span className="font-mono-num text-2xl font-extrabold text-[#E11D48]">
@@ -843,7 +843,7 @@ export function BoxBuilderClient({
                   {addedSuccess && (
                     <Link
                       href="/checkout"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#E11D48]"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-[#111318] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#E11D48]"
                     >
                       <span>Оформить заказ</span>
                       <ArrowRight className="h-4 w-4 shrink-0" />

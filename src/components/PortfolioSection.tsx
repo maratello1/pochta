@@ -98,32 +98,31 @@ export function PortfolioSection({
   return (
     <section
       id="portfolio"
-      className="border-b border-[#E7E0D6] bg-white py-12 sm:py-16"
+      className="bg-[#111318] py-16 sm:py-20 text-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-2">
-            <HeadingTag className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+            <HeadingTag className="font-display text-2xl sm:text-[30px] font-extrabold tracking-[-0.02em] text-white">
               {sectionConfig?.title || "Живые фото из студии и зала в ТРК «Галерея»"}
             </HeadingTag>
-            <p className="text-sm sm:text-base text-[#475569]">
+            <p className="text-base text-slate-300">
               {sectionConfig?.subtitle ||
-                "Нажмите на любую карточку, чтобы рассмотреть детали крупнее или сразу рассчитать похожий подарок."}
+                "Нажмите на любую работу, чтобы рассмотреть детали крупнее или сразу рассчитать похожий подарок."}
             </p>
           </div>
 
           {showPageLink && (
             <Link
               href="/portfolio"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6] hover:text-[#E11D48]"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20"
             >
-              <span>Вся галерея работ</span>
-              <ArrowRight className="h-4 w-4 shrink-0" />
+              Вся галерея работ
             </Link>
           )}
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-8 flex flex-wrap gap-2">
           {PORTFOLIO_CATEGORIES.map((tab) => {
             const isSelected = activeTab === tab.id;
             return (
@@ -131,10 +130,10 @@ export function PortfolioSection({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
+                className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   isSelected
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
+                    ? "bg-white text-[#111318]"
+                    : "bg-white/10 text-slate-200 hover:bg-white/20"
                 }`}
               >
                 {tab.label}
@@ -143,49 +142,41 @@ export function PortfolioSection({
           })}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {displayedItems.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col overflow-hidden rounded-2xl bg-[#FAF7F2] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+              className="group flex flex-col"
             >
               <button
                 type="button"
                 onClick={() => setLightboxItem(item)}
-                className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3EDE2] text-left focus-visible:outline-2 focus-visible:outline-[#E11D48]"
+                className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white/5 text-left focus-visible:outline-2 focus-visible:outline-[#E11D48]"
                 aria-label={`Увеличить работу: ${item.title}`}
               >
                 <SafeImage
                   src={item.imageUrl}
                   alt={item.title}
                   labelFallback={item.shortLabel}
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
-                  aria-hidden="true"
-                />
-                <div className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-xs transition-colors group-hover:bg-[#E11D48]">
+                <div className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white opacity-90 backdrop-blur-xs transition-colors group-hover:bg-[#E11D48]">
                   <Maximize2 className="h-4 w-4" />
-                </div>
-                <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-white">
-                  <span className="rounded-full bg-[#E11D48] px-2.5 py-1 font-mono-num text-xs font-bold">
-                    {item.priceTag}
-                  </span>
-                  <span className="rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold backdrop-blur-xs">
-                    {item.turnaroundTag}
-                  </span>
                 </div>
               </button>
 
-              <div className="flex flex-1 flex-col p-5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                  {item.sourcePlatform}
-                </span>
-                <h3 className="mt-1 font-display text-base font-bold leading-snug text-[#0F172A]">
+              <div className="flex flex-1 flex-col pt-4">
+                <p className="text-sm text-slate-400">
+                  <span className="font-mono-num font-semibold text-white">
+                    {item.priceTag}
+                  </span>
+                  {" · "}
+                  {item.turnaroundTag}
+                </p>
+                <h3 className="mt-1 font-display text-base font-bold leading-snug text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300">
                   {item.description}
                 </p>
 
@@ -194,24 +185,22 @@ export function PortfolioSection({
                     <button
                       type="button"
                       onClick={() => onOrderSimilar(resolveServiceIdForPortfolio(item))}
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 py-2 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#E11D48]"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[#E11D48] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#BE123C]"
                     >
-                      <span>Заказать похожий</span>
-                      <ArrowRight className="h-4 w-4 shrink-0" />
+                      Заказать похожий
                     </button>
                   ) : (
                     <Link
                       href={`/services/${resolveServiceIdForPortfolio(item)}`}
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 py-2 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#E11D48]"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[#E11D48] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#BE123C]"
                     >
-                      <span>Заказать похожий</span>
-                      <ArrowRight className="h-4 w-4 shrink-0" />
+                      Заказать похожий
                     </Link>
                   )}
                   <button
                     type="button"
                     onClick={() => setLightboxItem(item)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-white/10 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20"
                   >
                     Подробнее
                   </button>
@@ -222,21 +211,20 @@ export function PortfolioSection({
         </div>
 
         {hiddenCount > 0 && (
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => setShowAll(true)}
-              className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#F5F0E8] px-6 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
             >
               Показать ещё {hiddenCount} работ
             </button>
             {showPageLink && (
               <Link
                 href="/portfolio"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-[#E11D48] transition-colors hover:text-[#BE123C]"
+                className="inline-flex min-h-[48px] items-center justify-center px-4 py-2.5 text-sm font-semibold text-rose-300 transition-colors hover:text-white"
               >
-                <span>Вся галерея</span>
-                <ArrowRight className="h-4 w-4 shrink-0" />
+                Вся галерея
               </Link>
             )}
           </div>
@@ -251,17 +239,17 @@ export function PortfolioSection({
           aria-label={lightboxItem.title}
         >
           <div
-            className="fixed inset-0 bg-[#0F172A]/80 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#111318]/80 backdrop-blur-xs"
             onClick={() => setLightboxItem(null)}
             aria-hidden="true"
           />
-          <div className="relative z-10 max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#E7E0D6] bg-white shadow-2xl">
-            <div className="flex items-center justify-between gap-4 border-b border-[#E7E0D6] px-5 py-4">
+          <div className="relative z-10 max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#E4E7EC] bg-white shadow-2xl">
+            <div className="flex items-center justify-between gap-4 border-b border-[#E4E7EC] px-5 py-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#E11D48]">
                   {lightboxItem.sourcePlatform}
                 </span>
-                <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                <h3 className="font-display text-lg font-bold text-[#111318]">
                   {lightboxItem.title}
                 </h3>
               </div>
@@ -269,14 +257,14 @@ export function PortfolioSection({
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 aria-label="Закрыть просмотр"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:bg-rose-50 hover:text-[#E11D48]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:bg-rose-50 hover:text-[#E11D48]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="p-5 space-y-4">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7]">
                 <SafeImage
                   src={lightboxItem.imageUrl}
                   alt={lightboxItem.title}
@@ -289,12 +277,12 @@ export function PortfolioSection({
                 <span className="rounded-full bg-rose-50 px-3 py-1 font-mono-num text-sm font-extrabold text-[#E11D48]">
                   {lightboxItem.priceTag}
                 </span>
-                <span className="rounded-full bg-[#FAF7F2] px-3 py-1 text-sm font-semibold text-[#0F172A] border border-[#E7E0D6]">
+                <span className="rounded-full bg-[#F4F5F7] px-3 py-1 text-sm font-semibold text-[#111318] border border-[#E4E7EC]">
                   {lightboxItem.turnaroundTag}
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
+              <p className="text-sm sm:text-base leading-relaxed text-[#525866]">
                 {lightboxItem.description}
               </p>
 
@@ -326,7 +314,7 @@ export function PortfolioSection({
                   href={lightboxItem.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-2.5 text-sm font-bold text-[#0F172A] hover:border-[#0F172A]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-4 py-2.5 text-sm font-bold text-[#111318] hover:border-[#111318]"
                 >
                   <span>Открыть источник</span>
                   <ExternalLink className="h-4 w-4" />
