@@ -114,7 +114,7 @@ export function SlidingTabs<T extends string>({
       ref={trackRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={`relative inline-flex items-center gap-1 rounded-2xl border border-[#E7E0D6] bg-white p-1.5 shadow-2xs ${
+      className={`relative inline-flex max-w-full flex-wrap sm:flex-nowrap items-center gap-1 rounded-2xl border border-[#E7E0D6] bg-white p-1.5 shadow-2xs ${
         fullWidth ? "w-full" : "w-full sm:w-fit"
       } ${className}`}
     >
@@ -145,7 +145,7 @@ export function SlidingTabs<T extends string>({
             data-selected={selected ? "true" : "false"}
             onClick={() => onChange(opt.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`relative z-10 inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-center text-sm font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48] ${
+            className={`relative z-10 inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-normal leading-tight sm:whitespace-nowrap rounded-xl px-3 sm:px-4 py-2 text-center text-xs sm:text-sm font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48] ${
               fullWidth ? "flex-1" : "flex-1 sm:flex-none"
             } ${
               selected

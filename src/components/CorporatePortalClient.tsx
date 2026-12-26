@@ -81,11 +81,19 @@ export function CorporatePortalClient({
   >([]);
   const [kpPreviewOpen, setKpPreviewOpen] = useState<boolean>(false);
   const [kpDownloaded, setKpDownloaded] = useState<boolean>(false);
-  const [proposalMeta] = useState<{ dateLabel: string; codeSuffix: string }>(() =>
-    formatProposalDate(new Date())
-  );
+  const [proposalMeta, setProposalMeta] = useState<{
+    dateLabel: string;
+    codeSuffix: string;
+  }>({ dateLabel: "—", codeSuffix: "00000000" });
   const lineCounterRef = useRef<number>(0);
   const idempotencyKeyRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setProposalMeta(formatProposalDate(new Date()));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("printing-corporate-kp", kpPreviewOpen);
@@ -202,6 +210,11 @@ export function CorporatePortalClient({
   }
 
   function handleDownloadKpHtml() {
+    const effectiveMeta =
+      proposalMeta.dateLabel === "—"
+        ? formatProposalDate(new Date())
+        : proposalMeta;
+    const effectiveNumber = `PR-${effectiveMeta.codeSuffix}-${grandQuantity}`;
     downloadCorporateProposalHtml({
       settings,
       lines: proposalLines,
@@ -213,8 +226,8 @@ export function CorporatePortalClient({
       customText,
       deliveryMethod,
       discountPercent: settings.discountPercent,
-      dateLabel: proposalMeta.dateLabel,
-      proposalNumber,
+      dateLabel: effectiveMeta.dateLabel,
+      proposalNumber: effectiveNumber,
     });
     setKpDownloaded(true);
     window.setTimeout(() => setKpDownloaded(false), 2500);
