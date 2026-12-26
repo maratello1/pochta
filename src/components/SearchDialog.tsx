@@ -234,13 +234,13 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
       aria-label="Умный поиск по каталогу и услугам"
     >
       <div
-        className="fixed inset-0 bg-[#111318]/70 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#0F172A]/70 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white shadow-2xl">
-        <div className="flex items-center gap-2 border-b border-[#E4E7EC] bg-[#F4F5F7] px-4 py-3">
+      <div className="relative z-10 flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#E7E0D6] bg-white shadow-2xl">
+        <div className="flex items-center gap-2 border-b border-[#E7E0D6] bg-[#FAF7F2] px-4 py-3">
           <Search className="h-5 w-5 shrink-0 text-[#E11D48]" />
           <input
             ref={inputRef}
@@ -253,19 +253,19 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
             onKeyDown={handleInputKeyDown}
             placeholder="Найти кружку, футболку, Skullpanda, Геншин (понимает раскладку и опечатки)..."
             aria-label="Поисковый запрос"
-            className="min-h-[44px] flex-1 bg-transparent text-sm sm:text-base font-medium text-[#111318] placeholder:text-[#64748B] focus:outline-none"
+            className="min-h-[44px] flex-1 bg-transparent text-sm sm:text-base font-medium text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Закрыть поиск"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48] hover:text-[#E11D48]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 border-b border-[#E4E7EC] px-4 py-2.5">
+        <div className="flex flex-wrap gap-1.5 border-b border-[#E7E0D6] px-4 py-2.5">
           {recentQueries.map((rq) => (
             <button
               key={`recent-${rq}`}
@@ -282,7 +282,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
               key={tag}
               type="button"
               onClick={() => setQuery(tag)}
-              className="min-h-[44px] rounded-full border border-[#E4E7EC] bg-[#F4F5F7] px-3 py-1 text-xs font-semibold text-[#111318] hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="min-h-[44px] rounded-full border border-[#E7E0D6] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
             >
               {tag}
             </button>
@@ -312,15 +312,15 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
           )}
 
           {loading && !catalog ? (
-            <div className="py-10 text-center text-sm text-[#525866]">
+            <div className="py-10 text-center text-sm text-[#475569]">
               Загружаем каталог подарков и услуг…
             </div>
           ) : !hasResults ? (
-            <div className="rounded-2xl border border-dashed border-[#E4E7EC] bg-[#F4F5F7] p-8 text-center">
-              <p className="font-display text-base font-bold text-[#111318]">
+            <div className="rounded-2xl border border-dashed border-[#E7E0D6] bg-[#FAF7F2] p-8 text-center">
+              <p className="font-display text-base font-bold text-[#0F172A]">
                 По запросу «{query}» ничего не найдено
               </p>
-              <p className="mt-1 text-xs sm:text-sm text-[#525866]">
+              <p className="mt-1 text-xs sm:text-sm text-[#475569]">
                 Попробуйте другое слово или откройте полный каталог всех подарков
                 и сувениров.
               </p>
@@ -339,7 +339,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
                     <Link
                       href="/services"
                       onClick={onClose}
-                      className="text-[#525866] hover:text-[#E11D48]"
+                      className="text-[#475569] hover:text-[#E11D48]"
                     >
                       Все услуги →
                     </Link>
@@ -360,10 +360,10 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
                             className={`flex items-center gap-3 rounded-2xl border p-2.5 transition-colors ${
                               highlighted
                                 ? "border-[#E11D48] bg-rose-50"
-                                : "border-[#E4E7EC] bg-[#F4F5F7] hover:border-[#E11D48] hover:bg-white"
+                                : "border-[#E7E0D6] bg-[#FAF7F2] hover:border-[#E11D48] hover:bg-white"
                             }`}
                           >
-                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#E4E7EC] bg-white">
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-white">
                               <SafeImage
                                 src={srv.imageUrl}
                                 alt={srv.shortLabel}
@@ -372,12 +372,12 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <div className="truncate text-xs sm:text-sm font-bold text-[#111318]">
+                              <div className="truncate text-xs sm:text-sm font-bold text-[#0F172A]">
                                 {srv.shortLabel}
                               </div>
                               <div className="font-mono-num text-xs font-extrabold text-[#E11D48]">
                                 от {srv.priceStock ?? srv.priceOrder} ₽ ·{" "}
-                                <span className="font-sans font-medium text-[#525866]">
+                                <span className="font-sans font-medium text-[#475569]">
                                   {srv.turnaround}
                                 </span>
                               </div>
@@ -402,7 +402,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
                     <Link
                       href="/catalog"
                       onClick={onClose}
-                      className="text-[#525866] hover:text-[#E11D48]"
+                      className="text-[#475569] hover:text-[#E11D48]"
                     >
                       Весь каталог →
                     </Link>
@@ -424,10 +424,10 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
                             className={`flex items-center gap-3 rounded-2xl border p-2.5 transition-colors ${
                               highlighted
                                 ? "border-[#E11D48] bg-rose-50"
-                                : "border-[#E4E7EC] bg-[#F4F5F7] hover:border-[#E11D48] hover:bg-white"
+                                : "border-[#E7E0D6] bg-[#FAF7F2] hover:border-[#E11D48] hover:bg-white"
                             }`}
                           >
-                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#E4E7EC] bg-white">
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-white">
                               <SafeImage
                                 src={prod.imageUrl}
                                 alt={prod.shortLabel}
@@ -436,7 +436,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <div className="truncate text-xs sm:text-sm font-bold text-[#111318]">
+                              <div className="truncate text-xs sm:text-sm font-bold text-[#0F172A]">
                                 {prod.shortLabel}
                               </div>
                               <div className="font-mono-num text-xs font-extrabold text-[#E11D48]">
@@ -454,7 +454,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-[#E4E7EC] bg-[#F4F5F7] px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-[#E7E0D6] bg-[#FAF7F2] px-4 py-3">
           <span className="text-xs text-[#64748B]">
             Стрелки ↑↓ и Enter для выбора · Esc закрыть
           </span>
@@ -470,7 +470,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
               }
               onClose();
             }}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#111318] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#E11D48]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#E11D48]"
           >
             <span>Искать в каталоге</span>
             <ArrowRight className="h-3.5 w-3.5" />

@@ -17,11 +17,11 @@ interface BreadcrumbsProps {
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <nav aria-label="Хлебные крошки" className="mb-5">
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#525866]">
+      <ol className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#475569]">
         <li>
           <Link
             href="/"
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg px-2 py-1 font-semibold text-[#111318] transition-colors hover:bg-white hover:text-[#E11D48]"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg px-2 py-1 font-semibold text-[#0F172A] transition-colors hover:bg-white hover:text-[#E11D48]"
           >
             <Home className="h-3.5 w-3.5 shrink-0" />
             <span>Главная</span>
@@ -38,7 +38,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                 {item.href && !isLast ? (
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[36px] items-center rounded-lg px-2 py-1 font-semibold text-[#111318] transition-colors hover:bg-white hover:text-[#E11D48]"
+                    className="inline-flex min-h-[36px] items-center rounded-lg px-2 py-1 font-semibold text-[#0F172A] transition-colors hover:bg-white hover:text-[#E11D48]"
                   >
                     {item.label}
                   </Link>

@@ -15,7 +15,7 @@ interface StorefrontShellProps {
  */
 export function StorefrontShell({ settings, children }: StorefrontShellProps) {
   return (
-    <div className="min-h-screen bg-white text-[#111318]">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A]">
       <Header settings={settings} />
       <main>{children}</main>
       <ContactsSection settings={settings} />

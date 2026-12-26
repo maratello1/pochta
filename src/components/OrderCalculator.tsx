@@ -457,28 +457,28 @@ export function OrderCalculator({
   return (
     <section
       id="calculator"
-      className="bg-white py-16 sm:py-20"
+      className="border-b border-[#E7E0D6] bg-[#FAF7F2] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl space-y-2">
-          <h2 className="font-display text-2xl sm:text-[30px] font-extrabold tracking-[-0.02em] text-[#111318]">
+        <div className="mb-8 max-w-2xl space-y-2">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
             {sectionConfig?.title || "Рассчитайте стоимость и примерьте надпись"}
           </h2>
-          <p className="text-base text-[#525866]">
+          <p className="text-sm sm:text-base text-[#475569]">
             {sectionConfig?.subtitle ||
               "Выберите основу, введите текст пожелания и отправьте заявку в студию. Заказ сразу появится в нашей системе."}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-3xl bg-[#F4F5F7] p-5 sm:p-6">
+            <div className="rounded-3xl border border-[#E7E0D6] bg-white p-5 shadow-sm">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318]">
-                  <Eye className="h-4 w-4 text-[#E11D48]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#E11D48]">
+                  <Eye className="h-4 w-4" />
                   <span>Предпросмотр макета</span>
                 </span>
-                <span className="text-sm font-medium text-[#525866]">
+                <span className="text-xs font-semibold text-[#475569]">
                   {selectedService.turnaround}
                 </span>
               </div>
@@ -489,7 +489,7 @@ export function OrderCalculator({
                 serviceLabel={selectedService.shortLabel}
                 customization={customization}
                 onChangeCustomization={setCustomization}
-                surfaceClassName="flex min-h-[260px] flex-col items-center justify-center rounded-2xl bg-white p-3"
+                surfaceClassName="flex min-h-[260px] flex-col items-center justify-center rounded-2xl bg-[#FAF7F2] p-3"
               />
 
               <div className="mt-3">
@@ -510,9 +510,9 @@ export function OrderCalculator({
                 />
               </div>
 
-              <div className="mt-4 space-y-2 border-t border-[#E4E7EC]/80 pt-4">
+              <div className="mt-4 space-y-2 border-t border-[#E7E0D6]/80 pt-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#525866]">
+                  <span className="text-xs font-semibold text-[#475569]">
                     Цена за 1 шт.:
                   </span>
                   <div className="flex items-baseline gap-2 whitespace-nowrap">
@@ -521,14 +521,14 @@ export function OrderCalculator({
                         {formatRub(unitPrice)}
                       </span>
                     )}
-                    <span className="font-mono-num text-base font-extrabold text-[#111318]">
+                    <span className="font-mono-num text-base font-extrabold text-[#0F172A]">
                       {formatRub(effectiveUnitPrice)}
                     </span>
                   </div>
                 </div>
                 {designerAssistMode !== "none" && (
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#525866]">
+                    <span className="text-xs font-semibold text-[#475569]">
                       Помощь дизайнера:
                     </span>
                     <span className="whitespace-nowrap font-mono-num text-xs font-bold text-[#0F766E]">
@@ -539,7 +539,7 @@ export function OrderCalculator({
                   </div>
                 )}
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#525866]">
+                  <span className="text-xs font-semibold text-[#475569]">
                     Итого за {quantity} шт.:
                   </span>
                   <div className="flex items-baseline gap-2">
@@ -575,7 +575,7 @@ export function OrderCalculator({
                   className={`mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
                     quoteCopied
                       ? "toast-spring-enter bg-emerald-50 text-[#0F766E] ring-1 ring-[#0F766E]/35"
-                      : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
+                      : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                   }`}
                 >
                   {quoteCopied ? (
@@ -596,17 +596,17 @@ export function OrderCalculator({
 
           <div className="lg:col-span-7">
             {createdOrder ? (
-              <div className="rounded-3xl bg-[#F4F5F7] p-6 sm:p-8">
+              <div className="rounded-3xl border-2 border-[#0F766E] bg-white p-6 sm:p-8 shadow-lg">
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="h-8 w-8 shrink-0 text-[#0F766E]" />
                   <div>
                     <span className="font-mono-num text-xs font-bold uppercase tracking-wider text-[#0F766E]">
                       Заявка принята · {createdOrder.id}
                     </span>
-                    <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
+                    <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
                       Спасибо, {createdOrder.customerName}!
                     </h3>
-                    <p className="mt-1 text-sm text-[#525866]">
+                    <p className="mt-1 text-sm text-[#475569]">
                       Заказ сохранён в базе студии. Чтобы прикрепить фотографию
                       для печати и согласовать макет за 5 минут, отправьте детали
                       в WhatsApp или Telegram.
@@ -614,39 +614,39 @@ export function OrderCalculator({
                   </div>
                 </div>
 
-                <dl className="mt-5 grid grid-cols-1 gap-2 border-y border-[#E4E7EC]/80 py-4 text-sm sm:grid-cols-2">
+                <dl className="mt-5 grid grid-cols-1 gap-2 border-y border-[#E7E0D6]/80 py-4 text-sm sm:grid-cols-2">
                   <div>
-                    <dt className="text-xs text-[#525866]">Услуга</dt>
-                    <dd className="font-bold text-[#111318]">
+                    <dt className="text-xs text-[#475569]">Услуга</dt>
+                    <dd className="font-bold text-[#0F172A]">
                       {createdOrder.serviceTitle}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#525866]">Сумма расчёта</dt>
+                    <dt className="text-xs text-[#475569]">Сумма расчёта</dt>
                     <dd className="font-mono-num font-extrabold text-[#E11D48]">
                       {createdOrder.estimatedTotal} ₽ ({createdOrder.quantity} шт.)
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#525866]">Надпись</dt>
-                    <dd className="font-semibold text-[#111318]">
+                    <dt className="text-xs text-[#475569]">Надпись</dt>
+                    <dd className="font-semibold text-[#0F172A]">
                       {createdOrder.customText}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#525866]">Получение</dt>
-                    <dd className="font-semibold text-[#111318]">
+                    <dt className="text-xs text-[#475569]">Получение</dt>
+                    <dd className="font-semibold text-[#0F172A]">
                       {createdOrder.deliveryMethod}
                     </dd>
                   </div>
                 </dl>
 
                 {isSafeImageDataUrl(createdOrder.customPhotoDataUrl) && (
-                  <div className="mt-3 flex items-center gap-3 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-3">
+                  <div className="mt-3 flex items-center gap-3 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-3">
                     <div
                       role="img"
                       aria-label={createdOrder.customPhotoName || "Прикреплённый макет"}
-                      className="h-12 w-12 shrink-0 rounded-xl border border-[#E4E7EC] bg-white bg-cover bg-center"
+                      className="h-12 w-12 shrink-0 rounded-xl border border-[#E7E0D6] bg-white bg-cover bg-center"
                       style={{
                         backgroundImage: `url("${createdOrder.customPhotoDataUrl}")`,
                       }}
@@ -655,7 +655,7 @@ export function OrderCalculator({
                       <div className="font-bold text-[#0F766E]">
                         Фото-макет прикреплён к заявке
                       </div>
-                      <div className="truncate text-[#525866]">
+                      <div className="truncate text-[#475569]">
                         {createdOrder.customPhotoName || "photo.jpg"}
                       </div>
                     </div>
@@ -686,7 +686,7 @@ export function OrderCalculator({
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link
                     href={`/orders?id=${encodeURIComponent(createdOrder.id)}`}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#111318] px-4 py-2 text-sm font-bold text-white hover:bg-[#E11D48]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0F172A] px-4 py-2 text-sm font-bold text-white hover:bg-[#E11D48]"
                   >
                     Отследить статус заказа →
                   </Link>
@@ -697,7 +697,7 @@ export function OrderCalculator({
                       setConsent(false);
                       setCustomization(DEFAULT_MOCKUP_CUSTOMIZATION);
                     }}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] px-4 py-2 text-sm font-semibold text-[#111318] hover:bg-[#F4F5F7]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FAF7F2]"
                   >
                     Оформить ещё один подарок
                   </button>
@@ -706,12 +706,12 @@ export function OrderCalculator({
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="space-y-5"
+                className="rounded-3xl border border-[#E7E0D6] bg-white p-5 sm:p-7 shadow-sm space-y-5"
               >
                 <div>
                   <label
                     htmlFor="calc-service"
-                    className="mb-1.5 block text-sm font-bold text-[#111318]"
+                    className="mb-1.5 block text-sm font-bold text-[#0F172A]"
                   >
                     1. Выберите услугу или основу
                   </label>
@@ -719,7 +719,7 @@ export function OrderCalculator({
                     id="calc-service"
                     value={selectedService.id}
                     onChange={(event) => onSelectServiceId(event.target.value)}
-                    className="min-h-[46px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 py-2.5 text-sm font-semibold text-[#111318] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                    className="min-h-[46px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 py-2.5 text-sm font-semibold text-[#0F172A] focus:border-[#E11D48] focus:bg-white focus:outline-none"
                   >
                     {activeServices.map((srv) => (
                       <option key={srv.id} value={srv.id}>
@@ -731,7 +731,7 @@ export function OrderCalculator({
 
                 {selectedVariants.length > 0 ? (
                   <div>
-                    <span className="mb-1.5 block text-sm font-bold text-[#111318]">
+                    <span className="mb-1.5 block text-sm font-bold text-[#0F172A]">
                       2. Выберите формат и точную цену
                     </span>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -754,9 +754,9 @@ export function OrderCalculator({
                             className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-[background-color,color] ${
                               selected
                                 ? variant.mode === "stock"
-                                  ? "bg-[#111318] text-white"
+                                  ? "bg-[#0F172A] text-white"
                                   : "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
-                                : "bg-[#F4F5F7] text-[#111318] hover:bg-[#F4F5F7]"
+                                : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
                             }`}
                           >
                             <span>{variant.label}</span>
@@ -771,7 +771,7 @@ export function OrderCalculator({
                 ) : (
                   selectedService.priceStock !== null && (
                     <div>
-                      <span className="mb-1.5 block text-sm font-bold text-[#111318]">
+                      <span className="mb-1.5 block text-sm font-bold text-[#0F172A]">
                         2. Формат заказа
                       </span>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -781,7 +781,7 @@ export function OrderCalculator({
                           className={`min-h-[44px] rounded-xl px-3.5 py-2 text-left text-sm font-bold transition-[background-color,color] ${
                             effectiveVariantMode === "order"
                               ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
-                              : "bg-[#F4F5F7] text-[#111318] hover:bg-[#F4F5F7]"
+                              : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
                           }`}
                         >
                           На заказ со своим фото ({selectedService.priceOrder} ₽)
@@ -791,8 +791,8 @@ export function OrderCalculator({
                           onClick={() => onChangeVariantMode("stock")}
                           className={`min-h-[44px] rounded-xl px-3.5 py-2 text-left text-sm font-bold transition-[background-color,color] ${
                             effectiveVariantMode === "stock"
-                              ? "bg-[#111318] text-white"
-                              : "bg-[#F4F5F7] text-[#111318] hover:bg-[#F4F5F7]"
+                              ? "bg-[#0F172A] text-white"
+                              : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
                           }`}
                         >
                           Готовая из наличия ({selectedService.priceStock} ₽)
@@ -804,7 +804,7 @@ export function OrderCalculator({
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
                   <div className="sm:col-span-5">
-                    <span className="mb-1.5 block text-sm font-bold text-[#111318]">
+                    <span className="mb-1.5 block text-sm font-bold text-[#0F172A]">
                       Количество (шт.)
                     </span>
                     <div className="flex items-center gap-2">
@@ -812,7 +812,7 @@ export function OrderCalculator({
                         type="button"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                         aria-label="Уменьшить количество"
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
                       >
                         <Minus className="h-4 w-4" />
                       </button>
@@ -830,13 +830,13 @@ export function OrderCalculator({
                           );
                         }}
                         aria-label="Количество экземпляров"
-                        className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3 text-center font-mono-num text-base font-bold text-[#111318]"
+                        className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3 text-center font-mono-num text-base font-bold text-[#0F172A]"
                       />
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.min(500, q + 1))}
                         aria-label="Увеличить количество"
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -858,7 +858,7 @@ export function OrderCalculator({
                             className={`inline-flex min-h-[44px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-2 font-mono-num text-xs font-bold transition-colors ${
                               active
                                 ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
-                                : "bg-[#F4F5F7] text-[#111318] hover:bg-[#E4E7EC]"
+                                : "bg-[#F5F0E8] text-[#0F172A] hover:bg-[#EAE2D6]"
                             }`}
                           >
                             {isDiscountTier && <Tag className="h-3 w-3 shrink-0" />}
@@ -876,7 +876,7 @@ export function OrderCalculator({
                   <div className="sm:col-span-7">
                     <label
                       htmlFor="calc-custom-text"
-                      className="mb-1.5 block text-sm font-bold text-[#111318]"
+                      className="mb-1.5 block text-sm font-bold text-[#0F172A]"
                     >
                       Надпись или пожелание к принту
                     </label>
@@ -887,7 +887,7 @@ export function OrderCalculator({
                       value={customText}
                       onChange={(event) => setCustomText(event.target.value)}
                       placeholder="Например: Любимой маме · 2026"
-                      className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -895,7 +895,7 @@ export function OrderCalculator({
                 <div>
                   <label
                     htmlFor="calc-delivery"
-                    className="mb-1.5 block text-sm font-bold text-[#111318]"
+                    className="mb-1.5 block text-sm font-bold text-[#0F172A]"
                   >
                     Способ получения
                   </label>
@@ -903,7 +903,7 @@ export function OrderCalculator({
                     id="calc-delivery"
                     value={deliveryMethod}
                     onChange={(event) => setDeliveryMethod(event.target.value)}
-                    className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 text-sm font-medium text-[#111318] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 text-sm font-medium text-[#0F172A] focus:border-[#E11D48] focus:bg-white focus:outline-none"
                   >
                     {DELIVERY_OPTIONS.map((option) => (
                       <option key={option} value={option}>
@@ -917,7 +917,7 @@ export function OrderCalculator({
                   <div>
                     <label
                       htmlFor="calc-name"
-                      className="mb-1.5 block text-sm font-bold text-[#111318]"
+                      className="mb-1.5 block text-sm font-bold text-[#0F172A]"
                     >
                       Ваше имя
                     </label>
@@ -930,14 +930,14 @@ export function OrderCalculator({
                       value={customerName}
                       onChange={(event) => setCustomerName(event.target.value)}
                       placeholder="Как к вам обращаться"
-                      className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="calc-phone"
-                      className="mb-1.5 block text-sm font-bold text-[#111318]"
+                      className="mb-1.5 block text-sm font-bold text-[#0F172A]"
                     >
                       Телефон или WhatsApp
                     </label>
@@ -949,14 +949,14 @@ export function OrderCalculator({
                       value={customerPhone}
                       onChange={(event) => setCustomerPhone(event.target.value)}
                       placeholder="+7 (928) 000-00-00"
-                      className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-white px-3.5 text-sm text-[#111318] focus:border-[#E11D48] focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-2 border-t border-[#E4E7EC]/70 pt-4">
+                <div className="space-y-2 border-t border-[#E7E0D6]/70 pt-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111318]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
                       <Sparkles className="h-3.5 w-3.5 text-[#FF6A00]" />
                       <span>Помощь дизайнера студии (от 0 ₽)</span>
                     </span>
@@ -981,8 +981,8 @@ export function OrderCalculator({
                           aria-pressed={selected}
                           className={`flex min-h-[48px] flex-col items-start justify-start rounded-xl p-3 text-left transition-colors ${
                             selected
-                              ? "bg-rose-50 text-[#111318] ring-1 ring-[#E11D48]/40"
-                              : "bg-[#F4F5F7] text-[#111318] hover:bg-[#F4F5F7]"
+                              ? "bg-rose-50 text-[#0F172A] ring-1 ring-[#E11D48]/40"
+                              : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
                           }`}
                         >
                           <span className="w-full text-xs font-bold leading-snug">
@@ -1000,10 +1000,10 @@ export function OrderCalculator({
                   </div>
                 </div>
 
-                <div className="space-y-2 border-t border-[#E4E7EC]/70 pt-4">
+                <div className="space-y-2 border-t border-[#E7E0D6]/70 pt-4">
                   <label
                     htmlFor="calc-promo"
-                    className="flex items-center gap-1.5 text-xs font-bold text-[#111318]"
+                    className="flex items-center gap-1.5 text-xs font-bold text-[#0F172A]"
                   >
                     <TicketPercent className="h-3.5 w-3.5 text-[#0F766E]" />
                     <span>Промокод на скидку (если есть)</span>
@@ -1015,13 +1015,13 @@ export function OrderCalculator({
                       value={promoInput}
                       onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
                       placeholder="Например: POCHTA5"
-                      className="min-h-[44px] flex-1 min-w-[160px] rounded-xl border border-[#E4E7EC] bg-white px-3.5 font-mono-num text-sm font-bold uppercase text-[#111318] focus:border-[#E11D48] focus:outline-none"
+                      className="min-h-[44px] flex-1 min-w-[160px] rounded-xl border border-[#E7E0D6] bg-white px-3.5 font-mono-num text-sm font-bold uppercase text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
                     />
                     <button
                       type="button"
                       disabled={promoChecking}
                       onClick={() => void handleApplyPromo()}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#111318] px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#0F766E] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0F172A] px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#0F766E] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
                     >
                       {promoChecking ? "..." : "Применить"}
                     </button>
@@ -1034,7 +1034,7 @@ export function OrderCalculator({
                           setPromoFeedback(null);
                         }}
                         aria-label="Сбросить промокод"
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#525866] hover:text-[#E11D48]"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-white text-[#475569] hover:text-[#E11D48]"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -1068,33 +1068,33 @@ export function OrderCalculator({
                   />
                 </div>
 
-                <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 text-xs sm:text-sm text-[#525866]">
+                <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 text-xs sm:text-sm text-[#475569]">
                   <input
                     id="calc-consent"
                     type="checkbox"
                     checked={consent}
                     onChange={(event) => setConsent(event.target.checked)}
-                    className="mt-0.5 h-5 w-5 shrink-0 rounded border-[#E4E7EC] accent-[#E11D48]"
+                    className="mt-0.5 h-5 w-5 shrink-0 rounded border-[#E7E0D6] accent-[#E11D48]"
                   />
                   <span>
                     Я даю{" "}
                     <Link
                       href="/consent"
-                      className="font-bold text-[#111318] underline underline-offset-2 hover:text-[#E11D48]"
+                      className="font-bold text-[#0F172A] underline underline-offset-2 hover:text-[#E11D48]"
                     >
                       согласие на обработку персональных данных
                     </Link>{" "}
                     в соответствии с 152-ФЗ, ознакомлен(а) с{" "}
                     <Link
                       href="/privacy"
-                      className="font-bold text-[#111318] underline underline-offset-2 hover:text-[#E11D48]"
+                      className="font-bold text-[#0F172A] underline underline-offset-2 hover:text-[#E11D48]"
                     >
                       Политикой конфиденциальности
                     </Link>{" "}
                     и условиями{" "}
                     <Link
                       href="/offer"
-                      className="font-bold text-[#111318] underline underline-offset-2 hover:text-[#E11D48]"
+                      className="font-bold text-[#0F172A] underline underline-offset-2 hover:text-[#E11D48]"
                     >
                       Публичной оферты
                     </Link>
@@ -1118,7 +1118,7 @@ export function OrderCalculator({
                     className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border-2 px-5 py-3 text-sm font-bold transition-colors ${
                       addedToCartNotice
                         ? "border-[#0F766E] bg-[#0F766E] text-white"
-                        : "border-[#111318] bg-[#F4F5F7] text-[#111318] hover:bg-[#111318] hover:text-white"
+                        : "border-[#0F172A] bg-[#FAF7F2] text-[#0F172A] hover:bg-[#0F172A] hover:text-white"
                     }`}
                   >
                     <ShoppingBag className="h-4 w-4 shrink-0" />
@@ -1164,7 +1164,7 @@ export function OrderCalculator({
                 )}
 
                 {!consent && (
-                  <p className="text-xs font-medium text-[#525866]">
+                  <p className="text-xs font-medium text-[#475569]">
                     Для отправки заявки отметьте согласие на обработку
                     персональных данных (152-ФЗ).
                   </p>

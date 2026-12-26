@@ -114,7 +114,7 @@ export function SlidingTabs<T extends string>({
       ref={trackRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={`relative inline-flex max-w-full flex-wrap sm:flex-nowrap items-center gap-1 rounded-full bg-[#F4F5F7] p-1 ${
+      className={`relative inline-flex max-w-full flex-wrap sm:flex-nowrap items-center gap-1 rounded-2xl border border-[#E7E0D6] bg-white p-1.5 shadow-2xs ${
         fullWidth ? "w-full" : "w-full sm:w-fit"
       } ${className}`}
     >
@@ -122,8 +122,8 @@ export function SlidingTabs<T extends string>({
         ref={indicatorRef}
         data-sliding-indicator="true"
         aria-hidden="true"
-        className={`pointer-events-none absolute left-0 top-0 rounded-full opacity-0 transition-[transform,width,height,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
-          activeTone === "dark" ? "bg-[#111318]" : "bg-[#E11D48]"
+        className={`pointer-events-none absolute left-0 top-0 rounded-xl shadow-xs opacity-0 transition-[transform,width,height,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+          activeTone === "dark" ? "bg-[#0F172A]" : "bg-[#E11D48]"
         }`}
       />
       {options.map((opt, idx) => {
@@ -145,12 +145,12 @@ export function SlidingTabs<T extends string>({
             data-selected={selected ? "true" : "false"}
             onClick={() => onChange(opt.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`relative z-10 inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-normal leading-tight sm:whitespace-nowrap rounded-full px-4 py-2 text-center text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48] ${
+            className={`relative z-10 inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-normal leading-tight sm:whitespace-nowrap rounded-xl px-3 sm:px-4 py-2 text-center text-xs sm:text-sm font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48] ${
               fullWidth ? "flex-1" : "flex-1 sm:flex-none"
             } ${
               selected
                 ? "text-white"
-                : "text-[#525866] hover:text-[#111318]"
+                : "text-[#475569] hover:text-[#0F172A]"
             }`}
           >
             {opt.label}

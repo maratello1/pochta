@@ -141,7 +141,7 @@ export function StorefrontClient({
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#111318]">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A]">
       <Header settings={initialDb.settings} />
       <main>
         <HeroSection

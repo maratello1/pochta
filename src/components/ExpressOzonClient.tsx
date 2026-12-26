@@ -145,45 +145,45 @@ export function ExpressOzonClient({
             </div>
 
             <div className="max-w-3xl space-y-2.5">
-              <h1 className="font-display text-2xl sm:text-4xl font-extrabold leading-tight text-[#111318]">
+              <h1 className="font-display text-2xl sm:text-4xl font-extrabold leading-tight text-[#0F172A]">
                 Забираете посылку в Ozon? Заберите готовый подарок попутно за 30 минут
               </h1>
-              <p className="text-sm sm:text-base leading-relaxed text-[#525866]">
+              <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
                 Студия оперативной печати и наш пункт выдачи Ozon находятся в одном зале ({settings.address}). Загрузите фото и отправьте заявку по пути в торговый центр: кружка, брелок или фото 10×15 будут ждать вас на выдаче без очередей.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-1">
-              <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4">
+              <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4">
                 <span className="font-mono-num text-xs font-extrabold text-[#E11D48]">
                   01 · ПО ПУТИ В ТРК
                 </span>
-                <p className="mt-1 font-display text-sm font-bold text-[#111318]">
+                <p className="mt-1 font-display text-sm font-bold text-[#0F172A]">
                   Выберите изделие и загрузите фото
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#525866]">
+                <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                   Передайте заказ с телефона или в 2 клика, макет сразу попадёт мастеру.
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4">
+              <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4">
                 <span className="font-mono-num text-xs font-extrabold text-[#0284C7]">
                   02 · 20–40 МИНУТ
                 </span>
-                <p className="mt-1 font-display text-sm font-bold text-[#111318]">
+                <p className="mt-1 font-display text-sm font-bold text-[#0F172A]">
                   Печатаем, пока вы в пути
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#525866]">
+                <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                   Готовим сублимацию, режем фотокарточки, проверяем яркость без лишнего ожидания.
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-4">
+              <div className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-4">
                 <span className="font-mono-num text-xs font-extrabold text-[#0F766E]">
                   03 · ОДНА ОСТАНОВКА
                 </span>
-                <p className="mt-1 font-display text-sm font-bold text-[#111318]">
+                <p className="mt-1 font-display text-sm font-bold text-[#0F172A]">
                   Забираете с посылкой Ozon
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#525866]">
+                <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                   Назовите номер ORD-... на стойке, при желании добавим сладости и подарочный пакет.
                 </p>
               </div>
@@ -200,7 +200,7 @@ export function ExpressOzonClient({
               </Link>
               <Link
                 href="/orders"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border-2 border-[#111318] bg-white px-5 py-3 text-sm font-bold text-[#111318] hover:bg-[#111318] hover:text-white"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border-2 border-[#0F172A] bg-white px-5 py-3 text-sm font-bold text-[#0F172A] hover:bg-[#0F172A] hover:text-white"
               >
                 <MapPin className="h-4 w-4 shrink-0" />
                 <span>Проверить готовность заказа</span>
@@ -212,7 +212,7 @@ export function ExpressOzonClient({
         <div className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
                 Успеем напечатать к вашему приходу
               </h2>
             </div>
@@ -229,9 +229,9 @@ export function ExpressOzonClient({
               return (
                 <article
                   key={srv.id}
-                  className="flex flex-col overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white shadow-xs transition-shadow hover:shadow-md"
+                  className="flex flex-col overflow-hidden rounded-3xl border border-[#E7E0D6] bg-white shadow-xs transition-shadow hover:shadow-md"
                 >
-                  <div className="relative aspect-[16/10] w-full bg-[#F4F5F7]">
+                  <div className="relative aspect-[16/10] w-full bg-[#F3EDE2]">
                     <SafeImage
                       src={srv.imageUrl}
                       alt={srv.title}
@@ -255,10 +255,10 @@ export function ExpressOzonClient({
                       <div className="font-mono-num text-xs font-extrabold text-[#E11D48]">
                         {srv.priceDisplay}
                       </div>
-                      <h3 className="mt-1 font-display text-base sm:text-lg font-extrabold text-[#111318]">
+                      <h3 className="mt-1 font-display text-base sm:text-lg font-extrabold text-[#0F172A]">
                         {srv.title}
                       </h3>
-                      <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#525866]">
+                      <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569]">
                         {srv.description}
                       </p>
                     </div>
@@ -266,7 +266,7 @@ export function ExpressOzonClient({
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       <Link
                         href={`/services/${srv.id}`}
-                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#111318] px-3.5 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#E11D48]"
+                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#E11D48]"
                       >
                         <span>Загрузить фото</span>
                         <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -287,7 +287,7 @@ export function ExpressOzonClient({
                           customText: "Самовывоз одновременно с посылкой Ozon",
                           href: `/services/${srv.id}`,
                         }}
-                        idleClassName="border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48] hover:text-[#E11D48]"
+                        idleClassName="border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
                         className="min-w-[132px]"
                       />
                     </div>
@@ -301,7 +301,7 @@ export function ExpressOzonClient({
         <div className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
                 Схватить готовый подарок за 1 минуту на стойке
               </h2>
             </div>
@@ -319,9 +319,9 @@ export function ExpressOzonClient({
               return (
                 <article
                   key={prod.id}
-                  className="flex flex-col overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white shadow-xs transition-shadow hover:shadow-md"
+                  className="flex flex-col overflow-hidden rounded-3xl border border-[#E7E0D6] bg-white shadow-xs transition-shadow hover:shadow-md"
                 >
-                  <div className="relative aspect-[16/10] w-full bg-[#F4F5F7]">
+                  <div className="relative aspect-[16/10] w-full bg-[#F3EDE2]">
                     <SafeImage
                       src={prod.imageUrl}
                       alt={prod.title}
@@ -339,10 +339,10 @@ export function ExpressOzonClient({
                           В наличии сейчас
                         </span>
                       </div>
-                      <h3 className="mt-1 font-display text-base font-extrabold text-[#111318]">
+                      <h3 className="mt-1 font-display text-base font-extrabold text-[#0F172A]">
                         {prod.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#525866]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                         {prod.description}
                       </p>
                     </div>
@@ -374,7 +374,7 @@ export function ExpressOzonClient({
                       />
                       <Link
                         href={`/product/${prod.id}`}
-                        className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3.5 py-2 text-xs font-bold text-[#111318] hover:border-[#111318]"
+                        className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:border-[#0F172A]"
                       >
                         Подробнее
                       </Link>

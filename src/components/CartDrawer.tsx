@@ -154,7 +154,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
           data-cart-toast="true"
           role="status"
           aria-live="polite"
-          className="toast-spring-enter fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto sm:w-auto sm:max-w-[calc(100vw-2rem)] z-50 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#111318] px-3.5 py-3 text-white shadow-2xl"
+          className="toast-spring-enter fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto sm:w-auto sm:max-w-[calc(100vw-2rem)] z-50 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#0F172A] px-3.5 py-3 text-white shadow-2xl"
         >
           <div className="flex min-w-[140px] flex-1 items-center gap-3">
             <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-slate-800">
@@ -211,18 +211,18 @@ export function CartDrawer({ settings }: CartDrawerProps) {
           aria-label="Мини-корзина и избранное"
         >
           <div
-            className="fixed inset-0 bg-[#111318]/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#0F172A]/60 backdrop-blur-xs"
             onClick={closeDrawer}
             aria-hidden="true"
           />
 
-          <div className="drawer-enter relative z-10 flex h-[100dvh] w-full max-w-md flex-col bg-[#F4F5F7] shadow-2xl">
-            <div className="flex items-center justify-between gap-2 border-b border-[#E4E7EC] bg-white px-4 py-3 sm:px-5">
+          <div className="drawer-enter relative z-10 flex h-[100dvh] w-full max-w-md flex-col bg-[#FAF7F2] shadow-2xl">
+            <div className="flex items-center justify-between gap-2 border-b border-[#E7E0D6] bg-white px-4 py-3 sm:px-5">
               <SlidingTabs<"cart" | "favorites">
                 ariaLabel="Вкладки корзины и избранного"
                 value={drawerTab}
                 onChange={setDrawerTab}
-                className="flex-1 bg-[#F4F5F7] border-[#E4E7EC]"
+                className="flex-1 bg-[#FAF7F2] border-[#E7E0D6]"
                 fullWidth
                 options={[
                   {
@@ -252,7 +252,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Закрыть панель"
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -261,14 +261,14 @@ export function CartDrawer({ settings }: CartDrawerProps) {
             <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
               {drawerTab === "cart" ? (
                 items.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-[#E4E7EC] bg-white p-6 text-center space-y-3">
+                  <div className="rounded-2xl border border-dashed border-[#E7E0D6] bg-white p-6 text-center space-y-3">
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-[#E11D48]">
                       <ShoppingBag className="h-6 w-6" />
                     </div>
-                    <h2 className="font-display text-lg font-extrabold text-[#111318]">
+                    <h2 className="font-display text-lg font-extrabold text-[#0F172A]">
                       Корзина пока пуста
                     </h2>
-                    <p className="text-xs sm:text-sm text-[#525866]">
+                    <p className="text-xs sm:text-sm text-[#475569]">
                       Добавьте готовые подарки из наличия или создайте кружку,
                       футболку и брелок со своим фото.
                     </p>
@@ -283,7 +283,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                       <Link
                         href="/services"
                         onClick={closeDrawer}
-                        className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-4 py-2 text-xs sm:text-sm font-bold text-[#111318]"
+                        className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-2 text-xs sm:text-sm font-bold text-[#0F172A]"
                       >
                         Перейти в студию печати
                       </Link>
@@ -296,12 +296,12 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                     return (
                       <article
                         key={item.key}
-                        className="flex gap-3 rounded-2xl border border-[#E4E7EC] bg-white p-3 shadow-2xs"
+                        className="flex gap-3 rounded-2xl border border-[#E7E0D6] bg-white p-3 shadow-2xs"
                       >
                         <Link
                           href={item.href}
                           onClick={closeDrawer}
-                          className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E4E7EC] bg-[#F4F5F7]"
+                          className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-[#F3EDE2]"
                         >
                           <SafeImage
                             src={imageByItemId[item.itemId] ?? item.imageUrl}
@@ -316,15 +316,15 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                             <Link
                               href={item.href}
                               onClick={closeDrawer}
-                              className="block font-display text-xs sm:text-sm font-bold leading-snug text-[#111318] hover:text-[#E11D48]"
+                              className="block font-display text-xs sm:text-sm font-bold leading-snug text-[#0F172A] hover:text-[#E11D48]"
                             >
                               {item.shortLabel}
                             </Link>
-                            <div className="text-[11px] text-[#525866]">
+                            <div className="text-[11px] text-[#475569]">
                               {item.variantLabel}
                             </div>
                             {isSafeImageDataUrl(item.customPhotoDataUrl) && (
-                              <div className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-[#E4E7EC] bg-[#F4F5F7] px-2 py-0.5 text-[11px] font-semibold text-[#0F766E]">
+                              <div className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-[#E7E0D6] bg-[#FAF7F2] px-2 py-0.5 text-[11px] font-semibold text-[#0F766E]">
                                 <Sparkles className="h-3 w-3 shrink-0" />
                                 <span className="max-w-[140px] truncate">
                                   {item.customPhotoName || "Макет"}
@@ -341,7 +341,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                                   updateQuantity(item.key, item.quantity - 1)
                                 }
                                 aria-label={`Уменьшить ${item.shortLabel}`}
-                                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]"
+                                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
@@ -351,7 +351,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                                 max={item.maxQty ?? 500}
                                 ariaLabel={`Количество для ${item.shortLabel}`}
                                 onCommit={(next) => updateQuantity(item.key, next)}
-                                className="min-h-[44px] w-11 rounded-xl border border-[#E4E7EC] bg-white px-1 text-center font-mono-num text-xs font-extrabold text-[#111318] focus:border-[#E11D48] focus:outline-none"
+                                className="min-h-[44px] w-11 rounded-xl border border-[#E7E0D6] bg-white px-1 text-center font-mono-num text-xs font-extrabold text-[#0F172A] focus:border-[#E11D48] focus:outline-none"
                               />
                               <button
                                 type="button"
@@ -363,7 +363,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                                   updateQuantity(item.key, item.quantity + 1)
                                 }
                                 aria-label={`Увеличить ${item.shortLabel}`}
-                                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:opacity-40"
+                                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48] disabled:cursor-not-allowed disabled:opacity-40"
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
@@ -397,7 +397,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                             item.wholesaleEligible &&
                             !wholesaleApplied && (
                               <div className="space-y-1 pt-0.5">
-                                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E4E7EC]">
+                                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E7E0D6]">
                                   <div
                                     className="h-full rounded-full bg-[#0F766E] transition-[width] duration-300"
                                     style={{
@@ -424,14 +424,14 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                   })
                 )
               ) : favorites.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#E4E7EC] bg-white p-6 text-center space-y-3">
+                <div className="rounded-2xl border border-dashed border-[#E7E0D6] bg-white p-6 text-center space-y-3">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-[#E11D48]">
                     <Heart className="h-6 w-6" />
                   </div>
-                  <h2 className="font-display text-lg font-extrabold text-[#111318]">
+                  <h2 className="font-display text-lg font-extrabold text-[#0F172A]">
                     В избранном пока пусто
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#525866]">
+                  <p className="text-xs sm:text-sm text-[#475569]">
                     Нажмите на сердечко у любого подарка или услуги печати, чтобы
                     сохранить идеи для сравнения.
                   </p>
@@ -440,12 +440,12 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                 favorites.map((fav) => (
                   <article
                     key={fav.key}
-                    className="flex gap-3 rounded-2xl border border-[#E4E7EC] bg-white p-3 shadow-2xs"
+                    className="flex gap-3 rounded-2xl border border-[#E7E0D6] bg-white p-3 shadow-2xs"
                   >
                     <Link
                       href={fav.href}
                       onClick={closeDrawer}
-                      className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E4E7EC] bg-[#F4F5F7]"
+                      className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E7E0D6] bg-[#F3EDE2]"
                     >
                       <SafeImage
                         src={imageByItemId[fav.itemId] ?? fav.imageUrl}
@@ -463,11 +463,11 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                         <Link
                           href={fav.href}
                           onClick={closeDrawer}
-                          className="block font-display text-xs sm:text-sm font-bold leading-snug text-[#111318] hover:text-[#E11D48]"
+                          className="block font-display text-xs sm:text-sm font-bold leading-snug text-[#0F172A] hover:text-[#E11D48]"
                         >
                           {fav.shortLabel}
                         </Link>
-                        <div className="font-mono-num text-xs font-extrabold text-[#111318]">
+                        <div className="font-mono-num text-xs font-extrabold text-[#0F172A]">
                           {fav.priceDisplay}
                         </div>
                       </div>
@@ -518,9 +518,9 @@ export function CartDrawer({ settings }: CartDrawerProps) {
             </div>
 
             {drawerTab === "cart" && items.length > 0 && (
-              <div className="border-t border-[#E4E7EC] bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-3">
+              <div className="border-t border-[#E7E0D6] bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-3">
                 {upsellItems.length > 0 && (
-                  <div className="space-y-1.5 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-2.5">
+                  <div className="space-y-1.5 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-2.5">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF6A00]">
                       Добавить к подарку в 1 клик
                     </div>
@@ -546,7 +546,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                                 href: `/product/${up.id}`,
                               })
                             }
-                            className="flex min-h-[44px] items-center justify-between gap-1.5 rounded-xl border border-[#E4E7EC] bg-white px-2.5 py-1.5 text-left text-[11px] font-bold text-[#111318] hover:border-[#E11D48]"
+                            className="flex min-h-[44px] items-center justify-between gap-1.5 rounded-xl border border-[#E7E0D6] bg-white px-2.5 py-1.5 text-left text-[11px] font-bold text-[#0F172A] hover:border-[#E11D48]"
                           >
                             <span className="truncate">{up.shortLabel}</span>
                             <span className="shrink-0 font-mono-num text-[#E11D48]">
@@ -559,7 +559,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                   </div>
                 )}
 
-                <div className="space-y-1.5 rounded-xl bg-[#F4F5F7] px-3 py-2 text-[11px]">
+                <div className="space-y-1.5 rounded-xl bg-[#FAF7F2] px-3 py-2 text-[11px]">
                   <div className="flex items-center justify-between gap-2 font-semibold text-[#0F766E]">
                     <span>
                       {totals.subtotal >= 3000
@@ -569,7 +569,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                           : `Ещё ${formatRub(1500 - totals.subtotal)} до подарочного пакета в бонус`}
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E4E7EC]">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E7E0D6]">
                     <div
                       className="h-full rounded-full bg-[#0F766E] transition-[width] duration-300"
                       style={{
@@ -587,7 +587,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                   </div>
                 )}
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-sm font-bold text-[#111318]">
+                  <span className="text-sm font-bold text-[#0F172A]">
                     Итого ({totalCount} шт.)
                   </span>
                   <span className="font-mono-num text-xl font-extrabold text-[#E11D48]">
@@ -600,7 +600,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                   <Link
                     href="/cart"
                     onClick={closeDrawer}
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-4 py-2 text-xs sm:text-sm font-bold text-[#111318] hover:border-[#E11D48]"
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-4 py-2 text-xs sm:text-sm font-bold text-[#0F172A] hover:border-[#E11D48]"
                   >
                     Вся корзина
                   </Link>

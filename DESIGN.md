@@ -1,30 +1,29 @@
 ---
-name: Почта Радости — Галерейная печать и почтовая графика
-description: Design system source of truth for the gallery-print editorial redesign of Почта Радости (Nalchik). Cool studio stone, pure gallery white, archival ink, single carmine stamp accent, strict 2-font system, zero decorative badge clutter, and full GOST R 52872-2019 BVI compliance.
+name: Почта Радости — Design System Spec
+description: Single source of truth for warm editorial craft, tactile marketplace surfaces, self-hosted Cyrillic typography, Emil Kowalski motion physics, and strict anti-AI-slop guardrails.
 colors:
-  surface: "#FFFFFF"
-  surface-stone: "#F4F5F7"
-  surface-ink: "#111318"
-  on-surface: "#111318"
-  muted: "#525866"
-  border: "#E4E7EC"
+  surface: "#FAF7F2"
+  surface-card: "#FFFFFF"
+  surface-muted: "#F1ECE3"
+  on-surface: "#0F172A"
+  muted: "#475569"
+  border: "#E7E0D6"
   primary: "#E11D48"
   primary-hover: "#BE123C"
-  cobalt: "#1D4ED8"
   trust: "#0F766E"
+  amber: "#FF6A00"
 typography:
   headline-display:
     fontFamily: "Unbounded"
-    fontSize: "64px"
+    fontSize: "48px"
     fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.03em"
+    lineHeight: 1.08
+    letterSpacing: "-0.02em"
   headline-lg:
     fontFamily: "Unbounded"
-    fontSize: "30px"
+    fontSize: "32px"
     fontWeight: 800
     lineHeight: 1.15
-    letterSpacing: "-0.02em"
   body-md:
     fontFamily: "Golos Text"
     fontSize: "16px"
@@ -50,65 +49,51 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.full}"
-    padding: "12px"
-  button-secondary:
-    backgroundColor: "{colors.surface-stone}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.md}"
-    padding: "12px"
-  card-gallery:
-    backgroundColor: "{colors.surface}"
+    textColor: "{colors.surface-card}"
     rounded: "{rounded.lg}"
-    padding: "0px"
+    padding: "12px"
+  card-editorial:
+    backgroundColor: "{colors.surface-card}"
+    rounded: "{rounded.xl}"
+    padding: "20px"
 ---
 
-# Почта Радости — Галерейная печать и почтовая графика
+# Почта Радости — Design System Spec
 
 ## Overview
-Студия фотопечати и магазин подарков в Нальчике (ул. Кирова, 1Д, ТРК «Галерея», цокольный этаж). Визуальный язык переосмыслен как **современное печатное ателье и галерея**: чистый белый лист (`#FFFFFF`), архитектурный серый камень (`#F4F5F7`), архивные глубокие чернила (`#111318`) и единственный узнаваемый акцент — карминовый почтовый штемпель (`#E11D48`). Фирменная авиапочтовая полоса с кобальтом (`#1D4ED8`) применяется точечно, без визуального шума и коробок-матрёшек.
+Студия фотопечати и магазин подарков в Нальчике (ТРК «Галерея», -1 этаж). Визуальный язык объединяет тактильную тёплую открыточную эстетику (`#FAF7F2` бумага, диагональная почтовая марка `.postal-airmail-border`) с чёткой, честной архитектурой современного маркетплейса: быстрая навигация, прозрачные цены без звёздочек и реальные студийные фотографии без «нейросетевого» неона.
 
 ## Colors
-- **Gallery Paper White (`#FFFFFF`)**: основная поверхность витрины и фотографий.
-- **Architectural Studio Stone (`#F4F5F7`)**: тональные полноширинные полосы секций (`#gift-finder`, `#socials`), рабочая поверхность превью макета и безрамочные вторичные кнопки.
-- **Archival Studio Ink (`#111318`)**: типографика, активные табы, полноширинная выставочная полоса портфолио (`#portfolio`), футер и тёмная кнопка корзины.
-- **Graphite Muted (`#525866`)**: подписи, описания и метаданные (контраст WCAG AA > 6.5:1 на белом и > 6:1 на `#F4F5F7`).
-- **Studio Hairline (`#E4E7EC`)**: тонкие `1px` разделители между строками и секциями (заменяют обводки карточек).
-- **Postal Carmine (`#E11D48` / Hover `#BE123C`)**: единственный главный акцент действия (`В корзину`, primary CTA, цены).
-- **Airmail Cobalt (`#1D4ED8`)**: строго в тонкой авиапочтовой полосе над контактами и фирменной графике.
-- **Trust Green (`#0F766E`)**: исключительно для семантических состояний наличия и подтверждения заказа.
+- **Surface (`#FAF7F2`) / Card (`#FFFFFF`) / Muted (`#F1ECE3`)**: тёплая бумажная база, исключающая стерильный корпоративный белый или неоновый тёмный шаблон.
+- **Primary (`#E11D48` / Hover `#BE123C`)**: ключевой акцент действий (CTA, «В корзину», расчёт тиража, скидки).
+- **Trust (`#0F766E`)**: подтверждение наличия на складе в ТРК «Галерея», бонусная карта, безопасная 152-ФЗ верификация и подтверждённая покупка.
+- **Amber (`#FF6A00`)**: оперативный акцент срочности/уведомлений (экспресс-готовность, лист ожидания, рейтинги).
+- **Text (`#0F172A` / Muted `#475569`) & Hairline Borders (`#E7E0D6`)**: высокий контраст WCAG AA на светлом фоне и при включённом режиме ГОСТ Р 52872-2019 (`[data-a11y="true"]`).
 
 ## Typography
-- **Strict 2-Font System (100% self-hosted `next/font/google`)**: `Unbounded` (акцидентный заголовок и логотип) и `Golos Text` с `font-variant-numeric: tabular-nums` (весь основной текст, цены в ₽, сроки, ID заказов, формы). Никаких сторонних CDN и третьих моноширинных шрифтов.
-- **3-Size Body Discipline**:
-  - Hero `<h1>` и логотип в шапке не ограничены (монументальный `clamp(2.1rem, 5.2vw, 4.25rem)`, `leading-[1.02]`, `tracking-[-0.03em]`).
-  - Ниже hero: `30px` (`h2` секций), `16px` (основной текст, `h3`, цены), `14px` (вторичные метаданные, фильтры, кнопки — без текста `< 13px` выше сгиба).
-- **Sentence case**: все подписи секций, фильтров и кнопок пишутся обычным регистром без ALL-CAPS микрозаголовков и декоративных стрелок.
+- **Strict 2-Font System (100% Self-Hosted Next Font Compilation)**: `Unbounded` (акцидентные заголовки и логотип) и `Golos Text` с `font-variant-numeric: tabular-nums` (основной текст, формы, цены в ₽, ID заказов, бонусы, остатки). Третий/четвёртый веб-шрифты (`Marck Script`, `JetBrains Mono`) удалены по правилам `google-gemini/demolab` (`gemini-frontend-design`).
+- **Zero External CDN Leakage**: никаких `<link>` к `fonts.googleapis.com` или `fonts.gstatic.com`, подтверждено строгим `font-src 'self'` в Content-Security-Policy (соответствие требованиям 152-ФЗ о локализации и непередаче IP-адресов).
 
 ## Layout
-- Полноширинное чередование тональных полос: **White** (Hero + Services) → **Stone `#F4F5F7`** (Gift Finder) → **White** (Calculator Workbench) → **Archival Ink `#111318`** (Portfolio Exhibition) → **White** (Retail Catalog) → **Stone `#F4F5F7`** (Socials, Reviews, FAQ) → **Airmail Stripe + White** (Contacts) → **Archival Ink `#111318`** (Footer).
-- Открывающий экран — **центрированный монументальный `<h1>` + 1 короткая строка + одна основная кнопка + широкоформатная студийная сцена Nano Banana** с переключателем 4 флагманских позиций.
-- Контейнер: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`, мобильные вьюпорты `390px` без горизонтального скролла, все интерактивные цели `min-h-[44px]`.
+- Контейнер витрины: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` с поддержкой мобильных вьюпортов `375px–430px` (`0px` горизонтального скролла).
+- Интерактивные цели: минимум `44×44px` (`min-h-[44px]`), модальные окна и шторки используют `100dvh` и `env(safe-area-inset-bottom)`.
+- Раздел секций главной страницы управляется из `/admin` («Структура сайта») без потери отступов и единой сетки `grid` (вместо хрупких flex-расчётов).
 
 ## Elevation & Depth
-- Безрамочная галерейная подача: разделение строится за счёт контраста полноширинных полос (`#FFFFFF` / `#F4F5F7` / `#111318`), воздуха и тонких `1px` линий `#E4E7EC`.
-- Тени сведены к минимуму и применяются только для всплывающих слоёв (корзина, поиск, лайтбокс, cookie-баннер).
+- Приоритет отдаётся тонким рамкам (`border border-[#E7E0D6]` или `divide-y divide-[#E7E0D6]`), лёгким тёплым теням `shadow-xs` / `shadow-sm` и тёмным градиентным подложкам (`from-black/80 via-black/20 to-transparent`) поверх фотографий — никогда без чисто-чёрных тяжёлых теней или фиолетового неонового свечения.
 
 ## Shapes
-- Фотографии в карточках и сцене hero: `rounded-2xl` / `rounded-3xl`, без рамок и тяжёлых градиентных плашек.
-- Primary CTA в hero: `rounded-full`. Кнопки в карточках, поля ввода и табы: `rounded-xl`.
+- Согласованная шкала скруглений: пилюли статуса (`rounded-full`), поля ввода и малые кнопки (`rounded-xl`), карточки каталога (`rounded-2xl`), крупные блоки/секции/модалки (`rounded-3xl`).
 
-## Components
-- **Header (`Header.tsx`)**: тонкая спокойная инфо-строка `#F4F5F7` (если акция активна), чистая однострочная навигация на `bg-white/92 backdrop-blur-md`, безрамочные иконки утилит с каменным hover, заметная тёмная кнопка корзины (`#111318`) и карминовая CTA (`#E11D48`).
-- **Hero (`HeroSection.tsx`)**: широкоформатный визуал `/images/hero-studio-stage.png` (Nano Banana) + живой переключатель `SlidingTabs` («На заказ» / «Из наличия») и 4 флагманские позиции под сценой.
-- **Frameless Gallery Cards (`ServiceCard.tsx`, `ProductCard.tsx`)**: ноль внешней рамки, ноль декоративных пилюль поверх фото (только кнопка избранного в углу), чистая типографическая подпись под фотографией и **2 большие кнопки действий** (`В корзину` + вторичное действие без обводки на `#F4F5F7`).
-- **Dark Exhibition Portfolio (`PortfolioSection.tsx`)**: живые фото студии на глубоком архивном фоне `#111318` без плавающих ярлыков поверх кадров.
-- **GOST R 52872-2019 BVI (`[data-a11y="true"]`)**: полная поддержка всех 5 схем (`bw`, `wb`, `blue`, `beige`, `brown`), включая селекторы `bg-[#111318]`.
+## Components & Open UI References
+- **Anti-Slop Section Rhythm (`google-gemini/demolab` / `gemini-frontend-design`)**: секции открываются сразу с `<h1>`/`<h2>` без декоративных eyebrow-капсул, без нумерации `01`–`06` и без нижней плашки характеристик в hero; вёрстка использует `border` / `divide-y`, типографическую иерархию и чистый текст без лишних длинных тире.
+- **SlidingTabs (`src/components/SlidingTabs.tsx`, `21ar/open-ui` Ref `1382587954`)**: сегментированный переключатель с GPU-индикатором (`transform: translate3d` + `width`), навигацией стрелками (`ArrowLeft`/`ArrowRight`/`Home`/`End`), уважением `prefers-reduced-motion` и высококонтрастной поддержкой ГОСТ Р 52872-2019. Применён в `HeroSection`, `GiftFinderSection` и `CartDrawer`.
+- **Add-to-Cart Thumbnail Spring Toast (`CartDrawer.tsx`, `21ar/open-ui` Refs `1661625660`, `1564132383`)**: пружинное уведомление `.toast-spring-enter` с миниатюрой товара `40×40px`, кнопками «Корзина» и «Оформить», плюс пульсация счётчика `.badge-pop` в шапке.
+- **Editorial Categorized FAQ Directory (`StudioFaqDirectory.tsx`)**: чистый список `divide-y` с текстовой категорией, плавным grid-аккордеоном и `FAQPage` JSON-LD.
+- **Tactile Motion Primitives (`globals.css`)**: `--ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`, тактильное нажатие `scale(0.975)` на `:active`, плавный вход контента вкладок `.tab-content-enter`, уважение `@media (prefers-reduced-motion: reduce)`.
+- **152-FZ Separate Consent Architecture**: каждая публичная форма (`/checkout`, калькулятор, «Купить в 1 клик», лист ожидания, отзывы/Q&A, корпоративный портал) ведёт на самостоятельный документ [/consent](file:///d:/Desktop/pochta/src/app/consent/page.tsx) и [/privacy](file:///d:/Desktop/pochta/src/app/privacy/page.tsx), а аналитика уважает отзыв согласия в `pochta_cookie_consent_v1`.
 
 ## Do's and Don'ts
-- **Do** поддерживать строгую 2-шрифтовую систему, sentence case и чередование полноширинных полос.
-- **Do** использовать явные GPU-свойства анимаций (`transform`, `opacity`) и уважать `prefers-reduced-motion`.
-- **Don't** накладывать бейджи, капсулы, проценты и тёмные градиенты поверх фотографий товаров и услуг.
-- **Don't** красить одно случайное слово в `<h1>` в другой цвет или вкладывать карточки с рамками друг в друга.
-- **Don't** добавлять внешние CDN-шрифты или нарушать политику безопасности CSP / 152-ФЗ.
+- **Do** использовать явные GPU-дружественные CSS-свойства (`transition-colors`, `transition-transform`) и кривые `--ease-out-expo`.
+- **Don't** использовать `transition: all`, фиолетово-индиговые AI-градиенты (`purple-*`/`indigo-*`), эмодзи-шум в заголовках UI или внешние шрифты Google Fonts.
+- **Don't** нарушать режим доступности ГОСТ (`[data-a11y="true"]`): все новые блоки обязаны оставаться читаемыми в высококонтрастных темах (`bw`, `wb`, `blue`, `beige`, `brown`).

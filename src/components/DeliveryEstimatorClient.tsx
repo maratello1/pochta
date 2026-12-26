@@ -118,12 +118,12 @@ export function DeliveryEstimatorClient({
   }, [activeOrder, activeMode, settings.whatsappUrl]);
 
   return (
-    <div className="rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="rounded-3xl border border-[#E7E0D6] bg-white p-6 sm:p-8 shadow-xs space-y-6">
       <div className="space-y-1.5">
-        <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111318]">
+        <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
           Когда можно забрать или получить заказ?
         </h2>
-        <p className="text-sm text-[#525866]">
+        <p className="text-sm text-[#475569]">
           Отметьте категорию подарка и удобный способ доставки: покажем
           ориентировочное время готовности в студии.
         </p>
@@ -132,7 +132,7 @@ export function DeliveryEstimatorClient({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-5">
           <div className="space-y-2">
-            <span className="block text-xs sm:text-sm font-bold text-[#111318]">
+            <span className="block text-xs sm:text-sm font-bold text-[#0F172A]">
               1. Что заказываете?
             </span>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -147,7 +147,7 @@ export function DeliveryEstimatorClient({
                     className={`min-h-[48px] rounded-2xl border px-4 py-2.5 text-left text-xs sm:text-sm font-bold transition-colors ${
                       selected
                         ? "border-[#E11D48] bg-rose-50 text-[#E11D48]"
-                        : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]/40"
+                        : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]/40"
                     }`}
                   >
                     {kind.label}
@@ -158,7 +158,7 @@ export function DeliveryEstimatorClient({
           </div>
 
           <div className="space-y-2">
-            <span className="block text-xs sm:text-sm font-bold text-[#111318]">
+            <span className="block text-xs sm:text-sm font-bold text-[#0F172A]">
               2. Как хотите получить заказ?
             </span>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -172,8 +172,8 @@ export function DeliveryEstimatorClient({
                     aria-pressed={selected}
                     className={`min-h-[48px] rounded-2xl border px-4 py-2.5 text-left text-xs sm:text-sm font-bold transition-colors ${
                       selected
-                        ? "border-[#111318] bg-[#111318] text-white"
-                        : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]/40"
+                        ? "border-[#0F172A] bg-[#0F172A] text-white"
+                        : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]/40"
                     }`}
                   >
                     {mode.label}
@@ -184,16 +184,16 @@ export function DeliveryEstimatorClient({
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-5 space-y-4">
+        <div className="lg:col-span-5 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-5 space-y-4">
           <div className="space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#E11D48]">
               <Clock className="h-4 w-4 shrink-0" />
               <span>Изготовление и сборка</span>
             </div>
-            <div className="font-display text-lg font-extrabold text-[#111318]">
+            <div className="font-display text-lg font-extrabold text-[#0F172A]">
               {activeOrder.prepTime}
             </div>
-            <p className="text-xs leading-relaxed text-[#525866]">
+            <p className="text-xs leading-relaxed text-[#475569]">
               {activeOrder.note}
               {orderKind === "wholesale"
                 ? ` Действует скидка −${settings.discountPercent}%.`
@@ -201,27 +201,27 @@ export function DeliveryEstimatorClient({
             </p>
           </div>
 
-          <div className="space-y-1.5 border-t border-dashed border-[#E4E7EC] pt-3">
+          <div className="space-y-1.5 border-t border-dashed border-[#E7E0D6] pt-3">
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="inline-flex items-center gap-1 font-bold text-[#0F766E]">
                 <Truck className="h-3.5 w-3.5 shrink-0" />
                 <span>Доставка / выдача:</span>
               </span>
-              <span className="font-mono-num font-extrabold text-[#111318]">
+              <span className="font-mono-num font-extrabold text-[#0F172A]">
                 {activeMode.costLabel}
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-[#525866]">
+            <p className="text-xs leading-relaxed text-[#475569]">
               {activeMode.timingHint}
             </p>
           </div>
 
-          <div className="space-y-1 border-t border-dashed border-[#E4E7EC] pt-3 text-xs">
+          <div className="space-y-1 border-t border-dashed border-[#E7E0D6] pt-3 text-xs">
             <div className="inline-flex items-center gap-1 font-bold text-[#0284C7]">
               <CreditCard className="h-3.5 w-3.5 shrink-0" />
               <span>Оплата:</span>
             </div>
-            <p className="text-[#525866]">
+            <p className="text-[#475569]">
               {orderKind === "wholesale"
                 ? "Для организаций от 10 шт.: счёт без НДС или карта/СБП."
                 : activeMode.paymentHint}

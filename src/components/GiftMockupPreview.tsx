@@ -131,8 +131,8 @@ function PrintZoneForeign({
                 <span
                   className={`max-w-full rounded-md px-1.5 py-0.5 text-center text-[9px] font-extrabold leading-tight shadow-xs break-words ${
                     captionStyle === "dark"
-                      ? "bg-[#111318]/88 text-white"
-                      : "bg-white/92 text-[#111318]"
+                      ? "bg-[#0F172A]/88 text-white"
+                      : "bg-white/92 text-[#0F172A]"
                   }`}
                 >
                   {displayText}
@@ -153,7 +153,7 @@ function PrintZoneForeign({
             )}
             <span
               className={`text-[10px] font-bold leading-tight break-words ${
-                darkSurface ? "text-white" : "text-[#111318]"
+                darkSurface ? "text-white" : "text-[#0F172A]"
               }`}
             >
               {displayText || "Ваше фото и тёплая надпись"}
@@ -179,7 +179,7 @@ function PrintZoneForeign({
                 className="absolute right-1 top-1 rounded px-1 py-0.5 text-[7px] font-extrabold tracking-wider text-white shadow-2xs"
                 style={{
                   backgroundColor:
-                    framePreset === "polaroid" ? "#111318" : frameOption.borderHex,
+                    framePreset === "polaroid" ? "#0F172A" : frameOption.borderHex,
                 }}
               >
                 {frameOption.badgeText}
@@ -216,7 +216,7 @@ export function GiftMockupPreview({
   const fontOption = resolveFontOption(customization?.fontStyle);
   const explicitInk =
     customization?.inkColor && customization.inkColor !== "auto"
-      ? resolveInkHex(customization.inkColor, "#111318")
+      ? resolveInkHex(customization.inkColor, "#0F172A")
       : null;
   const displayText =
     customText.trim() || (safePhoto ? "" : "Ваше фото или\nтёплая надпись");
@@ -242,7 +242,7 @@ export function GiftMockupPreview({
     const isChameleon = mockupType === "mug-chameleon";
     const isWood = mockupType === "mug-wood";
     const mugBodyFill = isChameleon ? "#1E293B" : surface.fillHex;
-    const mugBodyStroke = isChameleon ? "#111318" : surface.strokeHex;
+    const mugBodyStroke = isChameleon ? "#0F172A" : surface.strokeHex;
     const isDarkMug = isChameleon || surface.isDark;
 
     return (
@@ -258,11 +258,11 @@ export function GiftMockupPreview({
           width="320"
           height="210"
           rx="20"
-          fill="#F4F5F7"
-          stroke="#E4E7EC"
+          fill="#FAF7F2"
+          stroke="#E7E0D6"
           strokeWidth="2"
         />
-        <ellipse cx="170" cy="202" rx="82" ry="12" fill="#E4E7EC" />
+        <ellipse cx="170" cy="202" rx="82" ry="12" fill="#E7E0D6" />
         <path
           d="M235 84 C272 84, 276 160, 235 160"
           fill="none"
@@ -339,8 +339,8 @@ export function GiftMockupPreview({
           width="320"
           height="210"
           rx="20"
-          fill="#F4F5F7"
-          stroke="#E4E7EC"
+          fill="#FAF7F2"
+          stroke="#E7E0D6"
           strokeWidth="2"
         />
         {isShopper ? (
@@ -409,8 +409,8 @@ export function GiftMockupPreview({
           width="320"
           height="210"
           rx="20"
-          fill="#F4F5F7"
-          stroke="#E4E7EC"
+          fill="#FAF7F2"
+          stroke="#E7E0D6"
           strokeWidth="2"
         />
         <path
@@ -458,8 +458,8 @@ export function GiftMockupPreview({
           width="320"
           height="210"
           rx="20"
-          fill="#F4F5F7"
-          stroke="#E4E7EC"
+          fill="#FAF7F2"
+          stroke="#E7E0D6"
           strokeWidth="2"
         />
         <rect
@@ -512,8 +512,8 @@ export function GiftMockupPreview({
           width="320"
           height="210"
           rx="20"
-          fill="#F4F5F7"
-          stroke="#E4E7EC"
+          fill="#FAF7F2"
+          stroke="#E7E0D6"
           strokeWidth="2"
         />
         <line x1="180" y1="22" x2="180" y2="54" stroke="#B45309" strokeWidth="2.5" />
@@ -564,8 +564,8 @@ export function GiftMockupPreview({
           width="320"
           height="210"
           rx="20"
-          fill="#F4F5F7"
-          stroke="#E4E7EC"
+          fill="#FAF7F2"
+          stroke="#E7E0D6"
           strokeWidth="2"
         />
         <rect
@@ -574,7 +574,7 @@ export function GiftMockupPreview({
           width="268"
           height="122"
           rx="12"
-          fill={surface.id === "white" ? "#111318" : surface.strokeHex}
+          fill={surface.id === "white" ? "#0F172A" : surface.strokeHex}
         />
         <rect x="58" y="76" width="244" height="66" rx="6" fill="#334155" />
         {safePhoto ? (
@@ -590,9 +590,9 @@ export function GiftMockupPreview({
         ) : (
           <>
             <ellipse cx="132" cy="109" rx="28" ry="13" fill="#F8FAFC" />
-            <circle cx="132" cy="109" r="8" fill="#111318" />
+            <circle cx="132" cy="109" r="8" fill="#0F172A" />
             <ellipse cx="228" cy="109" rx="28" ry="13" fill="#F8FAFC" />
-            <circle cx="228" cy="109" r="8" fill="#111318" />
+            <circle cx="228" cy="109" r="8" fill="#0F172A" />
           </>
         )}
         <foreignObject x="62" y="148" width="236" height="30">
@@ -624,8 +624,8 @@ export function GiftMockupPreview({
           width="320"
           height="210"
           rx="20"
-          fill="#F4F5F7"
-          stroke="#E4E7EC"
+          fill="#FAF7F2"
+          stroke="#E7E0D6"
           strokeWidth="2"
         />
         <rect x="86" y="36" width="188" height="178" rx="10" fill="#78350F" />
@@ -677,8 +677,8 @@ export function GiftMockupPreview({
           width="320"
           height="210"
           rx="20"
-          fill="#F4F5F7"
-          stroke="#E4E7EC"
+          fill="#FAF7F2"
+          stroke="#E7E0D6"
           strokeWidth="2"
         />
         <rect
@@ -729,8 +729,8 @@ export function GiftMockupPreview({
         width="320"
         height="210"
         rx="20"
-        fill="#F4F5F7"
-        stroke="#E4E7EC"
+        fill="#FAF7F2"
+        stroke="#E7E0D6"
         strokeWidth="2"
       />
       <circle cx="88" cy="125" r="14" fill="none" stroke="#94A3B8" strokeWidth="4" />
@@ -741,7 +741,7 @@ export function GiftMockupPreview({
         height="146"
         rx="18"
         fill={surface.fillHex}
-        stroke={surface.isDark ? "#111318" : surface.strokeHex}
+        stroke={surface.isDark ? "#0F172A" : surface.strokeHex}
         strokeWidth="3"
       />
       <PrintZoneForeign

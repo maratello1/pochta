@@ -29,53 +29,53 @@ export function SocialsAndReviewsSection({
   return (
     <section
       id="socials"
-      className="bg-[#F4F5F7] py-16 sm:py-20"
+      className="border-b border-[#E7E0D6] bg-white py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
         <div>
           <div className="max-w-2xl space-y-2">
-            <h2 className="font-display text-2xl sm:text-[30px] font-extrabold tracking-[-0.02em] text-[#111318]">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
               {sectionConfig?.title ||
                 "Следите за новинками и смотрите видео распаковок"}
             </h2>
-            <p className="text-base text-[#525866]">
+            <p className="text-sm sm:text-base text-[#475569]">
               {sectionConfig?.subtitle ||
                 "Свыше 30 000 подписчиков в YouTube Shorts, свежие привозы в Telegram и реальные карточки в 2ГИС и Яндекс Картах."}
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {socials.map((channel) => (
               <a
                 key={channel.id}
                 href={channel.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl bg-white p-5 transition-colors hover:bg-white/80"
+                className="group flex flex-col justify-between rounded-2xl bg-[#FAF7F2] p-4 transition-colors hover:bg-[#F3EDE2]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-[#525866]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A] px-2.5 py-0.5 text-[11px] font-bold text-white">
                       {channel.platform}
                     </span>
-                    <ExternalLink className="h-4 w-4 text-[#525866] transition-colors group-hover:text-[#E11D48]" />
+                    <ExternalLink className="h-4 w-4 text-[#64748B] transition-colors group-hover:text-[#E11D48]" />
                   </div>
-                  <h3 className="mt-3 font-display text-base font-bold text-[#111318]">
+                  <h3 className="mt-3 font-display text-base font-bold text-[#0F172A]">
                     {channel.title}
                   </h3>
-                  <p className="mt-0.5 font-mono-num text-sm font-semibold text-[#E11D48]">
+                  <p className="mt-0.5 font-mono-num text-xs font-semibold text-[#E11D48]">
                     {channel.handle}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#525866]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#475569]">
                     {channel.description}
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E7EC] pt-3 text-sm">
-                  <span className="font-semibold text-[#111318]">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[#E7E0D6] pt-3 text-xs">
+                  <span className="font-bold text-[#0F172A]">
                     {channel.subscribers}
                   </span>
-                  <span className="text-[#525866]">
+                  <span className="font-medium text-[#64748B]">
                     {channel.metricsText}
                   </span>
                 </div>
@@ -87,22 +87,22 @@ export function SocialsAndReviewsSection({
         <div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl space-y-2">
-              <h2 className="font-display text-2xl sm:text-[30px] font-extrabold tracking-[-0.02em] text-[#111318]">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
                 Что пишут покупатели на Яндекс Картах и в 2ГИС
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318]">
+            <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F172A]">
               <Star className="h-4 w-4 fill-amber-500 text-amber-500" />
-              <span>4.7 из 5 в 2ГИС</span>
+              <span>4.7 / 5 в 2ГИС · Живые отзывы гостей</span>
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {displayedReviews.map((review) => (
               <article
                 key={review.id}
-                className="flex flex-col justify-between rounded-2xl bg-white p-5"
+                className="flex flex-col justify-between rounded-2xl bg-[#FAF7F2] p-5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -117,24 +117,24 @@ export function SocialsAndReviewsSection({
                         />
                       ))}
                     </div>
-                    <span className="text-sm font-medium text-[#525866]">
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-[#475569]">
                       {review.source}
                     </span>
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#111318]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#0F172A]">
                     «{review.text}»
                   </p>
                 </div>
 
-                <div className="mt-4 border-t border-[#E4E7EC] pt-3">
-                  <div className="text-sm font-semibold text-[#111318]">
+                <div className="mt-4 border-t border-dashed border-[#E7E0D6] pt-3">
+                  <div className="text-xs font-bold text-[#0F172A]">
                     {review.author}
                   </div>
-                  <div className="text-sm text-[#525866]">
-                    {review.date}
+                  <div className="text-[11px] text-[#475569]">
+                    {review.badge} · {review.date}
                   </div>
-                  <div className="mt-1 text-sm font-medium text-[#E11D48]">
+                  <div className="mt-1.5 text-[11px] font-semibold text-[#E11D48]">
                     {review.serviceTag}
                   </div>
                 </div>
@@ -143,11 +143,11 @@ export function SocialsAndReviewsSection({
           </div>
 
           {reviews.length > 4 && (
-            <div className="mt-8 flex justify-center">
+            <div className="mt-6 flex justify-center">
               <button
                 type="button"
                 onClick={() => setShowAllReviews((prev) => !prev)}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-[#111318] transition-colors hover:bg-[#E4E7EC]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#F5F0E8] px-5 text-xs sm:text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
               >
                 {showAllReviews
                   ? "Скрыть часть отзывов"

@@ -31,7 +31,7 @@ export function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#111318]">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A]">
       <Header settings={settings} />
 
       <main className="py-10 sm:py-14">
@@ -39,7 +39,7 @@ export function LegalPageLayout({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#E4E7EC] bg-white px-4 py-2 text-sm font-bold text-[#111318] hover:border-[#E11D48] hover:text-[#E11D48]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#E7E0D6] bg-white px-4 py-2 text-sm font-bold text-[#0F172A] hover:border-[#E11D48] hover:text-[#E11D48]"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" />
               <span>Вернуться на главную витрину</span>
@@ -55,7 +55,7 @@ export function LegalPageLayout({
                     className={`inline-flex min-h-[44px] items-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors ${
                       isSelected
                         ? "bg-[#E11D48] text-white"
-                        : "border border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48]"
+                        : "border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]"
                     }`}
                   >
                     {tab.label}
@@ -65,35 +65,35 @@ export function LegalPageLayout({
             </nav>
           </div>
 
-          <article className="rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-            <header className="border-b border-dashed border-[#E4E7EC] pb-5 space-y-2">
+          <article className="rounded-3xl border border-[#E7E0D6] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <header className="border-b border-dashed border-[#E7E0D6] pb-5 space-y-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 font-mono-num text-xs font-bold uppercase tracking-wider text-[#E11D48]">
                 <FileText className="h-3.5 w-3.5" />
                 Официальный документ сайта
               </span>
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318]">
+              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
                 {title}
               </h1>
-              <p className="text-sm sm:text-base text-[#525866]">{subtitle}</p>
+              <p className="text-sm sm:text-base text-[#475569]">{subtitle}</p>
             </header>
 
-            <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[#111318]">
+            <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[#0F172A]">
               {children}
             </div>
 
-            <aside className="rounded-2xl border border-[#E4E7EC] bg-[#F4F5F7] p-5 text-xs sm:text-sm leading-relaxed space-y-1.5">
+            <aside className="rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-5 text-xs sm:text-sm leading-relaxed space-y-1.5">
               <div className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#E11D48] text-xs">
                 <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>Реквизиты оператора и продавца</span>
               </div>
-              <p className="font-bold text-[#111318]">
+              <p className="font-bold text-[#0F172A]">
                 {settings.legalForm} · {settings.legalName}
               </p>
-              <p className="font-mono-num text-[#111318]">
+              <p className="font-mono-num text-[#0F172A]">
                 ИНН: {settings.inn} · ОГРНИП/ОГРН: {settings.ogrn}
               </p>
-              <p className="text-[#525866]">Адрес: {settings.legalAddress}</p>
-              <p className="text-[#525866]">
+              <p className="text-[#475569]">Адрес: {settings.legalAddress}</p>
+              <p className="text-[#475569]">
                 Телефон: {settings.phoneDisplay} · Email: {settings.email} · Режим работы:{" "}
                 {settings.hours}
               </p>

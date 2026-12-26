@@ -26,10 +26,10 @@ export default async function GiftCertificatePage() {
           <Breadcrumbs items={[{ label: "Подарочный сертификат" }]} />
 
           <div className="space-y-2.5 pt-1">
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#111318]">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
               Подарочный сертификат «Почта Радости»
             </h1>
-            <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#525866]">
+            <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#475569]">
               Выберите номинал, стиль открытки, подпишите получателя и пожелание.
               Сертификат действует 6 месяцев на любые готовые подарки в зале ТРК
               «Галерея» и на печать фотосувениров на заказ.
@@ -38,30 +38,30 @@ export default async function GiftCertificatePage() {
 
           <GiftCertificateStudio settings={db.settings} />
 
-          <div className="grid grid-cols-1 gap-6 border-t border-[#E4E7EC] pt-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 border-t border-[#E7E0D6] pt-6 md:grid-cols-3">
             <div className="space-y-1.5">
-              <h2 className="font-display text-base font-extrabold text-[#111318]">
+              <h2 className="font-display text-base font-extrabold text-[#0F172A]">
                 1. Соберите открытку
               </h2>
-              <p className="text-xs sm:text-sm leading-relaxed text-[#525866]">
+              <p className="text-xs sm:text-sm leading-relaxed text-[#475569]">
                 Укажите номинал от 500 до 5 000 ₽, выберите одну из 4 тем и
                 скачайте готовый PNG-файл для отправки в мессенджер или печати.
               </p>
             </div>
             <div className="space-y-1.5">
-              <h2 className="font-display text-base font-extrabold text-[#111318]">
+              <h2 className="font-display text-base font-extrabold text-[#0F172A]">
                 2. Оформите и оплатите
               </h2>
-              <p className="text-xs sm:text-sm leading-relaxed text-[#525866]">
+              <p className="text-xs sm:text-sm leading-relaxed text-[#475569]">
                 Добавьте сертификат в корзину: мы закрепим номер заказа за вашим
                 телефоном, выдадим чек и при желании упакуем бумажную открытку в зале.
               </p>
             </div>
             <div className="space-y-1.5">
-              <h2 className="font-display text-base font-extrabold text-[#111318]">
+              <h2 className="font-display text-base font-extrabold text-[#0F172A]">
                 3. Обменяйте на подарок
               </h2>
-              <p className="text-xs sm:text-sm leading-relaxed text-[#525866]">
+              <p className="text-xs sm:text-sm leading-relaxed text-[#475569]">
                 Получатель называет номер заказа на кассе в ТРК «Галерея», -1 этаж
                 ({db.settings.hours}) и выбирает любой товар или печать на сумму сертификата.
               </p>

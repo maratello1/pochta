@@ -107,14 +107,14 @@ export function CatalogBrowserClient({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
-        <div className="flex flex-col gap-4 rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-8 shadow-xs md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 rounded-3xl border border-[#E7E0D6] bg-white p-6 sm:p-8 shadow-xs md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-2">
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#111318]">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F172A]">
               {activeCategoryMeta
                 ? activeCategoryMeta.label
                 : "Каталог подарков, аниме- и K-pop-мерча"}
             </h1>
-            <p className="text-sm sm:text-base text-[#525866]">
+            <p className="text-sm sm:text-base text-[#475569]">
               {activeCategoryMeta
                 ? activeCategoryMeta.shortDesc
                 : "Более 1000 позиций в ТРК «Галерея», -1 этаж. Выбирайте готовые подарки, блайндбоксы, сладости и упаковку из наличия в Нальчике или добавляйте в единую корзину с печатью."}
@@ -123,7 +123,7 @@ export function CatalogBrowserClient({
 
           <Link
             href="/services"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111318] px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#E11D48]"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#E11D48]"
           >
             <span>Перейти к печати на заказ</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
@@ -139,7 +139,7 @@ export function CatalogBrowserClient({
             className={`inline-flex min-h-[44px] items-center rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
               !activeCategory
                 ? "bg-[#E11D48] text-white shadow-sm"
-                : "border border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48]"
+                : "border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]"
             }`}
           >
             Все категории ({products.length})
@@ -156,7 +156,7 @@ export function CatalogBrowserClient({
                 className={`inline-flex min-h-[44px] items-center rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                   isSelected
                     ? "bg-[#E11D48] text-white shadow-sm"
-                    : "border border-[#E4E7EC] bg-white text-[#111318] hover:border-[#E11D48]"
+                    : "border border-[#E7E0D6] bg-white text-[#0F172A] hover:border-[#E11D48]"
                 }`}
               >
                 {category.label} ({count})
@@ -165,7 +165,7 @@ export function CatalogBrowserClient({
           })}
         </nav>
 
-        <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#E4E7EC] bg-white p-4">
+        <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#E7E0D6] bg-white p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-md">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
@@ -175,7 +175,7 @@ export function CatalogBrowserClient({
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Поиск подарка: Skullpanda, Геншин, рамен, значки..."
                 aria-label="Поиск по каталогу товаров"
-                className="min-h-[44px] w-full rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] pl-10 pr-4 text-sm text-[#111318] placeholder:text-[#64748B] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] pl-10 pr-4 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#E11D48] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -187,7 +187,7 @@ export function CatalogBrowserClient({
                 className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                   onlyInStock
                     ? "border-[#0F766E] bg-[#0F766E] text-white"
-                    : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#0F766E]"
+                    : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F766E]"
                 }`}
               >
                 <Check className="h-4 w-4 shrink-0" />
@@ -201,7 +201,7 @@ export function CatalogBrowserClient({
                 className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-4 py-2 text-xs sm:text-sm font-bold transition-colors ${
                   onlyFavorites
                     ? "border-[#E11D48] bg-[#E11D48] text-white"
-                    : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#E11D48]"
+                    : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#E11D48]"
                 }`}
               >
                 <Heart className={`h-4 w-4 shrink-0 ${onlyFavorites ? "fill-current" : ""}`} />
@@ -217,7 +217,7 @@ export function CatalogBrowserClient({
                   aria-label="Сортировка товаров"
                   value={sortBy}
                   onChange={(event) => setSortBy(event.target.value as SortOption)}
-                  className="min-h-[44px] rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3 text-xs sm:text-sm font-semibold text-[#111318] focus:border-[#E11D48] focus:bg-white focus:outline-none"
+                  className="min-h-[44px] rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3 text-xs sm:text-sm font-semibold text-[#0F172A] focus:border-[#E11D48] focus:bg-white focus:outline-none"
                 >
                   <option value="default">Сначала популярные</option>
                   <option value="price-asc">Сначала дешевле</option>
@@ -228,8 +228,8 @@ export function CatalogBrowserClient({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-dashed border-[#E4E7EC] pt-3">
-            <span className="text-xs font-bold text-[#525866]">Цена ₽:</span>
+          <div className="flex flex-wrap items-center gap-2 border-t border-dashed border-[#E7E0D6] pt-3">
+            <span className="text-xs font-bold text-[#475569]">Цена ₽:</span>
             <input
               type="number"
               min={0}
@@ -237,7 +237,7 @@ export function CatalogBrowserClient({
               onChange={(e) => setMinPriceInput(e.target.value)}
               placeholder="От"
               aria-label="Минимальная цена в рублях"
-              className="min-h-[44px] w-24 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3 font-mono-num text-xs font-bold text-[#111318]"
+              className="min-h-[44px] w-24 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3 font-mono-num text-xs font-bold text-[#0F172A]"
             />
             <span className="text-xs text-[#64748B]">—</span>
             <input
@@ -247,7 +247,7 @@ export function CatalogBrowserClient({
               onChange={(e) => setMaxPriceInput(e.target.value)}
               placeholder="До"
               aria-label="Максимальная цена в рублях"
-              className="min-h-[44px] w-24 rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-3 font-mono-num text-xs font-bold text-[#111318]"
+              className="min-h-[44px] w-24 rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-3 font-mono-num text-xs font-bold text-[#0F172A]"
             />
             {[
               { label: "До 500 ₽", min: "", max: "500" },
@@ -272,8 +272,8 @@ export function CatalogBrowserClient({
                   aria-pressed={activeChip}
                   className={`min-h-[44px] rounded-xl border px-3 text-xs font-bold transition-colors ${
                     activeChip
-                      ? "border-[#111318] bg-[#111318] text-white"
-                      : "border-[#E4E7EC] bg-[#F4F5F7] text-[#111318] hover:border-[#111318]"
+                      ? "border-[#0F172A] bg-[#0F172A] text-white"
+                      : "border-[#E7E0D6] bg-[#FAF7F2] text-[#0F172A] hover:border-[#0F172A]"
                   }`}
                 >
                   {chip.label}
@@ -302,10 +302,10 @@ export function CatalogBrowserClient({
           )}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#525866]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#475569]">
           <span>
             Показано позиций:{" "}
-            <strong className="font-mono-num text-[#111318]">
+            <strong className="font-mono-num text-[#0F172A]">
               {filteredProducts.length}
             </strong>
             {activeCategory && ` в разделе «${getProductCategoryLabel(activeCategory)}»`}
@@ -313,11 +313,11 @@ export function CatalogBrowserClient({
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="mt-6 rounded-3xl border border-dashed border-[#E4E7EC] bg-white p-8 text-center">
-            <p className="font-display text-lg font-bold text-[#111318]">
+          <div className="mt-6 rounded-3xl border border-dashed border-[#E7E0D6] bg-white p-8 text-center">
+            <p className="font-display text-lg font-bold text-[#0F172A]">
               По заданным параметрам товары не найдены
             </p>
-            <p className="mt-1 text-sm text-[#525866]">
+            <p className="mt-1 text-sm text-[#475569]">
               Попробуйте изменить поисковый запрос или открыть весь каталог подарков.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">
@@ -331,14 +331,14 @@ export function CatalogBrowserClient({
                   setMaxPriceInput("");
                   setSortBy("default");
                 }}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#111318] px-5 py-2 text-sm font-bold text-white hover:bg-[#E11D48]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0F172A] px-5 py-2 text-sm font-bold text-white hover:bg-[#E11D48]"
               >
                 Сбросить фильтры
               </button>
               {activeCategory && (
                 <Link
                   href="/catalog"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F4F5F7] px-5 py-2 text-sm font-bold text-[#111318]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#E7E0D6] bg-[#FAF7F2] px-5 py-2 text-sm font-bold text-[#0F172A]"
                 >
                   Весь каталог
                 </Link>
