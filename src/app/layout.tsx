@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Unbounded, Golos_Text } from "next/font/google";
 import { CartProvider } from "@/components/CartProvider";
 import "./globals.css";
@@ -16,6 +16,10 @@ const golosText = Golos_Text({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#FAF7F2",
+};
 
 export const metadata: Metadata = {
   title: "Почта Радости: студия печати и магазин подарков в Нальчике | ТРК Галерея",

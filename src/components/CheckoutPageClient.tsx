@@ -71,6 +71,65 @@ export function CheckoutPageClient({
   const [useBonus, setUseBonus] = useState(false);
   const idempotencyKeyRef = useRef<string | null>(null);
   const trackedBeginCheckoutRef = useRef(false);
+  const CHECKOUT_DRAFT_KEY = "pochta_checkout_draft_v1";
+
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      try {
+        const raw = window.sessionStorage.getItem(CHECKOUT_DRAFT_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw) as {
+          customerName?: string;
+          customerPhone?: string;
+          deliveryMethod?: string;
+          comment?: string;
+          promoInput?: string;
+        };
+        if (typeof parsed.customerName === "string" && parsed.customerName) {
+          setCustomerName(parsed.customerName);
+        }
+        if (typeof parsed.customerPhone === "string" && parsed.customerPhone) {
+          setCustomerPhone(parsed.customerPhone);
+        }
+        if (
+          typeof parsed.deliveryMethod === "string" &&
+          DELIVERY_OPTIONS.includes(parsed.deliveryMethod)
+        ) {
+          setDeliveryMethod(parsed.deliveryMethod);
+        }
+        if (typeof parsed.comment === "string" && parsed.comment) {
+          setComment(parsed.comment);
+        }
+        if (typeof parsed.promoInput === "string" && parsed.promoInput) {
+          setPromoInput(parsed.promoInput);
+        }
+      } catch {
+        // Ignore unavailable or corrupted sessionStorage
+      }
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (createdOrder) return;
+    const t = window.setTimeout(() => {
+      try {
+        window.sessionStorage.setItem(
+          CHECKOUT_DRAFT_KEY,
+          JSON.stringify({
+            customerName,
+            customerPhone,
+            deliveryMethod,
+            comment,
+            promoInput,
+          })
+        );
+      } catch {
+        // Ignore storage quota errors
+      }
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [customerName, customerPhone, deliveryMethod, comment, promoInput, createdOrder]);
 
   const totals = getTotals(settings.discountPercent);
   const promoCalc = appliedPromo
@@ -312,6 +371,11 @@ export function CheckoutPageClient({
         serviceTitle: orderPreview.serviceTitle,
         phoneLast4: customerPhone,
       });
+      try {
+        window.sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);
+      } catch {
+        // Ignore storage errors
+      }
       setCreatedOrder(orderPreview);
       clearCart();
       setSubmitting(false);
@@ -371,6 +435,11 @@ export function CheckoutPageClient({
         phoneLast4: customerPhone,
       });
       idempotencyKeyRef.current = null;
+      try {
+        window.sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);
+      } catch {
+        // Ignore storage errors
+      }
       setCreatedOrder(payload.order);
       clearCart();
     } catch {
@@ -869,6 +938,31 @@ export function CheckoutPageClient({
                       </span>
                     </div>
                   )}
+
+                  {(() => {
+                    const totalSavings =
+                      totals.wholesaleSavings +
+                      (promoCalc.valid ? promoCalc.discountAmount : 0) +
+                      appliedBonus;
+                    if (totalSavings <= 0 && payableTotal < 3000) return null;
+                    return (
+                      <div className="rounded-xl bg-emerald-50 px-3 py-2 text-xs font-bold text-[#0F766E] space-y-0.5">
+                        {totalSavings > 0 && (
+                          <div className="flex items-center justify-between gap-2">
+                            <span>Ваша выгода по заказу:</span>
+                            <span className="font-mono-num">
+                              −{formatRub(totalSavings)}
+                            </span>
+                          </div>
+                        )}
+                        {payableTotal >= 3000 && (
+                          <div className="text-[11px] font-semibold">
+                            Бесплатная доставка по Нальчику и подарочный пакет включены
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   <div className="flex items-baseline justify-between gap-3 pt-1">
                     <span className="font-bold text-[#0F172A]">

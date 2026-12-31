@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Bell, Check, Heart } from "lucide-react";
+import { ArrowRight, Bell, Check, Eye, Heart, Scale } from "lucide-react";
 import { SafeImage } from "@/components/BrandLogo";
 import { CartQuantityButton } from "@/components/CartQuantityButton";
 import { useCart } from "@/components/CartProvider";
@@ -16,15 +16,21 @@ import type { ProductItem, ShopSettings } from "@/types/cms";
 interface ProductCardProps {
   product: ProductItem;
   settings: ShopSettings;
+  onQuickView?: () => void;
+  isCompared?: boolean;
+  onToggleCompare?: () => void;
 }
 
 /**
  * Reusable retail gift card linking to /product/[id] with a single primary cart CTA
- * and a subtle top-right wishlist toggle on the photo.
+ * and subtle photo overlay actions (wishlist + optional quick view / compare).
  */
 export function ProductCard({
   product,
   settings: _settings,
+  onQuickView,
+  isCompared = false,
+  onToggleCompare,
 }: ProductCardProps) {
   void _settings;
   const { isFavorite, toggleFavorite } = useCart();
@@ -132,6 +138,42 @@ export function ProductCard({
         >
           <Heart className={`h-4 w-4 shrink-0 ${favorited ? "fill-current" : ""}`} />
         </button>
+
+        {(onQuickView || onToggleCompare) && (
+          <div className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5">
+            {onToggleCompare && (
+              <button
+                type="button"
+                aria-pressed={isCompared}
+                aria-label={
+                  isCompared
+                    ? `Убрать из сравнения: ${product.title}`
+                    : `Добавить к сравнению: ${product.title}`
+                }
+                title={isCompared ? "В сравнении" : "Сравнить"}
+                onClick={onToggleCompare}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-xs backdrop-blur-xs transition-colors ${
+                  isCompared
+                    ? "border-[#0F172A] bg-[#0F172A] text-white"
+                    : "border-white/70 bg-white/92 text-[#0F172A] hover:border-[#0F172A]"
+                }`}
+              >
+                <Scale className="h-4 w-4 shrink-0" />
+              </button>
+            )}
+            {onQuickView && (
+              <button
+                type="button"
+                aria-label={`Быстрый просмотр: ${product.title}`}
+                title="Быстрый просмотр"
+                onClick={onQuickView}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/92 text-[#0F172A] shadow-xs backdrop-blur-xs transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+              >
+                <Eye className="h-4 w-4 shrink-0" />
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-4">

@@ -4,13 +4,16 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, Search, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CompareDrawer } from "@/components/CompareDrawer";
+import { QuickViewModal, type QuickViewTarget } from "@/components/QuickViewModal";
 import { ServiceCard } from "@/components/ServiceCard";
 import { isSameDayReady, SERVICE_CATEGORIES } from "@/lib/catalog";
 import { smartSearchCatalog } from "@/lib/search";
-import type { ServiceCategory, ServiceItem } from "@/types/cms";
+import type { ServiceCategory, ServiceItem, ShopSettings } from "@/types/cms";
 
 interface ServicesCatalogClientProps {
   services: ServiceItem[];
+  settings?: ShopSettings;
 }
 
 const TABS: Array<{ id: "all" | ServiceCategory; label: string }> = [
@@ -21,12 +24,34 @@ const TABS: Array<{ id: "all" | ServiceCategory; label: string }> = [
 /**
  * Full multi-page print services directory at /services linking to each /services/[id] detail page.
  */
-export function ServicesCatalogClient({ services }: ServicesCatalogClientProps) {
+export function ServicesCatalogClient({
+  services,
+  settings,
+}: ServicesCatalogClientProps) {
   const [activeCategory, setActiveCategory] = useState<"all" | ServiceCategory>(
     "all"
   );
   const [searchQuery, setSearchQuery] = useState("");
   const [onlyToday, setOnlyToday] = useState(false);
+  const [quickViewTarget, setQuickViewTarget] = useState<QuickViewTarget | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+
+  function toggleCompare(id: string) {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 3) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  }
+
+  const compareEntries = useMemo(
+    () =>
+      compareIds
+        .map((id) => services.find((s) => s.id === id))
+        .filter((s): s is ServiceItem => Boolean(s))
+        .map((item) => ({ kind: "service" as const, item })),
+    [compareIds, services]
+  );
 
   const searchOutcome = useMemo(() => {
     const smart = smartSearchCatalog({
@@ -140,10 +165,40 @@ export function ServicesCatalogClient({ services }: ServicesCatalogClientProps) 
 
         <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visibleServices.map((service) => (
-            <ServiceCard key={service.id} service={service} />
+            <ServiceCard
+              key={service.id}
+              service={service}
+              onQuickView={
+                settings
+                  ? () => setQuickViewTarget({ kind: "service", item: service })
+                  : undefined
+              }
+              isCompared={compareIds.includes(service.id)}
+              onToggleCompare={
+                settings ? () => toggleCompare(service.id) : undefined
+              }
+            />
           ))}
         </div>
       </div>
+
+      {settings && (
+        <>
+          <QuickViewModal
+            target={quickViewTarget}
+            settings={settings}
+            onClose={() => setQuickViewTarget(null)}
+          />
+          <CompareDrawer
+            entries={compareEntries}
+            settings={settings}
+            onRemove={(id) =>
+              setCompareIds((prev) => prev.filter((x) => x !== id))
+            }
+            onClear={() => setCompareIds([])}
+          />
+        </>
+      )}
     </section>
   );
 }

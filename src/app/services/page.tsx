@@ -16,7 +16,7 @@ export default async function ServicesPage() {
 
   return (
     <StorefrontShell settings={db.settings}>
-      <ServicesCatalogClient services={db.services} />
+      <ServicesCatalogClient services={db.services} settings={db.settings} />
     </StorefrontShell>
   );
 }

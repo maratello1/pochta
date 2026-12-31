@@ -13,6 +13,7 @@ import {
   Check,
   Download,
   Frame,
+  Grid2x2,
   ImagePlus,
   Layers,
   Maximize2,
@@ -26,6 +27,12 @@ import {
   X,
 } from "lucide-react";
 import { IS_STATIC_EXPORT } from "@/lib/asset-path";
+import {
+  COLLAGE_LAYOUTS,
+  composeCollageDataUrl,
+  DEMO_COLLAGE_SOURCES,
+  type CollageLayout,
+} from "@/lib/collage";
 import {
   assessPrintQuality,
   compressImageFromUrl,
@@ -129,6 +136,113 @@ export function MockupCustomizerPanel({
   const [dragActive, setDragActive] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [draftSavedFlash, setDraftSavedFlash] = useState(false);
+
+  // Multi-photo collage builder state
+  const collageInputId = useId();
+  const collageInputRef = useRef<HTMLInputElement | null>(null);
+  const [collageOpen, setCollageOpen] = useState(false);
+  const [collageLayout, setCollageLayout] = useState<CollageLayout>("grid-2x2");
+  const [collagePhotos, setCollagePhotos] = useState<
+    Array<{ id: string; name: string; dataUrl: string }>
+  >([]);
+  const [collageCaption, setCollageCaption] = useState("");
+  const [collageDate, setCollageDate] = useState("");
+  const [collageBusy, setCollageBusy] = useState(false);
+  const [collageAppliedFlash, setCollageAppliedFlash] = useState(false);
+  const collageSeqRef = useRef(0);
+
+  async function handleAddCollageFiles(fileList: FileList | null) {
+    if (!fileList || fileList.length === 0) return;
+    setUploadError(null);
+    const slots = Math.max(0, 4 - collagePhotos.length);
+    if (slots === 0) {
+      setUploadError("В коллаж можно добавить до 4 фотографий.");
+      return;
+    }
+    setCollageBusy(true);
+    try {
+      const next: Array<{ id: string; name: string; dataUrl: string }> = [];
+      for (const file of Array.from(fileList).slice(0, slots)) {
+        const res = await compressUploadedPhoto(file);
+        collageSeqRef.current += 1;
+        next.push({
+          id: `col-${collageSeqRef.current}`,
+          name: res.name,
+          dataUrl: res.dataUrl,
+        });
+      }
+      setCollagePhotos((prev) => [...prev, ...next].slice(0, 4));
+    } catch (err) {
+      setUploadError(
+        err instanceof Error ? err.message : "Не удалось обработать фото для коллажа."
+      );
+    } finally {
+      setCollageBusy(false);
+      if (collageInputRef.current) collageInputRef.current.value = "";
+    }
+  }
+
+  async function handleLoadDemoCollage() {
+    setUploadError(null);
+    setCollageBusy(true);
+    try {
+      const loaded: Array<{ id: string; name: string; dataUrl: string }> = [];
+      for (const preset of DEMO_COLLAGE_SOURCES) {
+        const res = await compressImageFromUrl(preset.url, preset.name);
+        collageSeqRef.current += 1;
+        loaded.push({
+          id: `col-${collageSeqRef.current}`,
+          name: res.name,
+          dataUrl: res.dataUrl,
+        });
+      }
+      setCollagePhotos(loaded);
+    } catch (err) {
+      setUploadError(
+        err instanceof Error ? err.message : "Не удалось загрузить демо-фото."
+      );
+    } finally {
+      setCollageBusy(false);
+    }
+  }
+
+  async function handleApplyCollage() {
+    if (collagePhotos.length === 0) {
+      setUploadError("Добавьте фото или нажмите «Демо-коллаж (4 фото)».");
+      return;
+    }
+    setUploadError(null);
+    setCollageBusy(true);
+    try {
+      const composed = await composeCollageDataUrl({
+        photoDataUrls: collagePhotos.map((p) => p.dataUrl),
+        layout: collageLayout,
+        caption: collageCaption || customText,
+        dateLabel: collageDate,
+      });
+      const layoutMeta = COLLAGE_LAYOUTS.find((l) => l.id === collageLayout);
+      onChange({
+        ...latestValueRef.current,
+        photoDataUrl: composed.dataUrl,
+        photoName: `коллаж-${layoutMeta?.id ?? "mix"}.jpg`,
+        photoWidth: composed.width,
+        photoHeight: composed.height,
+        originalPhotoId: undefined,
+        zoom: 100,
+        offsetX: 0,
+        offsetY: 0,
+        fitMode: "cover",
+      });
+      setCollageAppliedFlash(true);
+      window.setTimeout(() => setCollageAppliedFlash(false), 2200);
+    } catch (err) {
+      setUploadError(
+        err instanceof Error ? err.message : "Не удалось собрать коллаж."
+      );
+    } finally {
+      setCollageBusy(false);
+    }
+  }
 
   const draftsSnapshot = useSyncExternalStore(
     subscribeMockupDrafts,
@@ -410,6 +524,158 @@ export function MockupCustomizerPanel({
             )}
           </div>
         </div>
+
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[#E7E0D6] pt-2.5">
+          <button
+            type="button"
+            disabled={disabled}
+            aria-expanded={collageOpen}
+            onClick={() => setCollageOpen((prev) => !prev)}
+            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
+              collageOpen
+                ? "bg-[#E11D48] text-white"
+                : "bg-white text-[#0F172A] hover:bg-[#EAE2D6] hover:text-[#E11D48]"
+            }`}
+          >
+            <Grid2x2 className="h-3.5 w-3.5 shrink-0" />
+            <span>
+              {collageOpen
+                ? "Скрыть конструктор коллажа"
+                : "Собрать коллаж из 2–4 фото"}
+            </span>
+          </button>
+          <span className="text-[11px] text-[#475569]">
+            2 рядом, 3 в ряд, 2×2 или Polaroid с датой
+          </span>
+        </div>
+
+        {collageOpen && (
+          <div className="mt-3 space-y-3 border-t border-[#E7E0D6]/80 pt-3">
+            <input
+              ref={collageInputRef}
+              id={collageInputId}
+              type="file"
+              multiple
+              accept="image/jpeg,image/png,image/webp,image/*"
+              disabled={disabled || collageBusy}
+              onChange={(event) => void handleAddCollageFiles(event.target.files)}
+              className="sr-only"
+            />
+
+            <div className="flex flex-wrap gap-1.5">
+              {COLLAGE_LAYOUTS.map((opt) => {
+                const selected = collageLayout === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setCollageLayout(opt.id)}
+                    title={opt.hint}
+                    className={`inline-flex min-h-[44px] items-center rounded-xl px-3 text-xs font-bold transition-colors ${
+                      selected
+                        ? "bg-[#0F172A] text-white"
+                        : "bg-white text-[#0F172A] hover:bg-[#EAE2D6]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <label
+                htmlFor={collageInputId}
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6]"
+              >
+                <ImagePlus className="h-3.5 w-3.5 shrink-0" />
+                <span>Добавить фото ({collagePhotos.length}/4)</span>
+              </label>
+
+              <button
+                type="button"
+                disabled={disabled || collageBusy}
+                onClick={() => void handleLoadDemoCollage()}
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-amber-50 px-3.5 py-2 text-xs font-bold text-[#9A3412] hover:bg-amber-100 disabled:opacity-50"
+              >
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <span>Демо-коллаж (4 фото)</span>
+              </button>
+            </div>
+
+            {collagePhotos.length > 0 && (
+              <div className="grid grid-cols-4 gap-2">
+                {collagePhotos.map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className="relative aspect-square overflow-hidden rounded-xl bg-white"
+                  >
+                    <div
+                      role="img"
+                      aria-label={`Кадр ${idx + 1}: ${item.name}`}
+                      className="h-full w-full bg-cover bg-center"
+                      style={{ backgroundImage: `url("${item.dataUrl}")` }}
+                    />
+                    <button
+                      type="button"
+                      aria-label={`Убрать кадр ${idx + 1}`}
+                      onClick={() =>
+                        setCollagePhotos((prev) =>
+                          prev.filter((p) => p.id !== item.id)
+                        )
+                      }
+                      className="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white hover:bg-[#E11D48]"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {collageLayout === "polaroid-date" && (
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <input
+                  type="text"
+                  maxLength={60}
+                  value={collageCaption}
+                  onChange={(e) => setCollageCaption(e.target.value)}
+                  placeholder="Подпись на рамке (напр. Наш отпуск)"
+                  className="min-h-[44px] rounded-xl border border-[#E7E0D6] bg-white px-3 text-xs text-[#0F172A]"
+                />
+                <input
+                  type="text"
+                  maxLength={24}
+                  value={collageDate}
+                  onChange={(e) => setCollageDate(e.target.value)}
+                  placeholder="Дата (напр. Декабрь 2026)"
+                  className="min-h-[44px] rounded-xl border border-[#E7E0D6] bg-white px-3 text-xs text-[#0F172A]"
+                />
+              </div>
+            )}
+
+            <button
+              type="button"
+              disabled={disabled || collageBusy || collagePhotos.length === 0}
+              onClick={() => void handleApplyCollage()}
+              className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-white transition-colors disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 ${
+                collageAppliedFlash
+                  ? "bg-[#0F766E]"
+                  : "bg-[#E11D48] hover:bg-[#BE123C]"
+              }`}
+            >
+              <Check className="h-4 w-4 shrink-0" />
+              <span>
+                {collageBusy
+                  ? "Собираем коллаж…"
+                  : collageAppliedFlash
+                    ? "Коллаж применён на макет!"
+                    : "Применить коллаж на макет"}
+              </span>
+            </button>
+          </div>
+        )}
       </div>
 
       {hasPhoto && (qualityBadge || uploadingOriginal || value.originalPhotoId) && (

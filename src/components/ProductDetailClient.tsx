@@ -11,6 +11,7 @@ import {
   MessageCircle,
   Minus,
   Plus,
+  Share2,
   ShoppingBag,
   Star,
   Truck,
@@ -86,6 +87,26 @@ export function ProductDetailClient({
   const [giftNote, setGiftNote] = useState("");
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [quickOrderOpen, setQuickOrderOpen] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  async function handleShareItem() {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: product.title, url });
+        return;
+      }
+    } catch {
+      // Fallback to clipboard copy
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2200);
+    } catch {
+      window.prompt("Скопируйте ссылку на товар:", url);
+    }
+  }
 
   // Back-in-stock waitlist state (when stockQty === 0 or !inStock)
   const [wlName, setWlName] = useState("");
@@ -334,6 +355,24 @@ export function ProductDetailClient({
                     </span>
                   </a>
                 )}
+                <button
+                  type="button"
+                  onClick={() => void handleShareItem()}
+                  aria-label="Поделиться ссылкой на товар"
+                  className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#F5F0E8] px-3 text-xs font-bold text-[#0F172A] transition-colors hover:bg-[#EAE2D6]"
+                >
+                  {linkCopied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
+                      <span className="text-[#0F766E]">Скопировано</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-3.5 w-3.5 shrink-0" />
+                      <span>Поделиться</span>
+                    </>
+                  )}
+                </button>
               </div>
               <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[#0F172A]">
                 {product.title}

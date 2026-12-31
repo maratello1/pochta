@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ProductDetailClient } from "@/components/ProductDetailClient";
 import { StorefrontShell } from "@/components/StorefrontShell";
 import { INITIAL_STORE_DB } from "@/data/initial-data";
+import { withBasePath } from "@/lib/asset-path";
 import { extractBasePrice, getProductCategoryLabel } from "@/lib/catalog";
 import {
   getCoPurchaseCountsForItem,
@@ -32,9 +33,24 @@ export async function generateMetadata({
     };
   }
 
+  const title = `${product.title} (${product.priceDisplay}) | Почта Радости`;
   return {
-    title: `${product.title} (${product.priceDisplay}) | Почта Радости`,
+    title,
     description: product.description,
+    openGraph: {
+      title,
+      description: product.description,
+      locale: "ru_RU",
+      type: "website",
+      ...(product.imageUrl
+        ? { images: [{ url: withBasePath(product.imageUrl), alt: product.title }] }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: product.description,
+    },
   };
 }
 

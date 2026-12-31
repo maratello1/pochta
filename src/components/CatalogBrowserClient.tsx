@@ -5,7 +5,9 @@ import Link from "next/link";
 import { ArrowRight, Check, Heart, Search, SlidersHorizontal } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { useCart } from "@/components/CartProvider";
+import { CompareDrawer } from "@/components/CompareDrawer";
 import { ProductCard } from "@/components/ProductCard";
+import { QuickViewModal, type QuickViewTarget } from "@/components/QuickViewModal";
 import {
   getProductCategoryLabel,
   PRODUCT_CATEGORIES,
@@ -39,6 +41,25 @@ export function CatalogBrowserClient({
   const [minPriceInput, setMinPriceInput] = useState("");
   const [maxPriceInput, setMaxPriceInput] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("default");
+  const [quickViewTarget, setQuickViewTarget] = useState<QuickViewTarget | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+
+  function toggleCompare(id: string) {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 3) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  }
+
+  const compareEntries = useMemo(
+    () =>
+      compareIds
+        .map((id) => products.find((p) => p.id === id))
+        .filter((p): p is ProductItem => Boolean(p))
+        .map((item) => ({ kind: "product" as const, item })),
+    [compareIds, products]
+  );
 
   const favProductCount = useMemo(
     () =>
@@ -352,11 +373,31 @@ export function CatalogBrowserClient({
                 key={product.id}
                 product={product}
                 settings={settings}
+                onQuickView={() =>
+                  setQuickViewTarget({ kind: "product", item: product })
+                }
+                isCompared={compareIds.includes(product.id)}
+                onToggleCompare={() => toggleCompare(product.id)}
               />
             ))}
           </div>
         )}
       </div>
+
+      <QuickViewModal
+        target={quickViewTarget}
+        settings={settings}
+        onClose={() => setQuickViewTarget(null)}
+      />
+
+      <CompareDrawer
+        entries={compareEntries}
+        settings={settings}
+        onRemove={(id) =>
+          setCompareIds((prev) => prev.filter((x) => x !== id))
+        }
+        onClear={() => setCompareIds([])}
+      />
     </section>
   );
 }

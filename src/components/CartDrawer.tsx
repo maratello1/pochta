@@ -5,11 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
   Heart,
   Minus,
   Percent,
   Plus,
+  Share2,
   ShoppingBag,
   Sparkles,
   Trash2,
@@ -20,9 +22,11 @@ import { CartQtyInput } from "@/components/CartQuantityButton";
 import { useCart } from "@/components/CartProvider";
 import { SlidingTabs } from "@/components/SlidingTabs";
 import { INITIAL_STORE_DB } from "@/data/initial-data";
-import { IS_STATIC_EXPORT } from "@/lib/asset-path";
+import { IS_STATIC_EXPORT, withBasePath } from "@/lib/asset-path";
+import { encodeSharedCart } from "@/lib/cart-share";
 import { extractBasePrice, formatRub, isPriceEstimate } from "@/lib/catalog";
 import { isSafeImageDataUrl } from "@/lib/mockup";
+import { computeComplementaryProducts } from "@/lib/recommendations";
 import type { ProductItem, ServiceItem, ShopSettings } from "@/types/cms";
 
 interface CartDrawerProps {
@@ -57,16 +61,66 @@ export function CartDrawer({ settings }: CartDrawerProps) {
 
   const [imageByItemId, setImageByItemId] = useState<Record<string, string>>({});
   const [upsellItems, setUpsellItems] = useState<ProductItem[]>([]);
+  const [shareCopied, setShareCopied] = useState(false);
+
+  async function handleShareCart() {
+    if (items.length === 0) return;
+    const token = encodeSharedCart(items);
+    if (!token) return;
+    const url = `${window.location.origin}${withBasePath("/cart")}?share=${encodeURIComponent(token)}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "Корзина подарков — Почта Радости",
+          url,
+        });
+        return;
+      }
+    } catch {
+      // Fallback to clipboard copy when share sheet is dismissed or unsupported
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2200);
+    } catch {
+      window.prompt("Скопируйте ссылку на корзину:", url);
+    }
+  }
 
   useEffect(() => {
     if (!drawerOpen || items.length === 0) return;
     let cancelled = false;
     const first = items[0];
-    const exclude = items
+    const excludeIds = items
       .filter((i) => i.kind === "product")
-      .map((i) => i.itemId)
-      .join(",");
+      .map((i) => i.itemId);
 
+    if (IS_STATIC_EXPORT) {
+      const t = window.setTimeout(() => {
+        if (cancelled) return;
+        const targetCategory =
+          first.kind === "product"
+            ? INITIAL_STORE_DB.products.find((p) => p.id === first.itemId)?.category
+            : INITIAL_STORE_DB.services.find((s) => s.id === first.itemId)?.category;
+        const computed = computeComplementaryProducts({
+          products: INITIAL_STORE_DB.products,
+          targetKind: first.kind,
+          targetId: first.itemId,
+          targetCategory,
+          limit: 4,
+        })
+          .filter((p) => !excludeIds.includes(p.id))
+          .slice(0, 2);
+        setUpsellItems(computed);
+      }, 0);
+      return () => {
+        cancelled = true;
+        window.clearTimeout(t);
+      };
+    }
+
+    const exclude = excludeIds.join(",");
     fetch(
       `/api/recommendations?kind=${encodeURIComponent(first.kind)}&id=${encodeURIComponent(first.itemId)}&exclude=${encodeURIComponent(exclude)}`,
       { cache: "no-store" }
@@ -596,6 +650,23 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                       : "По запросу"}
                   </span>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => void handleShareCart()}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#FAF7F2] px-3 py-1.5 text-xs font-bold text-[#0F172A] hover:bg-[#EAE2D6]"
+                >
+                  {shareCopied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
+                      <span className="text-[#0F766E]">Ссылка скопирована</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-3.5 w-3.5 shrink-0" />
+                      <span>Поделиться корзиной</span>
+                    </>
+                  )}
+                </button>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <Link
                     href="/cart"

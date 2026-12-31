@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, Heart, Percent } from "lucide-react";
+import { ArrowRight, Clock, Eye, Heart, Percent, Scale } from "lucide-react";
 import { SafeImage } from "@/components/BrandLogo";
 import { CartQuantityButton } from "@/components/CartQuantityButton";
 import { buildCartItemKey, useCart } from "@/components/CartProvider";
@@ -12,12 +12,21 @@ import type { ServiceItem } from "@/types/cms";
 interface ServiceCardProps {
   service: ServiceItem;
   onQuickCalculate?: (serviceId: string) => void;
+  onQuickView?: () => void;
+  isCompared?: boolean;
+  onToggleCompare?: () => void;
 }
 
 /**
  * Reusable print studio service card linking to /services/[id] with inline quantity stepper and calculator shortcut.
  */
-export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
+export function ServiceCard({
+  service,
+  onQuickCalculate,
+  onQuickView,
+  isCompared = false,
+  onToggleCompare,
+}: ServiceCardProps) {
   const { items, updateQuantity, isFavorite, toggleFavorite } = useCart();
   const favorited = isFavorite("service", service.id);
 
@@ -115,6 +124,42 @@ export function ServiceCard({ service, onQuickCalculate }: ServiceCardProps) {
         >
           <Heart className={`h-4 w-4 shrink-0 ${favorited ? "fill-current" : ""}`} />
         </button>
+
+        {(onQuickView || onToggleCompare) && (
+          <div className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5">
+            {onToggleCompare && (
+              <button
+                type="button"
+                aria-pressed={isCompared}
+                aria-label={
+                  isCompared
+                    ? `Убрать из сравнения: ${service.title}`
+                    : `Добавить к сравнению: ${service.title}`
+                }
+                title={isCompared ? "В сравнении" : "Сравнить"}
+                onClick={onToggleCompare}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-xs backdrop-blur-xs transition-colors ${
+                  isCompared
+                    ? "border-[#0F172A] bg-[#0F172A] text-white"
+                    : "border-white/70 bg-white/92 text-[#0F172A] hover:border-[#0F172A]"
+                }`}
+              >
+                <Scale className="h-4 w-4 shrink-0" />
+              </button>
+            )}
+            {onQuickView && (
+              <button
+                type="button"
+                aria-label={`Быстрый просмотр: ${service.title}`}
+                title="Быстрый просмотр"
+                onClick={onQuickView}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/92 text-[#0F172A] shadow-xs backdrop-blur-xs transition-colors hover:border-[#E11D48] hover:text-[#E11D48]"
+              >
+                <Eye className="h-4 w-4 shrink-0" />
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5">

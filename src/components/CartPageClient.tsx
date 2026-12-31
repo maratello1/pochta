@@ -1,13 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Check,
   Gift,
   Minus,
   Percent,
   Plus,
+  Share2,
   ShoppingBag,
   Sparkles,
   Trash2,
@@ -15,8 +17,11 @@ import {
 import { SafeImage } from "@/components/BrandLogo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CartQtyInput } from "@/components/CartQuantityButton";
-import { useCart } from "@/components/CartProvider";
+import { useCart, type AddToCartInput } from "@/components/CartProvider";
 import { RecentlyViewedStrip } from "@/components/RecentlyViewedStrip";
+import { INITIAL_STORE_DB } from "@/data/initial-data";
+import { withBasePath } from "@/lib/asset-path";
+import { decodeSharedCart, encodeSharedCart } from "@/lib/cart-share";
 import {
   extractBasePrice,
   formatRub,
@@ -54,11 +59,96 @@ export function CartPageClient({
     items.filter((i) => i.kind === "product").map((i) => i.itemId)
   );
   const visibleAddons = addonProducts.filter((p) => !cartProductIds.has(p.id));
+  const [sharedItems, setSharedItems] = useState<AddToCartInput[]>([]);
+  const [shareCopied, setShareCopied] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("share");
+    if (!token) return;
+    const decoded = decodeSharedCart(token, INITIAL_STORE_DB);
+    if (decoded.length === 0) return;
+    const t = window.setTimeout(() => {
+      setSharedItems(decoded);
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  async function handleShareCart() {
+    if (items.length === 0) return;
+    const token = encodeSharedCart(items);
+    if (!token) return;
+    const url = `${window.location.origin}${withBasePath("/cart")}?share=${encodeURIComponent(token)}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "Корзина подарков — Почта Радости",
+          url,
+        });
+        return;
+      }
+    } catch {
+      // Fallback to clipboard copy
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2200);
+    } catch {
+      window.prompt("Скопируйте ссылку на корзину:", url);
+    }
+  }
+
+  function handleImportSharedCart() {
+    for (const entry of sharedItems) {
+      addItem(entry);
+    }
+    setSharedItems([]);
+    window.history.replaceState({}, "", window.location.pathname);
+  }
+
+  const sharedSubtotal = sharedItems.reduce(
+    (sum, it) => sum + it.unitPrice * (it.quantity ?? 1),
+    0
+  );
 
   return (
     <section className="py-8 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Корзина заказов" }]} />
+
+        {sharedItems.length > 0 && (
+          <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-[#0F766E]/30 bg-emerald-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-0.5 text-sm">
+              <p className="font-bold text-[#0F172A]">
+                Вам прислали подборку из {sharedItems.length} поз.
+                {sharedSubtotal > 0 ? ` на сумму ${formatRub(sharedSubtotal)}` : ""}
+              </p>
+              <p className="text-xs text-[#475569]">
+                {sharedItems.map((it) => `${it.shortLabel} (${it.quantity ?? 1} шт.)`).join(", ")}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleImportSharedCart}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0F766E] px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-[#0D9488]"
+              >
+                Добавить в корзину
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSharedItems([]);
+                  window.history.replaceState({}, "", window.location.pathname);
+                }}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-[#0F172A] hover:bg-[#EAE2D6]"
+              >
+                Скрыть
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -72,14 +162,33 @@ export function CartPageClient({
           </div>
 
           {items.length > 0 && (
-            <button
-              type="button"
-              onClick={clearCart}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#E11D48] hover:bg-rose-50"
-            >
-              <Trash2 className="h-4 w-4 shrink-0" />
-              <span>Очистить корзину</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => void handleShareCart()}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F5F0E8] px-4 py-2 text-xs sm:text-sm font-bold text-[#0F172A] hover:bg-[#EAE2D6]"
+              >
+                {shareCopied ? (
+                  <>
+                    <Check className="h-4 w-4 shrink-0 text-[#0F766E]" />
+                    <span className="text-[#0F766E]">Ссылка скопирована</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-4 w-4 shrink-0" />
+                    <span>Поделиться корзиной</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={clearCart}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#E11D48] hover:bg-rose-50"
+              >
+                <Trash2 className="h-4 w-4 shrink-0" />
+                <span>Очистить корзину</span>
+              </button>
+            </div>
           )}
         </div>
 

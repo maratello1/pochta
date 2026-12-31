@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ServiceDetailClient } from "@/components/ServiceDetailClient";
 import { StorefrontShell } from "@/components/StorefrontShell";
 import { INITIAL_STORE_DB } from "@/data/initial-data";
+import { withBasePath } from "@/lib/asset-path";
 import { extractBasePrice, getServiceCategoryLabel } from "@/lib/catalog";
 import {
   getCoPurchaseCountsForItem,
@@ -34,9 +35,24 @@ export async function generateMetadata({
     };
   }
 
+  const title = `${service.title} (${service.priceDisplay}) | Почта Радости`;
   return {
-    title: `${service.title} (${service.priceDisplay}) | Почта Радости`,
+    title,
     description: service.description,
+    openGraph: {
+      title,
+      description: service.description,
+      locale: "ru_RU",
+      type: "website",
+      ...(service.imageUrl
+        ? { images: [{ url: withBasePath(service.imageUrl), alt: service.title }] }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: service.description,
+    },
   };
 }
 
