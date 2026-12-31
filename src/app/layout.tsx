@@ -21,7 +21,20 @@ export const viewport: Viewport = {
   themeColor: "#FAF7F2",
 };
 
+const siteOrigin = (() => {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (raw) {
+    try {
+      return new URL(raw).origin;
+    } catch {
+      // ignore invalid URL
+    }
+  }
+  return "http://localhost:3000";
+})();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
   title: "Почта Радости: студия печати и магазин подарков в Нальчике | ТРК Галерея",
   description:
     "Студия фотопечати на кружках, футболках, подушках, пазлах и дипломах на металле в Нальчике (ул. Кирова, 1Д, ТРК «Галерея», цокольный этаж). Аниме-магазин, K-pop мерч, блайндбоксы, подарки и доставка через ПВЗ Ozon.",
