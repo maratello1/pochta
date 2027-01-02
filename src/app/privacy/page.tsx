@@ -1,20 +1,37 @@
 import type { Metadata } from "next";
 import { readStoreDb } from "@/lib/db";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
+import {
+  DEFAULT_OG_IMAGE_PATH,
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  safeJsonLd,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Политика конфиденциальности (152-ФЗ) — Почта Радости",
   description:
     "Политика обработки и защиты персональных данных пользователей сайта студии печати и магазина подарков «Почта Радости» (г. Нальчик).",
-};
+  path: "/privacy",
+  image: DEFAULT_OG_IMAGE_PATH,
+  imageAlt: "Политика конфиденциальности (152-ФЗ) — Почта Радости",
+});
 
 /**
  * 152-FZ Privacy Policy page backed by live operator requisites from store-db.json.
  */
 export default async function PrivacyPage() {
   const { settings } = await readStoreDb();
+
+  const breadcrumbSchema = buildBreadcrumbListJsonLd(
+    [
+      { name: "Главная", path: "/" },
+      { name: "Политика конфиденциальности", path: "/privacy" },
+    ],
+    true
+  );
 
   return (
     <LegalPageLayout
@@ -23,6 +40,12 @@ export default async function PrivacyPage() {
       title="Политика конфиденциальности и обработки персональных данных"
       subtitle="Редакция в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных»."
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(breadcrumbSchema),
+        }}
+      />
       <section className="space-y-2">
         <h2 className="font-display text-lg font-bold text-[#0F172A]">
           1. Общие положения и сведения об Операторе

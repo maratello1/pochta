@@ -3,14 +3,20 @@ import { notFound } from "next/navigation";
 import { ProductDetailClient } from "@/components/ProductDetailClient";
 import { StorefrontShell } from "@/components/StorefrontShell";
 import { INITIAL_STORE_DB } from "@/data/initial-data";
-import { withBasePath } from "@/lib/asset-path";
-import { extractBasePrice, getProductCategoryLabel } from "@/lib/catalog";
+import { getProductCategoryLabel } from "@/lib/catalog";
 import {
   getCoPurchaseCountsForItem,
   getPublicItemEngagement,
   readStoreDb,
 } from "@/lib/db";
 import { computeComplementaryProducts } from "@/lib/recommendations";
+import {
+  DEFAULT_OG_IMAGE_PATH,
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  buildProductJsonLd,
+  safeJsonLd,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -28,30 +34,22 @@ export async function generateMetadata({
   const product = db.products.find((item) => item.id === id);
 
   if (!product) {
-    return {
+    return buildPageMetadata({
       title: "Товар не найден | Почта Радости",
-    };
+      description:
+        "Запрошенный товар не найден в каталоге подарков студии «Почта Радости».",
+      path: `/product/${id}`,
+      noIndex: true,
+    });
   }
 
-  const title = `${product.title} (${product.priceDisplay}) | Почта Радости`;
-  return {
-    title,
+  return buildPageMetadata({
+    title: `${product.title} (${product.priceDisplay}) | Почта Радости`,
     description: product.description,
-    openGraph: {
-      title,
-      description: product.description,
-      locale: "ru_RU",
-      type: "website",
-      ...(product.imageUrl
-        ? { images: [{ url: withBasePath(product.imageUrl), alt: product.title }] }
-        : {}),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: product.description,
-    },
-  };
+    path: `/product/${product.id}`,
+    image: product.imageUrl || DEFAULT_OG_IMAGE_PATH,
+    imageAlt: product.title,
+  });
 }
 
 export default async function ProductDetailPage({
@@ -88,101 +86,23 @@ export default async function ProductDetailPage({
     limit: 4,
   });
 
-  const rawSiteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (process.env.RAILWAY_PUBLIC_DOMAIN?.trim()
-      ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN.trim()}`
-      : "http://localhost:3010");
-  const baseUrl = rawSiteUrl.replace(/\/$/, "");
-  const numericPrice = extractBasePrice(product.priceDisplay);
-  const availability = product.inStock
-    ? "https://schema.org/InStock"
-    : "https://schema.org/OutOfStock";
-
-  const offers =
-    product.variants && product.variants.length > 0
-      ? {
-          "@type": "AggregateOffer",
-          priceCurrency: "RUB",
-          lowPrice: Math.min(...product.variants.map((v) => v.price)),
-          highPrice: Math.max(...product.variants.map((v) => v.price)),
-          offerCount: product.variants.length,
-          availability,
-          offers: product.variants.map((variant) => ({
-            "@type": "Offer",
-            name: variant.label,
-            priceCurrency: "RUB",
-            price: variant.price,
-            availability,
-            url: `${baseUrl}/product/${product.id}`,
-          })),
-        }
-      : numericPrice !== null
-        ? {
-            "@type": "Offer",
-            priceCurrency: "RUB",
-            price: numericPrice,
-            availability,
-            url: `${baseUrl}/product/${product.id}`,
-          }
-        : undefined;
-
   const productGraph = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Product",
-        name: product.title,
-        description: product.description,
-        category: getProductCategoryLabel(product.category),
-        image: product.imageUrl ? [product.imageUrl] : undefined,
-        sku: product.id,
-        brand: {
-          "@type": "Brand",
-          name: db.settings.shopName,
+      buildProductJsonLd({
+        product,
+        settings: db.settings,
+        ratingStats: engagement.ratingStats,
+      }),
+      buildBreadcrumbListJsonLd([
+        { name: "Главная", path: "/" },
+        { name: "Подарки и сувениры", path: "/catalog" },
+        {
+          name: getProductCategoryLabel(product.category),
+          path: `/catalog/${product.category}`,
         },
-        ...(engagement.ratingStats.count > 0
-          ? {
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: engagement.ratingStats.average,
-                reviewCount: engagement.ratingStats.count,
-                bestRating: 5,
-                worstRating: 1,
-              },
-            }
-          : {}),
-        offers,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Главная",
-            item: `${baseUrl}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Подарки и сувениры",
-            item: `${baseUrl}/catalog`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: getProductCategoryLabel(product.category),
-            item: `${baseUrl}/catalog/${product.category}`,
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            name: product.title,
-            item: `${baseUrl}/product/${product.id}`,
-          },
-        ],
-      },
+        { name: product.title, path: `/product/${product.id}` },
+      ]),
     ],
   };
 
@@ -191,7 +111,7 @@ export default async function ProductDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productGraph).replace(/</g, "\\u003c"),
+          __html: safeJsonLd(productGraph),
         }}
       />
       <ProductDetailClient

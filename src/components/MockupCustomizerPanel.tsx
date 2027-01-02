@@ -40,6 +40,7 @@ import {
   DEFAULT_MOCKUP_CUSTOMIZATION,
   deleteSavedMockupDraft,
   downloadStudioMockupPng,
+  isSafeImageDataUrl,
   MOCKUP_DRAFTS_STORAGE_KEY,
   MOCKUP_FONT_OPTIONS,
   MOCKUP_FRAME_OPTIONS,
@@ -625,9 +626,9 @@ export function MockupCustomizerPanel({
                           prev.filter((p) => p.id !== item.id)
                         )
                       }
-                      className="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white hover:bg-[#E11D48]"
+                      className="absolute right-0.5 top-0.5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/70 text-white hover:bg-[#E11D48]"
                     >
-                      <X className="h-3.5 w-3.5" />
+                      <X className="h-4 w-4" />
                     </button>
                   </div>
                 ))}
@@ -1132,9 +1133,9 @@ export function MockupCustomizerPanel({
                       onApplyCaption(draft.customText);
                     }
                   }}
-                  className="flex min-h-[40px] min-w-0 flex-1 items-center gap-2 text-left font-bold text-[#0F172A] hover:text-[#E11D48]"
+                  className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 text-left font-bold text-[#0F172A] hover:text-[#E11D48]"
                 >
-                  {draft.customization.photoDataUrl && (
+                  {isSafeImageDataUrl(draft.customization.photoDataUrl) && (
                     <span
                       aria-hidden="true"
                       className="inline-block h-7 w-7 shrink-0 rounded border border-[#E7E0D6] bg-white bg-cover bg-center"

@@ -13,65 +13,47 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DeliveryEstimatorClient } from "@/components/DeliveryEstimatorClient";
 import { StorefrontShell } from "@/components/StorefrontShell";
 import { readStoreDb } from "@/lib/db";
+import {
+  DEFAULT_OG_IMAGE_PATH,
+  buildBreadcrumbListJsonLd,
+  buildFaqPageJsonLd,
+  buildPageMetadata,
+  safeJsonLd,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Доставка, самовывоз и оплата в Нальчике и по РФ | Почта Радости",
   description:
     "Самовывоз из ТРК «Галерея» (-1 этаж, ул. Кирова, 1Д), курьерская доставка по Нальчику, отправка заказов через ПВЗ Ozon, СДЭК и Почту России.",
-};
+  path: "/delivery",
+  image: DEFAULT_OG_IMAGE_PATH,
+  imageAlt: "Доставка, самовывоз и оплата заказов — Почта Радости",
+});
 
 export default async function DeliveryPage() {
   const db = await readStoreDb();
-  const rawSiteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (process.env.RAILWAY_PUBLIC_DOMAIN?.trim()
-      ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN.trim()}`
-      : "http://localhost:3010");
-  const baseUrl = rawSiteUrl.replace(/\/$/, "");
 
   const deliveryGraph = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Главная",
-            item: `${baseUrl}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Доставка, самовывоз и оплата",
-            item: `${baseUrl}/delivery`,
-          },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Можно ли забрать заказ попутно при получении посылки в ПВЗ Ozon?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Да! Наша студия находится рядом с ПВЗ Ozon в ТРК «Галерея» (-1 этаж, ул. Кирова, 1Д). Оформите кружку, фотопечать 10×15 или брелок онлайн заранее — заказ будет готов к вашему приходу.`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Какие способы оплаты и доставки доступны?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Оплата картой, через СБП/QR, наличными и по счёту для юрлиц (от 10 шт.). Самовывоз ежедневно ${db.settings.hours}, доставка по Нальчику и по РФ (Ozon ПВЗ, СДЭК, Почта России).`,
-            },
-          },
-        ],
-      },
+      buildBreadcrumbListJsonLd([
+        { name: "Главная", path: "/" },
+        { name: "Доставка, самовывоз и оплата", path: "/delivery" },
+      ]),
+      buildFaqPageJsonLd([
+        {
+          question:
+            "Можно ли забрать заказ попутно при получении посылки в ПВЗ Ozon?",
+          answer:
+            "Да! Наша студия находится рядом с ПВЗ Ozon в ТРК «Галерея» (-1 этаж, ул. Кирова, 1Д). Оформите кружку, фотопечать 10×15 или брелок онлайн заранее — заказ будет готов к вашему приходу.",
+        },
+        {
+          question: "Какие способы оплаты и доставки доступны?",
+          answer: `Оплата картой, через СБП/QR, наличными и по счёту для юрлиц (от 10 шт.). Самовывоз ежедневно ${db.settings.hours}, доставка по Нальчику и по РФ (Ozon ПВЗ, СДЭК, Почта России).`,
+        },
+      ]),
     ],
   };
 
@@ -80,7 +62,7 @@ export default async function DeliveryPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(deliveryGraph).replace(/</g, "\\u003c"),
+          __html: safeJsonLd(deliveryGraph),
         }}
       />
       <section className="py-8 sm:py-12">

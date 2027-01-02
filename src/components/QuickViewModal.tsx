@@ -22,6 +22,7 @@ import {
   getServiceCategoryLabel,
   isPriceEstimate,
 } from "@/lib/catalog";
+import { recordRecentlyViewed } from "@/lib/recently-viewed";
 import type { ProductItem, ServiceItem, ShopSettings } from "@/types/cms";
 
 export type QuickViewTarget =
@@ -53,6 +54,18 @@ export function QuickViewModal({
 
   useEffect(() => {
     if (!target) return;
+    recordRecentlyViewed({
+      kind: target.kind,
+      id: target.item.id,
+      title: target.item.title,
+      shortLabel: target.item.shortLabel,
+      priceDisplay: target.item.priceDisplay,
+      imageUrl: target.item.imageUrl,
+      href:
+        target.kind === "product"
+          ? `/product/${target.item.id}`
+          : `/services/${target.item.id}`,
+    });
     const t = window.setTimeout(() => {
       const variants = target.item.variants ?? [];
       setSelectedVariantId(variants[0]?.id ?? "");

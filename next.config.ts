@@ -15,6 +15,7 @@ const CSP_POLICY = [
   "img-src 'self' https: data: blob:",
   "font-src 'self' data:",
   "connect-src 'self'",
+  "frame-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -39,7 +40,9 @@ const nextConfig: NextConfig = {
             }
           : {}),
       }
-    : {}),
+    : {
+        output: "standalone" as const,
+      }),
   turbopack: {
     rules: {
       "*.css": {
@@ -74,14 +77,36 @@ const nextConfig: NextConfig = {
                   value: "none",
                 },
                 { key: "X-DNS-Prefetch-Control", value: "off" },
-                {
-                  key: "Strict-Transport-Security",
-                  value: "max-age=63072000; includeSubDomains; preload",
-                },
+                ...(isProd
+                  ? [
+                      {
+                        key: "Strict-Transport-Security",
+                        value: "max-age=63072000; includeSubDomains; preload",
+                      },
+                    ]
+                  : []),
               ],
             },
             {
               source: "/admin",
+              headers: [
+                {
+                  key: "X-Robots-Tag",
+                  value: "noindex, nofollow, noarchive",
+                },
+              ],
+            },
+            {
+              source: "/admin/:path*",
+              headers: [
+                {
+                  key: "X-Robots-Tag",
+                  value: "noindex, nofollow, noarchive",
+                },
+              ],
+            },
+            {
+              source: "/cabinet",
               headers: [
                 {
                   key: "X-Robots-Tag",
@@ -131,6 +156,10 @@ const nextConfig: NextConfig = {
                 {
                   key: "X-Robots-Tag",
                   value: "noindex, nofollow, noarchive",
+                },
+                {
+                  key: "Cross-Origin-Resource-Policy",
+                  value: "same-origin",
                 },
               ],
             },

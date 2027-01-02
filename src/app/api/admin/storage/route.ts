@@ -7,7 +7,7 @@ import {
 import {
   getClientIp,
   getRequestAdminActor,
-  isRequestAdminAuthenticated,
+  hasAdminRole,
   maskIpAddress,
   verifySameOrigin,
 } from "@/lib/security";
@@ -27,10 +27,17 @@ const NO_STORE_HEADERS = {
  * Returns storage counts, byte sizes, and unreferenced upload counts for /admin overview.
  */
 export async function GET(request: NextRequest) {
-  if (!isRequestAdminAuthenticated(request)) {
+  const actor = getRequestAdminActor(request);
+  if (!actor) {
     return NextResponse.json(
       { error: "Требуется авторизация администратора." },
       { status: 401, headers: NO_STORE_HEADERS }
+    );
+  }
+  if (!hasAdminRole(actor, ["owner", "master"])) {
+    return NextResponse.json(
+      { error: "Статистика хранилища доступна владельцу и мастеру печати." },
+      { status: 403, headers: NO_STORE_HEADERS }
     );
   }
 
@@ -38,6 +45,17 @@ export async function GET(request: NextRequest) {
     const referencedIds = await listAllReferencedUploadIds();
     const stats = await getStorageStats(referencedIds, ORPHAN_MIN_AGE_MS);
     const dbDiag = await getDatabaseDiagnostics();
+    const safeDbDiag =
+      actor.role === "owner"
+        ? dbDiag
+        : {
+            ...dbDiag,
+            counts: {
+              ...dbDiag.counts,
+              promos: 0,
+              auditLog: 0,
+            },
+          };
 
     return NextResponse.json(
       {
@@ -45,7 +63,7 @@ export async function GET(request: NextRequest) {
         stats: {
           ...stats,
           referencedUploadsCount: referencedIds.size,
-          db: dbDiag,
+          db: safeDbDiag,
         },
       },
       { status: 200, headers: NO_STORE_HEADERS }

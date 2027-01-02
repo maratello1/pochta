@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCoPurchaseCountsForItem, readStoreDb } from "@/lib/db";
+import { getCoPurchaseCountsForItem, readCatalogItemsOnly } from "@/lib/db";
 import { computeComplementaryProducts } from "@/lib/recommendations";
-import { sanitizeText } from "@/lib/security";
+import { consumeRateLimit, getClientIp, sanitizeText } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
+
+const REC_WINDOW_MS = 60 * 1000;
+const REC_MAX_PER_IP = 60;
 
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate",
@@ -13,6 +16,25 @@ const NO_STORE_HEADERS = {
  * Returns complementary cross-sell / upsell gift items based on co-purchase history and category affinity.
  */
 export async function GET(request: NextRequest) {
+  const clientIp = getClientIp(request);
+  const rate = consumeRateLimit(
+    `recommendations_ip:${clientIp}`,
+    REC_MAX_PER_IP,
+    REC_WINDOW_MS
+  );
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { ok: false, error: `Слишком много запросов. Подождите ${rate.retryAfterSec} сек.` },
+      {
+        status: 429,
+        headers: {
+          ...NO_STORE_HEADERS,
+          "Retry-After": String(rate.retryAfterSec),
+        },
+      }
+    );
+  }
+
   const sp = request.nextUrl.searchParams;
   const kind = sp.get("kind") === "service" ? "service" : "product";
   const targetId = sanitizeText(sp.get("id") ?? "", 80);
@@ -23,18 +45,18 @@ export async function GET(request: NextRequest) {
     .filter(Boolean);
 
   try {
-    const [db, coPurchaseCounts] = await Promise.all([
-      readStoreDb(),
+    const [catalog, coPurchaseCounts] = await Promise.all([
+      readCatalogItemsOnly(),
       targetId ? getCoPurchaseCountsForItem(targetId) : Promise.resolve(new Map()),
     ]);
 
     const targetCategory =
       kind === "product"
-        ? db.products.find((p) => p.id === targetId)?.category
-        : db.services.find((s) => s.id === targetId)?.category;
+        ? catalog.products.find((p) => p.id === targetId)?.category
+        : catalog.services.find((s) => s.id === targetId)?.category;
 
     const items = computeComplementaryProducts({
-      products: db.products,
+      products: catalog.products,
       targetKind: kind,
       targetId: targetId || undefined,
       targetCategory,

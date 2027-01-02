@@ -1,20 +1,37 @@
 import type { Metadata } from "next";
 import { readStoreDb } from "@/lib/db";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
+import {
+  DEFAULT_OG_IMAGE_PATH,
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  safeJsonLd,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Публичная оферта, доставка и возврат — Почта Радости",
   description:
     "Условия заказа, изготовления персонализированных сувениров, оплаты (54-ФЗ), доставки через Ozon/СДЭК и возврата товара (ст. 494 ГК РФ, ст. 26.1 ЗоЗПП).",
-};
+  path: "/offer",
+  image: DEFAULT_OG_IMAGE_PATH,
+  imageAlt: "Публичная оферта и информация для потребителей — Почта Радости",
+});
 
 /**
  * Public Offer & Consumer Rights page (Civil Code Art. 494, Consumer Protection Law, 54-FZ).
  */
 export default async function OfferPage() {
   const { settings } = await readStoreDb();
+
+  const breadcrumbSchema = buildBreadcrumbListJsonLd(
+    [
+      { name: "Главная", path: "/" },
+      { name: "Публичная оферта", path: "/offer" },
+    ],
+    true
+  );
 
   return (
     <LegalPageLayout
@@ -23,6 +40,12 @@ export default async function OfferPage() {
       title="Публичная оферта и информация для потребителей"
       subtitle="Условия заказа, оплаты (54-ФЗ), доставки и возврата товаров по ст. 494 ГК РФ и Закону РФ «О защите прав потребителей»."
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(breadcrumbSchema),
+        }}
+      />
       <section className="space-y-2">
         <h2 className="font-display text-lg font-bold text-[#0F172A]">
           1. Общие положения и предмет оферты

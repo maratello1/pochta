@@ -29,6 +29,13 @@ export function ServiceCard({
 }: ServiceCardProps) {
   const { items, updateQuantity, isFavorite, toggleFavorite } = useCart();
   const favorited = isFavorite("service", service.id);
+  const overlayActionCount = (onQuickView ? 1 : 0) + (onToggleCompare ? 1 : 0);
+  const bottomBadgePaddingClass =
+    overlayActionCount === 2
+      ? "pr-[104px]"
+      : overlayActionCount === 1
+        ? "pr-[54px]"
+        : "";
 
   const serviceCartInput = {
     kind: "service" as const,
@@ -84,10 +91,12 @@ export function ServiceCard({
               </span>
             )}
           </div>
-          <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
-              <Clock className="h-3.5 w-3.5 text-[#FF6A00]" />
-              <span>{service.turnaround}</span>
+          <div
+            className={`pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 ${bottomBadgePaddingClass}`}
+          >
+            <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#FF6A00]" />
+              <span className="truncate">{service.turnaround}</span>
             </span>
           </div>
         </Link>
@@ -176,7 +185,7 @@ export function ServiceCard({
           {service.priceDisplay}
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#475569]">
           {service.description}
         </p>
 

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { SafeImage } from "@/components/BrandLogo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CartProgressBanner } from "@/components/CartProgressBanner";
 import { CartQtyInput } from "@/components/CartQuantityButton";
 import { useCart, type AddToCartInput } from "@/components/CartProvider";
 import { RecentlyViewedStrip } from "@/components/RecentlyViewedStrip";
@@ -55,6 +56,12 @@ export function CartPageClient({
   } = useCart();
 
   const totals = getTotals(settings.discountPercent);
+  const hasEligibleNonWholesaleService = items.some(
+    (entry) =>
+      entry.kind === "service" &&
+      Boolean(entry.wholesaleEligible) &&
+      entry.quantity < 10
+  );
   const cartProductIds = new Set(
     items.filter((i) => i.kind === "product").map((i) => i.itemId)
   );
@@ -304,10 +311,19 @@ export function CartPageClient({
                       {item.kind === "service" &&
                         item.wholesaleEligible &&
                         !wholesaleApplied && (
-                          <div className="mt-1 space-y-1">
-                            <div className="h-1.5 w-full max-w-[220px] overflow-hidden rounded-full bg-[#E7E0D6]">
+                          <div className="mt-1.5 space-y-1.5">
+                            <div
+                              data-progress-track="true"
+                              role="progressbar"
+                              aria-label={`Прогресс до оптовой скидки для ${item.shortLabel}`}
+                              aria-valuemin={0}
+                              aria-valuemax={10}
+                              aria-valuenow={Math.min(10, item.quantity)}
+                              className="h-1.5 w-full max-w-[240px] overflow-hidden rounded-full bg-[#E7E0D6]"
+                            >
                               <div
-                                className="h-full rounded-full bg-[#0F766E] transition-[width]"
+                                data-progress-fill="true"
+                                className="h-full rounded-full bg-[#0F766E] transition-[width] duration-300"
                                 style={{
                                   width: `${Math.min(100, Math.round((item.quantity / 10) * 100))}%`,
                                 }}
@@ -321,7 +337,16 @@ export function CartPageClient({
                               <Percent className="h-3.5 w-3.5 shrink-0" />
                               <span>
                                 Ещё {Math.max(1, 10 - item.quantity)} шт. до скидки −
-                                {settings.discountPercent}% (выбрать 10 шт.)
+                                {settings.discountPercent}%
+                                {item.unitPrice > 0
+                                  ? ` (экономия ${formatRub(
+                                      Math.round(
+                                        item.unitPrice *
+                                          10 *
+                                          (settings.discountPercent / 100)
+                                      )
+                                    )})`
+                                  : " (выбрать 10 шт.)"}
                               </span>
                             </button>
                           </div>
@@ -401,23 +426,12 @@ export function CartPageClient({
                   Итого по заказу
                 </h2>
 
-                <div className="space-y-1.5 rounded-2xl border border-[#E7E0D6] bg-[#FAF7F2] p-3 text-xs">
-                  <div className="font-bold text-[#0F766E]">
-                    {totals.subtotal >= 3000
-                      ? "Открыты: подарочный пакет + бесплатная доставка по Нальчику!"
-                      : totals.subtotal >= 1500
-                        ? `Подарочный пакет включён · ещё ${formatRub(3000 - totals.subtotal)} до бесплатной доставки`
-                        : `До подарочного пакета в подарок: ${formatRub(1500 - totals.subtotal)}`}
-                  </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#E7E0D6]">
-                    <div
-                      className="h-full rounded-full bg-[#0F766E] transition-[width]"
-                      style={{
-                        width: `${Math.min(100, Math.round((totals.subtotal / 3000) * 100))}%`,
-                      }}
-                    />
-                  </div>
-                </div>
+                <CartProgressBanner
+                  subtotal={totals.subtotal}
+                  wholesaleSavings={totals.wholesaleSavings}
+                  discountPercent={settings.discountPercent}
+                  hasEligibleNonWholesaleService={hasEligibleNonWholesaleService}
+                />
 
                 <dl className="space-y-2.5 border-y border-dashed border-[#E7E0D6] py-4 text-sm">
                   <div className="flex items-baseline justify-between gap-2">

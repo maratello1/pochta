@@ -5,7 +5,9 @@ import Link from "next/link";
 import {
   ArrowRight,
   Clock,
+  MapPin,
   Send,
+  Star,
 } from "lucide-react";
 import { SafeImage } from "@/components/BrandLogo";
 import { SlidingTabs } from "@/components/SlidingTabs";
@@ -69,9 +71,20 @@ export function HeroSection({
               {heroLayout.subtitle}
             </p>
 
-            <p className="text-sm font-medium text-[#475569]">
-              ТРК «Галерея», -1 этаж · {settings.hours} · 4.7★ в 2ГИС
-            </p>
+            <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5 text-xs sm:text-sm font-semibold text-[#0F172A]">
+              <li className="inline-flex items-center gap-1.5">
+                <Clock className="h-4 w-4 shrink-0 text-[#E11D48]" aria-hidden="true" />
+                <span>Печать от 30 мин</span>
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 shrink-0 text-[#0F766E]" aria-hidden="true" />
+                <span>ТРК «Галерея», −1 этаж · {settings.hours}</span>
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <Star className="h-4 w-4 shrink-0 fill-amber-500 text-amber-500" aria-hidden="true" />
+                <span>4.7 в 2ГИС</span>
+              </li>
+            </ul>
           </div>
 
           <SlidingTabs<"order" | "stock">
@@ -181,11 +194,12 @@ export function HeroSection({
                       <button
                         key={srv.id}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => setSelectedIndex(idx)}
-                        className={`min-h-[44px] rounded-xl px-3 py-2 text-left text-[13px] font-bold transition-colors ${
+                        className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-[13px] font-bold transition-colors ${
                           isSelected
-                            ? "bg-rose-50 text-[#E11D48] ring-1 ring-[#E11D48]/35"
-                            : "bg-[#FAF7F2] text-[#0F172A] hover:bg-[#F3EDE2]"
+                            ? "border-[#E11D48]/45 bg-rose-50/90 text-[#E11D48] shadow-2xs"
+                            : "border-transparent bg-[#FAF7F2] text-[#0F172A] hover:border-[#E7E0D6] hover:bg-[#F3EDE2]"
                         }`}
                       >
                         <span className="block leading-tight">{srv.shortLabel}</span>

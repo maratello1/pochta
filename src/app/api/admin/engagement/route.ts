@@ -40,12 +40,6 @@ export async function GET(request: NextRequest) {
       { status: 403, headers: NO_STORE_HEADERS }
     );
   }
-  if (!hasAdminRole(actor, ["owner", "master", "cashier"])) {
-    return NextResponse.json(
-      { error: "Недостаточно прав." },
-      { status: 403, headers: NO_STORE_HEADERS }
-    );
-  }
 
   try {
     const data = await listAllEngagementForAdmin();

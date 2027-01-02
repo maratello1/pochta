@@ -50,6 +50,13 @@ export function ProductCard({
       : hasNumericStock
         ? `В наличии · ${product.stockQty} шт.`
         : "В наличии в зале";
+  const overlayActionCount = (onQuickView ? 1 : 0) + (onToggleCompare ? 1 : 0);
+  const bottomBadgePaddingClass =
+    overlayActionCount === 2
+      ? "pr-[104px]"
+      : overlayActionCount === 1
+        ? "pr-[54px]"
+        : "";
   const categoryLabel = getProductCategoryLabel(product.category);
   const cartAddInput = {
     kind: "product" as const,
@@ -91,9 +98,11 @@ export function ProductCard({
               </span>
             </div>
           )}
-          <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+          <div
+            className={`pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 ${bottomBadgePaddingClass}`}
+          >
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold backdrop-blur-xs ${
+              className={`inline-flex max-w-full items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold backdrop-blur-xs ${
                 isOutOfStock
                   ? "bg-slate-900/90 text-slate-200"
                   : isLowStock
@@ -101,8 +110,8 @@ export function ProductCard({
                     : "bg-emerald-950/85 text-emerald-100"
               }`}
             >
-              {!isOutOfStock && <Check className="h-3 w-3" />}
-              <span>{stockBadgeLabel}</span>
+              {!isOutOfStock && <Check className="h-3 w-3 shrink-0" />}
+              <span className="truncate">{stockBadgeLabel}</span>
             </span>
           </div>
         </Link>
@@ -190,7 +199,7 @@ export function ProductCard({
           {product.priceDisplay}
         </div>
 
-        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569]">
+        <p className="mt-2 line-clamp-3 text-xs sm:text-sm leading-relaxed text-[#475569]">
           {product.description}
         </p>
 

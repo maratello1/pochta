@@ -1,8 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getRequestAdminActor, hasAdminRole, verifySameOrigin } from "@/lib/security";
-import { MAX_MEDIA_UPLOAD_BYTES, saveBinaryImage } from "@/lib/storage";
+import { appendAuditLogRow } from "@/lib/db";
+import {
+  consumeRateLimit,
+  getClientIp,
+  getRequestAdminActor,
+  hasAdminRole,
+  maskIpAddress,
+  verifySameOrigin,
+} from "@/lib/security";
+import {
+  MAX_MEDIA_UPLOAD_BYTES,
+  saveBinaryImage,
+  StorageValidationError,
+} from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
+
+const MEDIA_WINDOW_MS = 10 * 60 * 1000;
+const MEDIA_MAX_PER_IP = 30;
 
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate",
@@ -31,6 +46,27 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       { error: "Загрузка фотографий витрины доступна владельцу и мастеру печати." },
       { status: 403, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  const clientIp = getClientIp(request);
+  const rate = consumeRateLimit(
+    `admin_media_ip:${clientIp}`,
+    MEDIA_MAX_PER_IP,
+    MEDIA_WINDOW_MS
+  );
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error: `Слишком много загрузок фото подряд. Подождите ${rate.retryAfterSec} сек.`,
+      },
+      {
+        status: 429,
+        headers: {
+          ...NO_STORE_HEADERS,
+          "Retry-After": String(rate.retryAfterSec),
+        },
+      }
     );
   }
 
@@ -66,6 +102,16 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(await file.arrayBuffer());
     const saved = await saveBinaryImage("media", buffer, "catalog");
 
+    try {
+      await appendAuditLogRow(
+        "catalog_media_upload",
+        maskIpAddress(clientIp),
+        `[${actor.role}:${actor.login}] Загружено фото ${saved.fileId}`
+      );
+    } catch {
+      // Non-fatal audit logging failure
+    }
+
     return NextResponse.json(
       {
         ok: true,
@@ -76,13 +122,16 @@ export async function POST(request: NextRequest) {
       { status: 201, headers: NO_STORE_HEADERS }
     );
   } catch (error) {
-    const message =
-      error instanceof Error
-        ? error.message
-        : "Не удалось загрузить фотографию.";
+    if (error instanceof StorageValidationError) {
+      return NextResponse.json(
+        { error: error.message },
+        { status: 400, headers: NO_STORE_HEADERS }
+      );
+    }
+    console.error("POST /api/admin/media failed:", error);
     return NextResponse.json(
-      { error: message },
-      { status: 400, headers: NO_STORE_HEADERS }
+      { error: "Не удалось загрузить фотографию." },
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }

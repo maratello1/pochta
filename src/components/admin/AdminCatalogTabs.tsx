@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Plus, Search, Trash2 } from "lucide-react";
 import { SafeImage } from "@/components/BrandLogo";
+import { AdminCatalogCsvPanel } from "@/components/admin/AdminCatalogCsvPanel";
 import {
   AdminImageField,
   AdminSaveBar,
@@ -152,6 +153,7 @@ interface AdminServicesTabProps {
   onAdd: () => void;
   onDelete: (id: string) => void;
   onSave: () => void;
+  onCsvImported?: (items: ServiceItem[]) => void;
 }
 
 export function AdminServicesTab({
@@ -164,6 +166,7 @@ export function AdminServicesTab({
   onAdd,
   onDelete,
   onSave,
+  onCsvImported,
 }: AdminServicesTabProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<"all" | ServiceCategory>(
@@ -207,6 +210,13 @@ export function AdminServicesTab({
           onAdd();
         }}
       />
+
+      {onCsvImported && (
+        <AdminCatalogCsvPanel
+          type="services"
+          onImported={(items) => onCsvImported(items as ServiceItem[])}
+        />
+      )}
 
       <div className="flex flex-col gap-3 rounded-2xl border border-[#E7E0D6] bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">
@@ -536,6 +546,7 @@ interface AdminProductsTabProps {
   onAdd: () => void;
   onDelete: (id: string) => void;
   onSave: () => void;
+  onCsvImported?: (items: ProductItem[]) => void;
 }
 
 export function AdminProductsTab({
@@ -547,6 +558,7 @@ export function AdminProductsTab({
   onAdd,
   onDelete,
   onSave,
+  onCsvImported,
 }: AdminProductsTabProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<"all" | ProductCategory>(
@@ -590,6 +602,13 @@ export function AdminProductsTab({
           onAdd();
         }}
       />
+
+      {onCsvImported && (
+        <AdminCatalogCsvPanel
+          type="products"
+          onImported={(items) => onCsvImported(items as ProductItem[])}
+        />
+      )}
 
       <div className="flex flex-col gap-3 rounded-2xl border border-[#E7E0D6] bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">

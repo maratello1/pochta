@@ -11,6 +11,7 @@ import { PortfolioSection } from "@/components/PortfolioSection";
 import { RetailCatalogSection } from "@/components/RetailCatalogSection";
 import { SocialsAndReviewsSection } from "@/components/SocialsAndReviewsSection";
 import { ContactsSection } from "@/components/ContactsSection";
+import { BackToTopButton } from "@/components/BackToTopButton";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { resolveStorefrontLayout } from "@/data/initial-data";
 import type { HomepageSectionConfig, StoreDatabase } from "@/types/cms";
@@ -154,6 +155,7 @@ export function StorefrontClient({
           .map((sec) => renderSection(sec))}
       </main>
       <ContactsSection settings={initialDb.settings} />
+      <BackToTopButton />
       <CookieConsentBanner />
     </div>
   );

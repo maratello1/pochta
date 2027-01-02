@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import type { NextRequest } from "next/server";
 import { DEFAULT_STOREFRONT_LAYOUT } from "@/data/initial-data";
 import {
+  getCustomerTokenVersionSync,
   getOrInitDbSessionSecretSync,
   getOwnerPasswordStateSync,
   getStaffTokenVersionSync,
@@ -62,6 +63,7 @@ interface CustomerSessionPayload {
   phoneNormalized: string;
   phoneLast4: string;
   displayName: string;
+  tv?: number;
   iat: number;
   exp: number;
   jti: string;
@@ -455,14 +457,21 @@ export function redactDbForActor(
  * Issues a 30-day signed HMAC-SHA256 customer cabinet session token using the dedicated customer HKDF key.
  */
 export function createCustomerSessionToken(
-  actor: CustomerSessionActor
+  actor: CustomerSessionActor & { tokenVersion?: number }
 ): string {
   const now = Date.now();
+  const tv =
+    typeof actor.tokenVersion === "number" &&
+    Number.isFinite(actor.tokenVersion) &&
+    actor.tokenVersion >= 1
+      ? Math.floor(actor.tokenVersion)
+      : getCustomerTokenVersionSync(actor.phoneNormalized);
   const payload: CustomerSessionPayload = {
     sub: "customer",
     phoneNormalized: actor.phoneNormalized,
     phoneLast4: actor.phoneLast4,
     displayName: actor.displayName.slice(0, 60) || "Покупатель",
+    tv,
     iat: now,
     exp: now + CUSTOMER_SESSION_TTL_MS,
     jti: crypto.randomUUID(),
@@ -518,6 +527,14 @@ export function getCustomerSessionActor(
       return null;
     }
 
+    const tokenVersion =
+      typeof decoded.tv === "number" && Number.isFinite(decoded.tv)
+        ? Math.floor(decoded.tv)
+        : 1;
+    if (tokenVersion !== getCustomerTokenVersionSync(decoded.phoneNormalized)) {
+      return null;
+    }
+
     return {
       phoneNormalized: decoded.phoneNormalized,
       phoneLast4: decoded.phoneLast4,
@@ -556,12 +573,15 @@ export function verifyAdminPassword(candidate: unknown): boolean {
   }
 
   const envPass = process.env.ADMIN_PASSWORD;
-  const isCloudHosted = Boolean(
-    process.env.RAILWAY_ENVIRONMENT || process.env.VERCEL
+  const isStrictEnv = Boolean(
+    process.env.RAILWAY_ENVIRONMENT ||
+      process.env.VERCEL ||
+      (process.env.NODE_ENV === "production" &&
+        process.env.ALLOW_DEFAULT_ADMIN_PASSWORD !== "1")
   );
 
   if (!envPass || envPass.length === 0) {
-    if (isCloudHosted) {
+    if (isStrictEnv) {
       return false;
     }
   }
@@ -572,6 +592,39 @@ export function verifyAdminPassword(candidate: unknown): boolean {
   const expectedHash = crypto.scryptSync(configured, salt, 64);
 
   return crypto.timingSafeEqual(candidateHash, expectedHash);
+}
+
+/**
+ * Determines whether the incoming request arrived over HTTPS without trusting
+ * client-spoofable X-Forwarded-Proto unless behind a configured proxy.
+ */
+export function isSecureTransport(request: NextRequest): boolean {
+  const trustProxy = Boolean(
+    process.env.RAILWAY_ENVIRONMENT ||
+      process.env.VERCEL ||
+      process.env.TRUST_PROXY_XFF === "1"
+  );
+  if (trustProxy) {
+    const forwardedProto = request.headers.get("x-forwarded-proto");
+    if (forwardedProto) {
+      const hops = forwardedProto
+        .split(",")
+        .map((h) => h.trim().toLowerCase())
+        .filter((h) => h.length > 0);
+      const rightmost = hops[hops.length - 1];
+      if (rightmost === "https") return true;
+      if (rightmost === "http" && process.env.ALLOW_INSECURE_COOKIES === "1") {
+        return false;
+      }
+    }
+  }
+  if (
+    process.env.NODE_ENV === "production" &&
+    process.env.ALLOW_INSECURE_COOKIES !== "1"
+  ) {
+    return true;
+  }
+  return request.url.startsWith("https://");
 }
 
 /**
@@ -589,6 +642,14 @@ export function verifySameOrigin(request: NextRequest): boolean {
   if (hostHeader) {
     allowedHosts.add(hostHeader.trim().toLowerCase());
   }
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (siteUrl) {
+    try {
+      allowedHosts.add(new URL(siteUrl).host.toLowerCase());
+    } catch {
+      // Ignore malformed env var
+    }
+  }
   const trustProxy = Boolean(
     process.env.RAILWAY_ENVIRONMENT ||
       process.env.VERCEL ||
@@ -597,8 +658,12 @@ export function verifySameOrigin(request: NextRequest): boolean {
   if (trustProxy) {
     const forwardedHost = request.headers.get("x-forwarded-host");
     if (forwardedHost) {
-      const first = forwardedHost.split(",")[0]?.trim().toLowerCase();
-      if (first) allowedHosts.add(first);
+      const hops = forwardedHost
+        .split(",")
+        .map((h) => h.trim().toLowerCase())
+        .filter((h) => h.length > 0);
+      const rightmost = hops[hops.length - 1];
+      if (rightmost) allowedHosts.add(rightmost);
     }
   }
 
@@ -698,7 +763,30 @@ export async function readJsonBodyWithLimit<T>(
 
   let rawText: string;
   try {
-    rawText = await request.text();
+    if (request.body) {
+      const reader = request.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let totalBytes = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          totalBytes += value.byteLength;
+          if (totalBytes > maxBytes) {
+            await reader.cancel().catch(() => undefined);
+            return {
+              ok: false,
+              status: 413,
+              error: "Размер запроса превышает допустимый лимит.",
+            };
+          }
+          chunks.push(value);
+        }
+      }
+      rawText = Buffer.concat(chunks, totalBytes).toString("utf8");
+    } else {
+      rawText = await request.text();
+    }
   } catch {
     return {
       ok: false,
@@ -852,7 +940,11 @@ export function sanitizeUrl(value: unknown, fallback = ""): string {
   const cleaned = value.replace(/[\u0000-\u001F\u007F]/g, "").trim();
   if (!cleaned) return "";
 
-  if (cleaned.startsWith("/") && !cleaned.startsWith("//")) {
+  if (
+    cleaned.startsWith("/") &&
+    !cleaned.startsWith("//") &&
+    !cleaned.startsWith("/\\")
+  ) {
     return cleaned.slice(0, 500);
   }
 

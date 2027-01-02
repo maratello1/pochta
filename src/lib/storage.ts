@@ -94,6 +94,13 @@ export function detectRasterImageSignature(
   return null;
 }
 
+export class StorageValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "StorageValidationError";
+  }
+}
+
 export async function saveBinaryImage(
   bucket: StorageBucket,
   buffer: Buffer,
@@ -107,14 +114,14 @@ export async function saveBinaryImage(
   const maxBytes =
     bucket === "uploads" ? MAX_PRINT_UPLOAD_BYTES : MAX_MEDIA_UPLOAD_BYTES;
   if (buffer.length === 0 || buffer.length > maxBytes) {
-    throw new Error(
+    throw new StorageValidationError(
       `Размер файла должен быть не больше ${Math.round(maxBytes / (1024 * 1024))} МБ.`
     );
   }
 
   const detected = detectRasterImageSignature(buffer);
   if (!detected) {
-    throw new Error(
+    throw new StorageValidationError(
       "Поддерживаются только настоящие растровые изображения JPEG, PNG или WebP."
     );
   }

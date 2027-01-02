@@ -1448,6 +1448,10 @@ export function AdminDashboardClient({
             onMove={(idx, dir) => handleMoveCollection("services", idx, dir)}
             onAdd={handleAddService}
             onDelete={handleDeleteService}
+            onCsvImported={(items) => {
+              setDb((prev) => (prev ? { ...prev, services: items } : prev));
+              setSavedDb((prev) => (prev ? { ...prev, services: items } : prev));
+            }}
             onSave={() =>
               savePatch(
                 { services: db.services },
@@ -1466,6 +1470,10 @@ export function AdminDashboardClient({
             onMove={(idx, dir) => handleMoveCollection("products", idx, dir)}
             onAdd={handleAddProduct}
             onDelete={handleDeleteProduct}
+            onCsvImported={(items) => {
+              setDb((prev) => (prev ? { ...prev, products: items } : prev));
+              setSavedDb((prev) => (prev ? { ...prev, products: items } : prev));
+            }}
             onSave={() =>
               savePatch(
                 { products: db.products },

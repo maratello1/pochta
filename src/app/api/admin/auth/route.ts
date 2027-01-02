@@ -11,6 +11,7 @@ import {
   getClientIp,
   getRequestAdminActor,
   isRateLimited,
+  isSecureTransport,
   maskIpAddress,
   readJsonBodyWithLimit,
   resetRateLimit,
@@ -36,14 +37,6 @@ async function recordAuthAudit(action: string, ip: string, detail: string) {
   } catch {
     // Non-fatal audit logging failure should never block auth flow
   }
-}
-
-function isSecureTransport(request: NextRequest): boolean {
-  const forwardedProto = request.headers.get("x-forwarded-proto");
-  if (forwardedProto) {
-    return forwardedProto.split(",")[0]?.trim().toLowerCase() === "https";
-  }
-  return request.url.startsWith("https://");
 }
 
 /**

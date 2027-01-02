@@ -136,6 +136,9 @@ function parseDraftCustomizationJson(raw: string): MockupCustomization {
     return {
       ...DEFAULT_MOCKUP_CUSTOMIZATION,
       ...parsed,
+      photoDataUrl: isSafeImageDataUrl(parsed.photoDataUrl)
+        ? parsed.photoDataUrl
+        : undefined,
     };
   } catch {
     return { ...DEFAULT_MOCKUP_CUSTOMIZATION };

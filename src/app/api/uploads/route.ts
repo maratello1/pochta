@@ -5,6 +5,7 @@ import {
   enforceUploadsQuota,
   MAX_PRINT_UPLOAD_BYTES,
   saveBinaryImage,
+  StorageValidationError,
 } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -104,13 +105,16 @@ export async function POST(request: NextRequest) {
       { status: 201, headers: NO_STORE_HEADERS }
     );
   } catch (error) {
-    const message =
-      error instanceof Error
-        ? error.message
-        : "Не удалось сохранить оригинал изображения.";
+    if (error instanceof StorageValidationError) {
+      return NextResponse.json(
+        { error: error.message },
+        { status: 400, headers: NO_STORE_HEADERS }
+      );
+    }
+    console.error("POST /api/uploads failed:", error);
     return NextResponse.json(
-      { error: message },
-      { status: 400, headers: NO_STORE_HEADERS }
+      { error: "Не удалось сохранить оригинал изображения." },
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }

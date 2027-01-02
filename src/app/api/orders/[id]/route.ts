@@ -128,8 +128,24 @@ export async function PATCH(
       // Non-fatal audit logging error
     }
 
+    const responseOrder =
+      actor.role === "cashier"
+        ? (() => {
+            const copy = { ...updated };
+            delete copy.originalPhotoId;
+            if (Array.isArray(copy.items)) {
+              copy.items = copy.items.map((item) => {
+                const itemCopy = { ...item };
+                delete itemCopy.originalPhotoId;
+                return itemCopy;
+              });
+            }
+            return copy;
+          })()
+        : updated;
+
     return NextResponse.json(
-      { ok: true, order: updated },
+      { ok: true, order: responseOrder },
       { status: 200, headers: NO_STORE_HEADERS }
     );
   } catch (error) {

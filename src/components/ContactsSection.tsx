@@ -197,55 +197,55 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm">
               <Link
                 href="/catalog"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Каталог подарков
               </Link>
               <Link
                 href="/services"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Услуги печати
               </Link>
               <Link
                 href="/box-builder"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Собрать бокс
               </Link>
               <Link
                 href="/gift-certificate"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Сертификат
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Работы
               </Link>
               <Link
                 href="/delivery"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Доставка и оплата
               </Link>
               <Link
                 href="/corporate"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Корпоративным клиентам
               </Link>
               <Link
                 href="/orders"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Личный кабинет и заказы
               </Link>
               <Link
                 href="/cart"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Корзина
               </Link>
@@ -253,7 +253,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                 href={settings.telegramMainUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Telegram-канал
               </a>
@@ -261,7 +261,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                 href={settings.telegramServicesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Прайс услуг в TG
               </a>
@@ -307,19 +307,19 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
               <Link
                 href="/privacy"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Политика конфиденциальности
               </Link>
               <Link
                 href="/consent"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Согласие на обработку ПДн
               </Link>
               <Link
                 href="/offer"
-                className="inline-flex min-h-[40px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 Публичная оферта и возврат
               </Link>
@@ -328,7 +328,7 @@ export function ContactsSection({ settings }: ContactsSectionProps) {
                 onClick={() =>
                   window.dispatchEvent(new Event("open-cookie-settings"))
                 }
-                className="inline-flex min-h-[40px] items-center gap-1.5 px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center gap-1.5 px-1 py-1.5 font-semibold text-slate-300 transition-colors hover:text-white"
               >
                 <Cookie className="h-4 w-4 shrink-0" />
                 <span>Настройки Cookie</span>

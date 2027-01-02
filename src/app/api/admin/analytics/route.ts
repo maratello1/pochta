@@ -3,6 +3,7 @@ import {
   getAdminAnalyticsReport,
   getOrderByIdInternal,
   getOutboxEventById,
+  listRetryableOutboxEvents,
   markOutboxEventStatus,
 } from "@/lib/db";
 import {
@@ -93,10 +94,36 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (parsed.data?.action === "retry_all_outbox") {
+    const candidates = await listRetryableOutboxEvents(20);
+    let sent = 0;
+    let failed = 0;
+    let skipped = 0;
+    for (const ev of candidates) {
+      if (!ev.orderId) continue;
+      const order = await getOrderByIdInternal(ev.orderId);
+      if (!order) {
+        await markOutboxEventStatus(ev.id, "failed", "Order deleted");
+        failed += 1;
+        continue;
+      }
+      const tgRes = await notifyOrderTelegram(order);
+      const nextStatus = tgRes.ok ? (tgRes.skipped ? "skipped" : "sent") : "failed";
+      await markOutboxEventStatus(ev.id, nextStatus, tgRes.error);
+      if (nextStatus === "sent") sent += 1;
+      else if (nextStatus === "skipped") skipped += 1;
+      else failed += 1;
+    }
+    return NextResponse.json(
+      { ok: true, retried: candidates.length, sent, skipped, failed },
+      { status: 200, headers: NO_STORE_HEADERS }
+    );
+  }
+
   const eventId = sanitizeText(parsed.data?.eventId, 64);
   if (parsed.data?.action !== "retry_outbox" || !eventId) {
     return NextResponse.json(
-      { error: "Укажите action=retry_outbox и eventId." },
+      { error: "Укажите action=retry_outbox и eventId (или action=retry_all_outbox)." },
       { status: 400, headers: NO_STORE_HEADERS }
     );
   }

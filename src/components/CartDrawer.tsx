@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { SafeImage } from "@/components/BrandLogo";
+import { CartProgressBanner } from "@/components/CartProgressBanner";
 import { CartQtyInput } from "@/components/CartQuantityButton";
 import { useCart } from "@/components/CartProvider";
 import { SlidingTabs } from "@/components/SlidingTabs";
@@ -197,6 +198,12 @@ export function CartDrawer({ settings }: CartDrawerProps) {
   }, [drawerOpen, closeDrawer]);
 
   const totals = getTotals(settings.discountPercent);
+  const hasEligibleNonWholesaleService = items.some(
+    (entry) =>
+      entry.kind === "service" &&
+      Boolean(entry.wholesaleEligible) &&
+      entry.quantity < 10
+  );
   const suppressToast =
     drawerOpen || pathname === "/cart" || pathname === "/checkout";
 
@@ -208,7 +215,7 @@ export function CartDrawer({ settings }: CartDrawerProps) {
           data-cart-toast="true"
           role="status"
           aria-live="polite"
-          className="toast-spring-enter fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto sm:w-auto sm:max-w-[calc(100vw-2rem)] z-50 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#0F172A] px-3.5 py-3 text-white shadow-2xl"
+          className="toast-spring-enter no-print absolute top-[calc(100%+0.75rem)] right-3 left-3 z-50 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#0F172A] px-3.5 py-3 text-white shadow-2xl sm:left-auto sm:right-5 sm:w-auto sm:max-w-[calc(100vw-2.5rem)] sm:flex-nowrap"
         >
           <div className="flex min-w-[140px] flex-1 items-center gap-3">
             <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-slate-800">
@@ -450,9 +457,18 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                           {item.kind === "service" &&
                             item.wholesaleEligible &&
                             !wholesaleApplied && (
-                              <div className="space-y-1 pt-0.5">
-                                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E7E0D6]">
+                              <div className="space-y-1.5 pt-1">
+                                <div
+                                  data-progress-track="true"
+                                  role="progressbar"
+                                  aria-label={`Прогресс до оптовой скидки для ${item.shortLabel}`}
+                                  aria-valuemin={0}
+                                  aria-valuemax={10}
+                                  aria-valuenow={Math.min(10, item.quantity)}
+                                  className="h-1.5 w-full overflow-hidden rounded-full bg-[#E7E0D6]"
+                                >
                                   <div
+                                    data-progress-fill="true"
                                     className="h-full rounded-full bg-[#0F766E] transition-[width] duration-300"
                                     style={{
                                       width: `${Math.min(100, Math.round((item.quantity / 10) * 100))}%`,
@@ -466,8 +482,17 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                                 >
                                   <Percent className="h-3.5 w-3.5 shrink-0" />
                                   <span>
-                                    Ещё {Math.max(1, 10 - item.quantity)} шт. до скидки −
-                                    {settings.discountPercent}% (10 шт.)
+                                    Ещё {Math.max(1, 10 - item.quantity)} шт. до −
+                                    {settings.discountPercent}%
+                                    {item.unitPrice > 0
+                                      ? ` (экономия ${formatRub(
+                                          Math.round(
+                                            item.unitPrice *
+                                              10 *
+                                              (settings.discountPercent / 100)
+                                          )
+                                        )})`
+                                      : " (10 шт.)"}
                                   </span>
                                 </button>
                               </div>
@@ -613,33 +638,13 @@ export function CartDrawer({ settings }: CartDrawerProps) {
                   </div>
                 )}
 
-                <div className="space-y-1.5 rounded-xl bg-[#FAF7F2] px-3 py-2 text-[11px]">
-                  <div className="flex items-center justify-between gap-2 font-semibold text-[#0F766E]">
-                    <span>
-                      {totals.subtotal >= 3000
-                        ? "Бесплатная доставка по Нальчику и упаковка!"
-                        : totals.subtotal >= 1500
-                          ? `Бесплатный пакет открыт · ещё ${formatRub(3000 - totals.subtotal)} до бесплатной доставки`
-                          : `Ещё ${formatRub(1500 - totals.subtotal)} до подарочного пакета в бонус`}
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E7E0D6]">
-                    <div
-                      className="h-full rounded-full bg-[#0F766E] transition-[width] duration-300"
-                      style={{
-                        width: `${Math.min(100, Math.round((totals.subtotal / 3000) * 100))}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-                {totals.wholesaleSavings > 0 && (
-                  <div className="flex items-center justify-between text-xs font-bold text-[#0F766E]">
-                    <span>Оптовая экономия</span>
-                    <span className="font-mono-num">
-                      −{formatRub(totals.wholesaleSavings)}
-                    </span>
-                  </div>
-                )}
+                <CartProgressBanner
+                  subtotal={totals.subtotal}
+                  wholesaleSavings={totals.wholesaleSavings}
+                  discountPercent={settings.discountPercent}
+                  hasEligibleNonWholesaleService={hasEligibleNonWholesaleService}
+                  compact
+                />
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-sm font-bold text-[#0F172A]">
                     Итого ({totalCount} шт.)

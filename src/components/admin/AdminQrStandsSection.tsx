@@ -22,7 +22,9 @@ interface QrStandDefinition {
   fileName: string;
 }
 
-const DEFAULT_QR_BASE_URL = "https://web-production-883c91ba.up.railway.app";
+const DEFAULT_QR_BASE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://pochta-nalchik.ru"
+).replace(/\/$/, "");
 
 const QR_STANDS: QrStandDefinition[] = [
   {

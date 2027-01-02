@@ -74,9 +74,11 @@ const STATUS_FILTER_TABS: Array<{ id: "all" | OrderStatus; label: string }> = [
 
 function escapeCsvCell(raw: string | number | undefined): string {
   const str = String(raw ?? "");
-  const safe = /^[=+\-@\t\r]/.test(str) && !/^-\d+(\.\d+)?$/.test(str)
-    ? `'${str}`
-    : str;
+  const safe =
+    (/^[\s\u0000-\u001F]*[=+\-@]|^[\t\r\n]/.test(str) &&
+      !/^-\d+(\.\d+)?$/.test(str))
+      ? `'${str}`
+      : str;
   return `"${safe.replace(/"/g, '""')}"`;
 }
 

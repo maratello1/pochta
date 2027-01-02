@@ -183,7 +183,8 @@ function sanitizeInternalHref(
   if (
     typeof rawHref === "string" &&
     rawHref.startsWith("/") &&
-    !rawHref.startsWith("//")
+    !rawHref.startsWith("//") &&
+    !rawHref.startsWith("/\\")
   ) {
     return rawHref;
   }

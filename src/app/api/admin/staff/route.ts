@@ -157,12 +157,16 @@ export async function POST(request: NextRequest) {
       { status: 201, headers: NO_STORE_HEADERS }
     );
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Не удалось создать сотрудника.";
-    const status = message.includes("уже существует") ? 409 : 400;
+    if (error instanceof Error && error.message.includes("уже существует")) {
+      return NextResponse.json(
+        { error: "Сотрудник с таким логином уже существует." },
+        { status: 409, headers: NO_STORE_HEADERS }
+      );
+    }
+    console.error("POST /api/admin/staff failed:", error);
     return NextResponse.json(
-      { error: message },
-      { status, headers: NO_STORE_HEADERS }
+      { error: "Не удалось создать сотрудника." },
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }

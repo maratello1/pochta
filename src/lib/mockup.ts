@@ -917,6 +917,9 @@ export function readSavedMockupDrafts(): SavedMockupDraft[] {
         ...d,
         customization: {
           ...d.customization,
+          photoDataUrl: isSafeImageDataUrl(d.customization.photoDataUrl)
+            ? d.customization.photoDataUrl
+            : undefined,
           textileSize: resolveTextileSize(d.customization.textileSize),
         },
       }));
@@ -937,6 +940,9 @@ export function saveMockupDraft(
     customText: draft.customText.trim().slice(0, 180),
     customization: {
       ...draft.customization,
+      photoDataUrl: isSafeImageDataUrl(draft.customization.photoDataUrl)
+        ? draft.customization.photoDataUrl
+        : undefined,
       textileSize: resolveTextileSize(draft.customization.textileSize),
     },
   };

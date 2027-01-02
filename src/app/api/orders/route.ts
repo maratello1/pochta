@@ -28,6 +28,7 @@ import {
   CUSTOMER_SESSION_TTL_MS,
   getClientIp,
   getRequestCustomerActor,
+  isSecureTransport,
   normalizePhoneKey,
   readJsonBodyWithLimit,
   sanitizeText,
@@ -113,10 +114,7 @@ async function attachCustomerCabinetCookie(
       phoneLast4: profile.phoneLast4,
       displayName: profile.displayName,
     });
-    const forwardedProto = request.headers.get("x-forwarded-proto");
-    const secure = forwardedProto
-      ? forwardedProto.split(",")[0]?.trim().toLowerCase() === "https"
-      : request.url.startsWith("https://");
+    const secure = isSecureTransport(request);
 
     response.cookies.set(CUSTOMER_COOKIE_NAME, token, {
       httpOnly: true,
@@ -327,10 +325,7 @@ export async function POST(request: NextRequest) {
           const unitPrice = matchedVariant
             ? matchedVariant.price
             : (extractBasePrice(product.priceDisplay) ?? 0);
-          const variantLabel =
-            sanitizeText(rawItem.variantLabel, 80) ||
-            matchedVariant?.label ||
-            "Готовый товар из зала";
+          const variantLabel = matchedVariant?.label || "Готовый товар из зала";
 
           verifiedItems.push({
             kind: "product",
@@ -389,8 +384,7 @@ export async function POST(request: NextRequest) {
           db.settings.discountPercent,
           rawVariantId || undefined
         );
-        const variantLabel =
-          sanitizeText(rawItem.variantLabel, 80) || pricing.variantLabel;
+        const variantLabel = pricing.variantLabel;
         const assistFee = computeDesignerAssistFee(
           resolveDesignerAssistMode(rawItem.designerAssist),
           pricing.finalTotal
@@ -606,8 +600,7 @@ export async function POST(request: NextRequest) {
       estimatedTotal = promoResult.finalTotal;
     }
 
-    const variantLabel =
-      sanitizeText(body.variantLabel, 80) || pricing.variantLabel;
+    const variantLabel = pricing.variantLabel;
     const customText =
       sanitizeText(body.customText, 240) || "Без дополнительной надписи";
     const customPhotoName = sanitizeText(body.customPhotoName, 80);

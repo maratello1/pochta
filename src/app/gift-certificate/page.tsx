@@ -3,14 +3,24 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { GiftCertificateStudio } from "@/components/GiftCertificateStudio";
 import { StorefrontShell } from "@/components/StorefrontShell";
 import { readStoreDb } from "@/lib/db";
+import {
+  DEFAULT_OG_IMAGE_PATH,
+  buildBreadcrumbListJsonLd,
+  buildFaqPageJsonLd,
+  buildPageMetadata,
+  safeJsonLd,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Подарочный сертификат — Почта Радости (Нальчик)",
   description:
     "Интерактивный конструктор подарочного сертификата «Почта Радости»: выберите номинал от 500 до 5 000 ₽, оформление открытки, напишите пожелание и скачайте PNG.",
-};
+  path: "/gift-certificate",
+  image: DEFAULT_OG_IMAGE_PATH,
+  imageAlt: "Подарочный сертификат студии «Почта Радости» в Нальчике",
+});
 
 /**
  * Standalone Gift Certificate Studio page (/gift-certificate) with 4 card themes,
@@ -19,8 +29,36 @@ export const metadata: Metadata = {
 export default async function GiftCertificatePage() {
   const db = await readStoreDb();
 
+  const certificateGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbListJsonLd([
+        { name: "Главная", path: "/" },
+        { name: "Подарочный сертификат", path: "/gift-certificate" },
+      ]),
+      buildFaqPageJsonLd([
+        {
+          question: "Сколько действует подарочный сертификат «Почта Радости»?",
+          answer:
+            "Сертификат действует 6 месяцев с даты оформления на любые готовые подарки в зале ТРК «Галерея» (-1 этаж) и услуги фотопечати на заказ.",
+        },
+        {
+          question: "Какой номинал можно выбрать?",
+          answer:
+            "Доступны номиналы от 500 до 5 000 ₽ с возможностью скачать PNG-открытку или получить бумажный экземпляр на кассе.",
+        },
+      ]),
+    ],
+  };
+
   return (
     <StorefrontShell settings={db.settings}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(certificateGraph),
+        }}
+      />
       <section className="py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <Breadcrumbs items={[{ label: "Подарочный сертификат" }]} />

@@ -1,6 +1,7 @@
 import React from "react";
 import { Header } from "@/components/Header";
 import { ContactsSection } from "@/components/ContactsSection";
+import { BackToTopButton } from "@/components/BackToTopButton";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import type { ShopSettings } from "@/types/cms";
 
@@ -19,6 +20,7 @@ export function StorefrontShell({ settings, children }: StorefrontShellProps) {
       <Header settings={settings} />
       <main>{children}</main>
       <ContactsSection settings={settings} />
+      <BackToTopButton />
       <CookieConsentBanner />
     </div>
   );

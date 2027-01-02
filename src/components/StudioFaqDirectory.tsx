@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { safeJsonLd } from "@/lib/seo";
 
 interface FaqItem {
   num: string;
@@ -80,7 +81,7 @@ export function StudioFaqDirectory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(FAQ_JSON_LD).replace(/</g, "\\u003c"),
+          __html: safeJsonLd(FAQ_JSON_LD),
         }}
       />
 

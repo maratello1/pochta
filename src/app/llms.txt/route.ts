@@ -12,7 +12,7 @@ export async function GET() {
     process.env.NEXT_PUBLIC_SITE_URL?.trim()?.replace(/\/$/, "") ||
     (process.env.RAILWAY_PUBLIC_DOMAIN?.trim()
       ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN.trim()}`
-      : "https://web-production-883c91ba.up.railway.app");
+      : "https://pochta-nalchik.ru");
 
   const activeServices = db.services.filter((s) => s.active);
 

@@ -41,6 +41,38 @@ body {
   overflow-x: hidden;
 }
 
+::selection {
+  background-color: rgba(225, 29, 72, 0.14);
+  color: var(--color-on-surface);
+}
+
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Harmonize floating bottom controls whenever the 152-FZ cookie dock is open */
+html[data-cookie-banner-open="true"] [data-back-to-top="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+@media (max-width: 1279px) {
+  html[data-cookie-banner-open="true"] [data-compare-dock="true"] {
+    bottom: 9.75rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  html[data-cookie-banner-open="true"] [data-compare-dock="true"] {
+    left: 1.25rem;
+    right: auto;
+    bottom: 1.25rem;
+    transform: none;
+  }
+}
+
 .font-display {
   font-family: var(--font-unbounded), system-ui, sans-serif;
 }
@@ -207,11 +239,13 @@ html[data-a11y="true"] [data-brand-stamp="true"] > div {
   box-shadow: none !important;
 }
 
-/* Cookie consent banner, floating cart toast & mobile sticky PDP action bar in GOST BVI schemes */
+/* Cookie consent banner, floating cart toast, compare dock, back-to-top & mobile sticky PDP bar in GOST BVI schemes */
 html[data-a11y="true"] [data-cookie-banner="true"] > div,
 html[data-a11y="true"] [data-cookie-banner="true"] label,
 html[data-a11y="true"] [data-cookie-banner="true"] div[class*="bg-rose-50"],
 html[data-a11y="true"] [data-cart-toast="true"],
+html[data-a11y="true"] [data-compare-dock="true"],
+html[data-a11y="true"] [data-back-to-top="true"],
 html[data-a11y="true"] [data-mobile-pdp-bar="true"] {
   background-color: var(--a11y-card) !important;
   color: var(--a11y-fg) !important;
@@ -222,12 +256,16 @@ html[data-a11y="true"] [data-mobile-pdp-bar="true"] {
 
 html[data-a11y="true"] [data-cookie-banner="true"] :is(h2, p, span, strong, a, svg),
 html[data-a11y="true"] [data-cart-toast="true"] :is(div, span, svg),
+html[data-a11y="true"] [data-compare-dock="true"] :is(div, span, svg),
+html[data-a11y="true"] [data-back-to-top="true"] svg,
 html[data-a11y="true"] [data-mobile-pdp-bar="true"] :is(div, p, span, strong, svg) {
   color: var(--a11y-fg) !important;
 }
 
 html[data-a11y="true"] [data-cookie-banner="true"] button,
 html[data-a11y="true"] [data-cart-toast="true"] button,
+html[data-a11y="true"] [data-compare-dock="true"] button,
+html[data-a11y="true"] [data-back-to-top="true"],
 html[data-a11y="true"] [data-mobile-pdp-bar="true"] button {
   background-color: var(--a11y-bg) !important;
   color: var(--a11y-fg) !important;
@@ -237,6 +275,7 @@ html[data-a11y="true"] [data-mobile-pdp-bar="true"] button {
 
 html[data-a11y="true"] [data-cart-toast="true"] a[class*="bg-[#E11D48]"],
 html[data-a11y="true"] [data-cookie-banner="true"] button[class*="bg-[#E11D48]"],
+html[data-a11y="true"] [data-compare-dock="true"] button[class*="bg-[#E11D48]"],
 html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#E11D48]"],
 html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#0F172A]"],
 html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#0F766E]"] {
@@ -247,11 +286,23 @@ html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#0F766E]"
 
 html[data-a11y="true"] [data-cart-toast="true"] a[class*="bg-[#E11D48]"] *,
 html[data-a11y="true"] [data-cookie-banner="true"] button[class*="bg-[#E11D48]"] *,
+html[data-a11y="true"] [data-compare-dock="true"] button[class*="bg-[#E11D48]"] *,
 html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#E11D48]"] *,
 html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#0F172A]"] *,
 html[data-a11y="true"] [data-mobile-pdp-bar="true"] button[class*="bg-[#0F766E]"] * {
   background-color: transparent !important;
   color: var(--a11y-btn-fg) !important;
+}
+
+/* Progress bars remain clearly visible in all GOST BVI color schemes */
+html[data-a11y="true"] [data-progress-track="true"],
+html[data-a11y="true"] [role="progressbar"] {
+  background-color: var(--a11y-bg) !important;
+  border: 1px solid var(--a11y-border) !important;
+}
+
+html[data-a11y="true"] [data-progress-fill="true"] {
+  background-color: var(--a11y-fg) !important;
 }
 
 /* Card & container surfaces inside page sections (without expensive multi-wildcard scans) */

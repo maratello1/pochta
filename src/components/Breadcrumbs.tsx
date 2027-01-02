@@ -17,13 +17,13 @@ interface BreadcrumbsProps {
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <nav aria-label="Хлебные крошки" className="mb-5">
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#475569]">
+      <ol className="flex flex-wrap items-center gap-1 text-xs sm:text-sm text-[#475569]">
         <li>
           <Link
             href="/"
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg px-2 py-1 font-semibold text-[#0F172A] transition-colors hover:bg-white hover:text-[#E11D48]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-transparent px-2.5 py-2 font-semibold text-[#0F172A] transition-colors hover:border-[#E7E0D6] hover:bg-white hover:text-[#E11D48]"
           >
-            <Home className="h-3.5 w-3.5 shrink-0" />
+            <Home className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Главная</span>
           </Link>
         </li>
@@ -34,18 +34,18 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
               <li aria-hidden="true" className="text-[#94A3B8]">
                 <ChevronRight className="h-3.5 w-3.5" />
               </li>
-              <li>
+              <li className="min-w-0">
                 {item.href && !isLast ? (
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[36px] items-center rounded-lg px-2 py-1 font-semibold text-[#0F172A] transition-colors hover:bg-white hover:text-[#E11D48]"
+                    className="inline-flex min-h-[44px] items-center rounded-xl border border-transparent px-2.5 py-2 font-semibold text-[#0F172A] transition-colors hover:border-[#E7E0D6] hover:bg-white hover:text-[#E11D48]"
                   >
                     {item.label}
                   </Link>
                 ) : (
                   <span
                     aria-current={isLast ? "page" : undefined}
-                    className="inline-flex min-h-[36px] items-center px-2 py-1 font-bold text-[#E11D48]"
+                    className="inline-flex min-h-[44px] items-center px-2 py-2 font-bold text-[#E11D48]"
                   >
                     {item.label}
                   </span>

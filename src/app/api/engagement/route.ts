@@ -4,6 +4,7 @@ import {
   createItemReview,
   getPublicItemEngagement,
   hasCustomerPurchasedItem,
+  readCatalogItemsOnly,
 } from "@/lib/db";
 import {
   consumeRateLimit,
@@ -131,6 +132,18 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    const catalog = await readCatalogItemsOnly();
+    const targetExists =
+      targetKind === "product"
+        ? catalog.products.some((p) => p.id === targetId)
+        : catalog.services.some((s) => s.id === targetId);
+    if (!targetExists) {
+      return NextResponse.json(
+        { error: "Указанный товар или услуга не найдены в каталоге." },
+        { status: 404, headers: NO_STORE_HEADERS }
+      );
+    }
+
     if (type === "question") {
       const question = sanitizeText(body.question, 300);
       if (question.length < 5) {

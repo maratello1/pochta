@@ -1,6 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { Unbounded, Golos_Text } from "next/font/google";
 import { CartProvider } from "@/components/CartProvider";
+import { withBasePath } from "@/lib/asset-path";
+import {
+  DEFAULT_OG_IMAGE_PATH,
+  DEFAULT_SITE_DESCRIPTION,
+  DEFAULT_SITE_NAME,
+  DEFAULT_SITE_TITLE,
+  buildLocalBusinessJsonLd,
+  buildWebSiteJsonLd,
+  canonicalUrl,
+  getSiteOrigin,
+  resolveOgImageUrl,
+  safeJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -21,77 +34,78 @@ export const viewport: Viewport = {
   themeColor: "#FAF7F2",
 };
 
-const siteOrigin = (() => {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (raw) {
-    try {
-      return new URL(raw).origin;
-    } catch {
-      // ignore invalid URL
-    }
-  }
-  return "http://localhost:3000";
-})();
+const defaultOgImage = resolveOgImageUrl(DEFAULT_OG_IMAGE_PATH);
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin),
-  title: "Почта Радости: студия печати и магазин подарков в Нальчике | ТРК Галерея",
-  description:
-    "Студия фотопечати на кружках, футболках, подушках, пазлах и дипломах на металле в Нальчике (ул. Кирова, 1Д, ТРК «Галерея», цокольный этаж). Аниме-магазин, K-pop мерч, блайндбоксы, подарки и доставка через ПВЗ Ozon.",
+  metadataBase: new URL(getSiteOrigin()),
+  title: DEFAULT_SITE_TITLE,
+  description: DEFAULT_SITE_DESCRIPTION,
+  applicationName: DEFAULT_SITE_NAME,
+  alternates: {
+    canonical: canonicalUrl("/"),
+  },
+  icons: {
+    icon: [
+      {
+        url: withBasePath("/favicon.ico"),
+        sizes: "48x48",
+        type: "image/x-icon",
+      },
+      {
+        url: withBasePath("/icons/icon-192.png"),
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        url: withBasePath("/icons/icon-512.png"),
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
+    apple: [
+      {
+        url: withBasePath("/icons/apple-touch-icon.png"),
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
+  appleWebApp: {
+    capable: true,
+    title: DEFAULT_SITE_NAME,
+    statusBarStyle: "default",
+  },
   openGraph: {
     title: "Почта Радости: студия печати и магазин подарков в Нальчике",
     description:
       "Кружки с фото от 30 минут, печать на текстиле за 1 день, металлические дипломы А5, рамки, аниме и K-pop подарки. ТРК «Галерея», -1 этаж, ежедневно 10:00–21:00.",
+    url: canonicalUrl("/"),
+    siteName: DEFAULT_SITE_NAME,
     locale: "ru_RU",
     type: "website",
+    ...(defaultOgImage
+      ? {
+          images: [
+            {
+              url: defaultOgImage,
+              alt: "Почта Радости — студия печати и магазин подарков в Нальчике",
+            },
+          ],
+        }
+      : {}),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Почта Радости: студия печати и магазин подарков в Нальчике",
+    description:
+      "Кружки с фото от 30 минут, печать на текстиле за 1 день, металлические дипломы А5, рамки, аниме и K-pop подарки. ТРК «Галерея», -1 этаж.",
+    ...(defaultOgImage ? { images: [defaultOgImage] } : {}),
   },
 };
 
-const localBusinessSchema = {
+const rootStructuredData = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Почта Радости",
-  description:
-    "Магазин подарков, аниме-атрибутики и студия печати на кружках, футболках, подушках, пазлах и сувенирах в Нальчике.",
-  telephone: "+7-928-724-09-35",
-  email: "pochta.radosti@mail.ru",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "ул. Кирова, 1Д, ТРК «Галерея», цокольный этаж (-1)",
-    addressLocality: "Нальчик",
-    addressRegion: "Кабардино-Балкарская Республика",
-    postalCode: "360003",
-    addressCountry: "RU",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 43.476252,
-    longitude: 43.573268,
-  },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "10:00",
-      closes: "21:00",
-    },
-  ],
-  sameAs: [
-    "https://t.me/pochtaradosti",
-    "https://t.me/pochtaradosti_uslugi",
-    "https://www.tiktok.com/@pochtaradosti",
-    "https://www.youtube.com/@pochtaradosti",
-    "https://vk.ru/pochtaradosti",
-    "https://www.instagram.com/pochta_radosti/",
-  ],
+  "@graph": [buildLocalBusinessJsonLd(), buildWebSiteJsonLd()],
 };
 
 export default function RootLayout({
@@ -108,7 +122,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c"),
+            __html: safeJsonLd(rootStructuredData),
           }}
         />
         <CartProvider>{children}</CartProvider>

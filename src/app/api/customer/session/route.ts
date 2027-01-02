@@ -18,6 +18,7 @@ import {
   getClientIp,
   getRequestCustomerActor,
   isRateLimited,
+  isSecureTransport,
   maskPhoneDisplay,
   normalizePhoneKey,
   readJsonBodyWithLimit,
@@ -38,15 +39,14 @@ const NO_STORE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate",
 };
 
-function isSecureTransport(request: NextRequest): boolean {
-  const forwardedProto = request.headers.get("x-forwarded-proto");
-  if (forwardedProto) {
-    return forwardedProto.split(",")[0]?.trim().toLowerCase() === "https";
-  }
-  return request.url.startsWith("https://");
-}
-
 function sanitizeCustomerOrder(order: OrderLead) {
+  const safeItems = Array.isArray(order.items)
+    ? order.items.map((item) => {
+        const copy = { ...item };
+        delete copy.originalPhotoId;
+        return copy;
+      })
+    : undefined;
   return {
     id: order.id,
     createdAt: order.createdAt,
@@ -69,7 +69,7 @@ function sanitizeCustomerOrder(order: OrderLead) {
         ? order.statusHistory
         : [{ status: order.status, at: order.createdAt }],
     customPhotoName: order.customPhotoName,
-    items: order.items,
+    items: safeItems,
   };
 }
 
@@ -223,11 +223,29 @@ export async function POST(request: NextRequest) {
       }
 
       resetRateLimit(`cust_set_pin:${actor.phoneNormalized}`);
-      await setCustomerProfilePin(actor.phoneNormalized, pin, actor.displayName);
-      return NextResponse.json(
+      const prevToken = request.cookies.get(CUSTOMER_COOKIE_NAME)?.value;
+      const nextTv = await setCustomerProfilePin(
+        actor.phoneNormalized,
+        pin,
+        actor.displayName
+      );
+      revokeSessionToken(prevToken);
+      const freshToken = createCustomerSessionToken({
+        ...actor,
+        tokenVersion: nextTv,
+      });
+      const pinResp = NextResponse.json(
         { ok: true, hasPin: true },
         { status: 200, headers: NO_STORE_HEADERS }
       );
+      pinResp.cookies.set(CUSTOMER_COOKIE_NAME, freshToken, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: isSecureTransport(request),
+        path: "/",
+        maxAge: Math.floor(CUSTOMER_SESSION_TTL_MS / 1000),
+      });
+      return pinResp;
     } catch (error) {
       console.error("POST /api/customer/session set-pin failed:", error);
       return NextResponse.json(
@@ -332,6 +350,16 @@ export async function POST(request: NextRequest) {
     }
     const existingProfile = await getCustomerProfileSummary(phoneNormalized);
     if (existingProfile.hasPin) {
+      consumeRateLimit(
+        `cust_auth_ip:${clientIp}`,
+        CUST_IP_MAX_ATTEMPTS,
+        CUST_AUTH_WINDOW_MS
+      );
+      consumeRateLimit(
+        `cust_auth_phone:${phoneNormalized}`,
+        CUST_PHONE_MAX_ATTEMPTS,
+        CUST_AUTH_WINDOW_MS
+      );
       return NextResponse.json(
         {
           error:

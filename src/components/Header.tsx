@@ -496,7 +496,7 @@ export function Header({ settings }: HeaderProps) {
                   href={item.href}
                   className={`inline-flex min-h-[44px] whitespace-nowrap items-center rounded-xl px-2 min-[1360px]:px-2.5 py-2 text-[13px] min-[1360px]:text-sm font-semibold transition-colors ${
                     isActive
-                      ? "bg-white text-[#E11D48] shadow-2xs"
+                      ? "bg-white text-[#E11D48] shadow-2xs ring-1 ring-[#E7E0D6]"
                       : "text-[#0F172A] hover:bg-white hover:text-[#E11D48]"
                   }`}
                 >

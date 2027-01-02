@@ -149,10 +149,10 @@ export function ServicesSection({
         </div>
 
         {/* Lightweight Ozon PVZ Express & Corporate Utility Bar */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-[#E7E0D6]/70 py-3 text-xs sm:text-sm">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-[#E7E0D6]/70 py-2 text-xs sm:text-sm">
           <Link
             href="/delivery"
-            className="inline-flex min-h-[36px] items-center gap-2 font-semibold text-[#0369A1] transition-colors hover:text-[#E11D48]"
+            className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#0369A1] transition-colors hover:text-[#E11D48]"
           >
             <Package className="h-4 w-4 shrink-0" />
             <span>ПВЗ Ozon в ТРК «Галерея» — печать за 30 мин</span>
@@ -161,7 +161,7 @@ export function ServicesSection({
 
           <Link
             href="/corporate"
-            className="inline-flex min-h-[36px] items-center gap-2 font-semibold text-[#0F172A] transition-colors hover:text-[#E11D48]"
+            className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#0F172A] transition-colors hover:text-[#E11D48]"
           >
             <Building2 className="h-4 w-4 shrink-0 text-[#FF6A00]" />
             <span>Школам и компаниям: тиражи от 10 шт. (−20%)</span>

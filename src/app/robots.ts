@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { canonicalUrl } from "@/lib/seo";
 
 /**
- * Instructs search crawlers not to index internal admin, API, cart, or checkout pages.
+ * Instructs search crawlers not to index internal admin, API, or transactional utility pages.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,8 +10,16 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/api/", "/cart", "/checkout"],
+        disallow: [
+          "/admin",
+          "/api/",
+          "/cart",
+          "/checkout",
+          "/cabinet",
+          "/favorites",
+        ],
       },
     ],
+    sitemap: canonicalUrl("/sitemap.xml"),
   };
 }

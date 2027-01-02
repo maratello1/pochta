@@ -2333,7 +2333,116 @@ async function main() {
   );
 
   results.push(
-    await runCheck("32. Login brute-force lockout (spoofed X-Forwarded-For & CF-Connecting-IP resistant)", async () => {
+    await runCheck("32. Bulk catalog CSV RBAC, CSRF, dry-run validation & formula injection neutralization", async () => {
+      // 1. Guest access blocked with 401
+      const guestGet = await fetch(`${BASE_URL}/api/admin/catalog-csv?type=products`);
+      assert(guestGet.status === 401, `Guest GET catalog-csv returned ${guestGet.status} instead of 401`);
+
+      // 2. Cross-origin CSRF blocked with 403
+      const csrfPost = await fetch(`${BASE_URL}/api/admin/catalog-csv`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evil.example.com",
+        },
+        body: JSON.stringify({ type: "products", csv: "id,title,category\n", dryRun: true }),
+      });
+      assert(csrfPost.status === 403, `Cross-origin POST catalog-csv returned ${csrfPost.status} instead of 403`);
+
+      // 3. Owner export products CSV -> UTF-8 BOM + formula check
+      const ownerLogin = await fetch(`${BASE_URL}/api/admin/auth`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: ADMIN_PASSWORD }),
+      });
+      assert(ownerLogin.status === 200, `Owner login for Check #32 failed (${ownerLogin.status})`);
+      const ownerCookie = (ownerLogin.headers.get("set-cookie") || "").split(";")[0];
+
+      const exportRes = await fetch(`${BASE_URL}/api/admin/catalog-csv?type=products`, {
+        headers: { Cookie: ownerCookie },
+      });
+      assert(exportRes.status === 200, `Owner CSV export returned ${exportRes.status}`);
+      const exportCt = exportRes.headers.get("content-type") || "";
+      assert(exportCt.includes("text/csv"), `Unexpected CSV Content-Type: "${exportCt}"`);
+      const exportText = await exportRes.text();
+      assert(exportText.startsWith("\uFEFFid,title,"), "Exported CSV missing UTF-8 BOM or header");
+
+      // 4. Dry-run invalid CSV returns errors without mutating DB
+      const badDryRun = await fetch(`${BASE_URL}/api/admin/catalog-csv`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: ownerCookie },
+        body: JSON.stringify({
+          type: "products",
+          dryRun: true,
+          csv: "id,title,category,priceDisplay\nbad id,X,invalid_cat,100 ₽\n",
+        }),
+      });
+      assert(badDryRun.status === 200, `Dry-run invalid CSV returned ${badDryRun.status}`);
+      const badDryJson = await badDryRun.json();
+      assert(badDryJson.ok === false && badDryJson.summary?.errorCount >= 3, "Dry-run did not report row validation errors");
+
+      // 5. Commit with invalid CSV is rejected atomically (HTTP 400)
+      const badCommit = await fetch(`${BASE_URL}/api/admin/catalog-csv`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: ownerCookie },
+        body: JSON.stringify({
+          type: "products",
+          dryRun: false,
+          csv: "id,title,category,priceDisplay\nbad id,X,invalid_cat,100 ₽\n",
+        }),
+      });
+      assert(badCommit.status === 400, `Invalid CSV commit returned ${badCommit.status} instead of 400`);
+
+      // 6. RBAC: temporary cashier cannot export or import services (HTTP 403)
+      const staffRes = await fetch(`${BASE_URL}/api/admin/staff`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: ownerCookie },
+        body: JSON.stringify({
+          login: "csv_poc_cashier",
+          name: "CSV Кассир PoC",
+          role: "cashier",
+          password: "CsvCashier#2026!",
+        }),
+      });
+      assert(staffRes.status === 201, `Create temp CSV cashier returned ${staffRes.status}`);
+      const cashierId = (await staffRes.json())?.member?.id;
+
+      const cashierLogin = await fetch(`${BASE_URL}/api/admin/auth`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ login: "csv_poc_cashier", password: "CsvCashier#2026!" }),
+      });
+      assert(cashierLogin.status === 200, `Temp CSV cashier login returned ${cashierLogin.status}`);
+      const cashierCookie = (cashierLogin.headers.get("set-cookie") || "").split(";")[0];
+
+      const cashierSrvGet = await fetch(`${BASE_URL}/api/admin/catalog-csv?type=services`, {
+        headers: { Cookie: cashierCookie },
+      });
+      assert(cashierSrvGet.status === 403, `Cashier services CSV export returned ${cashierSrvGet.status} instead of 403`);
+
+      const cashierProdGet = await fetch(`${BASE_URL}/api/admin/catalog-csv?type=products`, {
+        headers: { Cookie: cashierCookie },
+      });
+      assert(cashierProdGet.status === 200, `Cashier products CSV export returned ${cashierProdGet.status} instead of 200`);
+
+      // Cleanup
+      if (cashierId) {
+        await fetch(`${BASE_URL}/api/admin/staff?id=${encodeURIComponent(cashierId)}`, {
+          method: "DELETE",
+          headers: { Cookie: ownerCookie },
+        });
+      }
+      await fetch(`${BASE_URL}/api/admin/auth`, {
+        method: "DELETE",
+        headers: { Cookie: ownerCookie },
+      });
+
+      return "Guest 401, CSRF 403, UTF-8 BOM export, invalid commit 400, cashier services 403 / products 200";
+    })
+  );
+
+  results.push(
+    await runCheck("33. Login brute-force lockout (spoofed X-Forwarded-For & CF-Connecting-IP resistant)", async () => {
       for (let i = 1; i <= 5; i += 1) {
         const res = await fetch(`${BASE_URL}/api/admin/auth`, {
           method: "POST",

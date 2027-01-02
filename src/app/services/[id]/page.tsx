@@ -3,14 +3,20 @@ import { notFound } from "next/navigation";
 import { ServiceDetailClient } from "@/components/ServiceDetailClient";
 import { StorefrontShell } from "@/components/StorefrontShell";
 import { INITIAL_STORE_DB } from "@/data/initial-data";
-import { withBasePath } from "@/lib/asset-path";
-import { extractBasePrice, getServiceCategoryLabel } from "@/lib/catalog";
 import {
   getCoPurchaseCountsForItem,
   getPublicItemEngagement,
   readStoreDb,
 } from "@/lib/db";
 import { computeComplementaryProducts } from "@/lib/recommendations";
+import {
+  DEFAULT_OG_IMAGE_PATH,
+  buildBreadcrumbListJsonLd,
+  buildFaqPageJsonLd,
+  buildPageMetadata,
+  buildServiceJsonLd,
+  safeJsonLd,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -30,30 +36,22 @@ export async function generateMetadata({
   const service = db.services.find((item) => item.id === id && item.active);
 
   if (!service) {
-    return {
+    return buildPageMetadata({
       title: "Услуга не найдена | Почта Радости",
-    };
+      description:
+        "Запрошенная услуга печати не найдена в каталоге студии «Почта Радости».",
+      path: `/services/${id}`,
+      noIndex: true,
+    });
   }
 
-  const title = `${service.title} (${service.priceDisplay}) | Почта Радости`;
-  return {
-    title,
+  return buildPageMetadata({
+    title: `${service.title} (${service.priceDisplay}) | Почта Радости`,
     description: service.description,
-    openGraph: {
-      title,
-      description: service.description,
-      locale: "ru_RU",
-      type: "website",
-      ...(service.imageUrl
-        ? { images: [{ url: withBasePath(service.imageUrl), alt: service.title }] }
-        : {}),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: service.description,
-    },
-  };
+    path: `/services/${service.id}`,
+    image: service.imageUrl || DEFAULT_OG_IMAGE_PATH,
+    imageAlt: service.title,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -90,106 +88,32 @@ export default async function ServiceDetailPage({
     coPurchaseCounts,
     limit: 4,
   });
-  const rawSiteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (process.env.RAILWAY_PUBLIC_DOMAIN?.trim()
-      ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN.trim()}`
-      : "http://localhost:3010");
-  const baseUrl = rawSiteUrl.replace(/\/$/, "");
-  const fallbackPrice = extractBasePrice(service.priceDisplay) ?? service.priceOrder;
-
-  const serviceOffers =
-    service.variants && service.variants.length > 0
-      ? {
-          "@type": "AggregateOffer",
-          priceCurrency: "RUB",
-          lowPrice: Math.min(...service.variants.map((v) => v.price)),
-          highPrice: Math.max(...service.variants.map((v) => v.price)),
-          offerCount: service.variants.length,
-          url: `${baseUrl}/services/${service.id}`,
-        }
-      : {
-          "@type": "Offer",
-          priceCurrency: "RUB",
-          price: fallbackPrice,
-          url: `${baseUrl}/services/${service.id}`,
-        };
 
   const serviceGraph = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Service",
-        name: service.title,
-        description: service.description,
-        serviceType: getServiceCategoryLabel(service.category),
-        image: service.imageUrl ? [service.imageUrl] : undefined,
-        areaServed: "Нальчик, Кабардино-Балкарская Республика",
-        provider: {
-          "@type": "LocalBusiness",
-          name: db.settings.shopName,
-          telephone: db.settings.phoneDisplay,
-          address: db.settings.address,
+      buildServiceJsonLd({
+        service,
+        settings: db.settings,
+        ratingStats: engagement.ratingStats,
+      }),
+      buildBreadcrumbListJsonLd([
+        { name: "Главная", path: "/" },
+        { name: "Услуги печати", path: "/services" },
+        { name: service.title, path: `/services/${service.id}` },
+      ]),
+      buildFaqPageJsonLd([
+        {
+          question: `Сколько времени занимает изготовление «${service.title}»?`,
+          answer: `Стандартный срок изготовления — ${service.turnaround}. Забрать готовый заказ можно по адресу: ${db.settings.address}.`,
         },
-        ...(engagement.ratingStats.count > 0
-          ? {
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: engagement.ratingStats.average,
-                reviewCount: engagement.ratingStats.count,
-                bestRating: 5,
-                worstRating: 1,
-              },
-            }
-          : {}),
-        offers: serviceOffers,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Главная",
-            item: `${baseUrl}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Услуги печати",
-            item: `${baseUrl}/services`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: service.title,
-            item: `${baseUrl}/services/${service.id}`,
-          },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: `Сколько времени занимает изготовление «${service.title}»?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Стандартный срок изготовления — ${service.turnaround}. Забрать готовый заказ можно по адресу: ${db.settings.address}.`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Есть ли скидка при корпоративном или оптовом заказе?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: service.wholesaleEligible
-                ? `Да, при тираже от 10 штук действует оптовая скидка −${db.settings.discountPercent}%. Также можно рассчитать тираж на странице /corporate.`
-                : `Условия на тираж от 10 штук уточняйте при расчёте на сайте или в чате студии.`,
-            },
-          },
-        ],
-      },
+        {
+          question: "Есть ли скидка при корпоративном или оптовом заказе?",
+          answer: service.wholesaleEligible
+            ? `Да, при тираже от 10 штук действует оптовая скидка −${db.settings.discountPercent}%. Также можно рассчитать тираж на странице корпоративных заказов.`
+            : "Условия на тираж от 10 штук уточняйте при расчёте на сайте или в чате студии.",
+        },
+      ]),
     ],
   };
 
@@ -198,7 +122,7 @@ export default async function ServiceDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(serviceGraph).replace(/</g, "\\u003c"),
+          __html: safeJsonLd(serviceGraph),
         }}
       />
       <ServiceDetailClient

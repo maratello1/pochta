@@ -15,6 +15,14 @@ const STORAGE_KEY = "pochta_recent_views_v1";
 const RECENT_VIEWS_EVENT = "pochta-recent-views-change";
 const MAX_ITEMS = 8;
 
+function isSafeRelativeOrHttpsUrl(raw: unknown): raw is string {
+  if (typeof raw !== "string" || !raw) return false;
+  if (raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\")) {
+    return true;
+  }
+  return raw.startsWith("https://");
+}
+
 export function subscribeRecentlyViewed(callback: () => void): () => void {
   if (typeof window === "undefined") return () => undefined;
   window.addEventListener(RECENT_VIEWS_EVENT, callback);
@@ -42,23 +50,38 @@ export function parseRecentlyViewed(raw: string): RecentlyViewedEntry[] {
   try {
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is RecentlyViewedEntry =>
-        typeof item === "object" &&
-        item !== null &&
-        (item as RecentlyViewedEntry).kind !== undefined &&
-        typeof (item as RecentlyViewedEntry).id === "string" &&
-        typeof (item as RecentlyViewedEntry).href === "string" &&
-        (item as RecentlyViewedEntry).href.startsWith("/") &&
-        !(item as RecentlyViewedEntry).href.startsWith("//")
-    );
+    return parsed
+      .filter((item): item is RecentlyViewedEntry => {
+        if (typeof item !== "object" || item === null) return false;
+        const candidate = item as Partial<RecentlyViewedEntry>;
+        return (
+          (candidate.kind === "product" || candidate.kind === "service") &&
+          typeof candidate.id === "string" &&
+          candidate.id.length > 0 &&
+          typeof candidate.shortLabel === "string" &&
+          typeof candidate.priceDisplay === "string" &&
+          typeof candidate.href === "string" &&
+          candidate.href.startsWith("/") &&
+          !candidate.href.startsWith("//") &&
+          !candidate.href.startsWith("/\\")
+        );
+      })
+      .map((item) => ({
+        ...item,
+        title: typeof item.title === "string" ? item.title : item.shortLabel,
+        imageUrl: isSafeRelativeOrHttpsUrl(item.imageUrl) ? item.imageUrl : "",
+        viewedAt:
+          typeof item.viewedAt === "number" && Number.isFinite(item.viewedAt)
+            ? item.viewedAt
+            : 0,
+      }));
   } catch {
     return [];
   }
 }
 
 /**
- * Stores a visited product or service PDP into localStorage history (up to 8 unique items).
+ * Stores a visited product or service (PDP or Quick View) into localStorage history (up to 8 unique items).
  */
 export function recordRecentlyViewed(
   entry: Omit<RecentlyViewedEntry, "viewedAt">
@@ -77,5 +100,18 @@ export function recordRecentlyViewed(
     window.dispatchEvent(new Event(RECENT_VIEWS_EVENT));
   } catch {
     // Ignore private-browsing quota limits
+  }
+}
+
+/**
+ * Clears the local recently viewed history cleanly.
+ */
+export function clearRecentlyViewed(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+    window.dispatchEvent(new Event(RECENT_VIEWS_EVENT));
+  } catch {
+    // Ignore private-browsing storage errors
   }
 }

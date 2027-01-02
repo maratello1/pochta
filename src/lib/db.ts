@@ -182,11 +182,45 @@ function parseJsonSafe<T>(raw: string | null | undefined, fallback: T): T {
 interface SqliteGlobalHolder {
   dbPath: string;
   db: DatabaseSync;
+  shutdownHooksInstalled?: boolean;
 }
 
 const globalForSqlite = globalThis as unknown as {
   __pochtaSqlite?: SqliteGlobalHolder;
 };
+
+/**
+ * Flushes SQLite WAL frames cleanly and closes the active connection.
+ * Safe to invoke multiple times during graceful SIGTERM/SIGINT shutdown.
+ */
+export function closeSqliteDb(): void {
+  const holder = globalForSqlite.__pochtaSqlite;
+  if (!holder) return;
+  try {
+    holder.db.exec("PRAGMA wal_checkpoint(TRUNCATE);");
+  } catch {
+    // Ignore checkpoint error during shutdown
+  }
+  try {
+    holder.db.close();
+  } catch {
+    // Ignore close error during shutdown
+  }
+  delete globalForSqlite.__pochtaSqlite;
+}
+
+function ensureShutdownHooks(): void {
+  const holder = globalForSqlite.__pochtaSqlite;
+  if (!holder || holder.shutdownHooksInstalled) return;
+  holder.shutdownHooksInstalled = true;
+  if (typeof process !== "undefined" && typeof process.once === "function") {
+    const handleStop = () => {
+      closeSqliteDb();
+    };
+    process.once("SIGTERM", handleStop);
+    process.once("SIGINT", handleStop);
+  }
+}
 
 function withWriteTransaction<T>(db: DatabaseSync, fn: () => T): T {
   db.exec("BEGIN IMMEDIATE");
@@ -515,6 +549,15 @@ function initSchema(db: DatabaseSync): void {
   if (!staffColumns.some((col) => col.name === "token_version")) {
     db.exec(
       "ALTER TABLE staff_users ADD COLUMN token_version INTEGER NOT NULL DEFAULT 1"
+    );
+  }
+
+  const customerColumns = db
+    .prepare("PRAGMA table_info(customer_profiles)")
+    .all() as Array<{ name?: string }>;
+  if (!customerColumns.some((col) => col.name === "token_version")) {
+    db.exec(
+      "ALTER TABLE customer_profiles ADD COLUMN token_version INTEGER NOT NULL DEFAULT 1"
     );
   }
 
@@ -1029,6 +1072,7 @@ function getSqliteDb(): DatabaseSync {
   bootstrapIfNeeded(db);
 
   globalForSqlite.__pochtaSqlite = { dbPath, db };
+  ensureShutdownHooks();
   return db;
 }
 
@@ -2147,21 +2191,21 @@ export async function createSqliteBackupSnapshot(): Promise<{
 }> {
   const db = getSqliteDb();
   const stamp = new Date().toISOString().slice(0, 10);
-  const tmpFile = path.join(
-    os.tmpdir(),
-    `pochta-backup-${Date.now()}-${crypto.randomBytes(4).toString("hex")}.sqlite`
-  );
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "pochta-bak-"));
+  await fs.chmod(tmpDir, 0o700);
+  const tmpFile = path.join(tmpDir, "snapshot.sqlite");
   const escapedPath = tmpFile.replace(/'/g, "''");
 
   try {
     db.exec(`VACUUM INTO '${escapedPath}'`);
+    await fs.chmod(tmpFile, 0o600);
     const buffer = await fs.readFile(tmpFile);
     return {
       buffer,
       filename: `pochta-radosti-${stamp}.sqlite`,
     };
   } finally {
-    await fs.unlink(tmpFile).catch(() => undefined);
+    await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => undefined);
   }
 }
 
@@ -2704,13 +2748,14 @@ export async function authenticateOrRegisterCustomerPin(
 }
 
 /**
- * Sets or rotates a verified customer's 4-digit cabinet PIN code.
+ * Sets or rotates a verified customer's 4-digit cabinet PIN code and increments
+ * token_version so older 30-day session cookies are invalidated immediately.
  */
 export async function setCustomerProfilePin(
   phoneNormalized: string,
   pin: string,
   displayNameHint?: string
-): Promise<void> {
+): Promise<number> {
   const db = getSqliteDb();
   const phoneLast4 = phoneNormalized.slice(-4);
   const nowIso = new Date().toISOString();
@@ -2719,15 +2764,136 @@ export async function setCustomerProfilePin(
     (displayNameHint?.trim() || "Покупатель").split(/\s+/)[0].slice(0, 40) ||
     "Покупатель";
 
-  withWriteTransaction(db, () => {
+  return withWriteTransaction(db, () => {
+    const existing = db
+      .prepare(
+        "SELECT token_version FROM customer_profiles WHERE phone_normalized = ? LIMIT 1"
+      )
+      .get(phoneNormalized) as { token_version?: number } | undefined;
+    const prevTv = Number(existing?.token_version ?? 1);
+    const nextTv = (Number.isFinite(prevTv) && prevTv >= 1 ? prevTv : 1) + 1;
+
     db.prepare(
-      `INSERT INTO customer_profiles (phone_normalized, phone_last4, display_name, pin_hash, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?)
+      `INSERT INTO customer_profiles (phone_normalized, phone_last4, display_name, pin_hash, token_version, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(phone_normalized) DO UPDATE SET
          pin_hash = excluded.pin_hash,
+         token_version = excluded.token_version,
          updated_at = excluded.updated_at`
-    ).run(phoneNormalized, phoneLast4, safeName, pinHash, nowIso, nowIso);
+    ).run(phoneNormalized, phoneLast4, safeName, pinHash, nextTv, nowIso, nowIso);
+    return nextTv;
   });
+}
+
+/**
+ * Reads the current customer cabinet token_version synchronously for session validation.
+ */
+export function getCustomerTokenVersionSync(phoneNormalized: string): number {
+  if (!phoneNormalized) return 1;
+  const db = getSqliteDb();
+  const row = db
+    .prepare(
+      "SELECT token_version FROM customer_profiles WHERE phone_normalized = ? LIMIT 1"
+    )
+    .get(phoneNormalized) as { token_version?: number } | undefined;
+  const parsed = Number(row?.token_version ?? 1);
+  return Number.isFinite(parsed) && parsed >= 1 ? Math.floor(parsed) : 1;
+}
+
+/**
+ * Lightweight catalog reader returning only products and services (no orders or photos).
+ */
+export async function readCatalogItemsOnly(): Promise<{
+  products: ProductItem[];
+  services: ServiceItem[];
+}> {
+  if (process.env.GITHUB_PAGES === "1") {
+    const seed = cloneInitialDb();
+    return { products: seed.products, services: seed.services };
+  }
+  const db = getSqliteDb();
+  const serviceRows = db
+    .prepare("SELECT * FROM services ORDER BY sort_order ASC")
+    .all() as Array<{
+    id: string;
+    title: string;
+    short_label: string;
+    category: ServiceCategory;
+    price_order: number;
+    price_stock: number | null;
+    price_display: string;
+    turnaround: string;
+    description: string;
+    specs_json: string;
+    variants_json: string | null;
+    badge: string | null;
+    featured: number;
+    active: number;
+    wholesale_eligible: number;
+    mockup_type: string;
+    image_url: string;
+  }>;
+  const services: ServiceItem[] = serviceRows.map((r) => {
+    const variants = parseJsonSafe<CatalogVariant[] | undefined>(
+      r.variants_json,
+      undefined
+    );
+    return {
+      id: r.id,
+      title: r.title,
+      shortLabel: r.short_label,
+      category: r.category,
+      priceOrder: r.price_order,
+      priceStock: r.price_stock,
+      priceDisplay: r.price_display,
+      turnaround: r.turnaround,
+      description: r.description,
+      specs: parseJsonSafe<ServiceSpec[]>(r.specs_json, []),
+      ...(variants && variants.length > 0 ? { variants } : {}),
+      badge: r.badge,
+      featured: r.featured === 1,
+      active: r.active === 1,
+      wholesaleEligible: r.wholesale_eligible === 1,
+      mockupType: r.mockup_type,
+      imageUrl: r.image_url,
+    };
+  });
+  const productRows = db
+    .prepare("SELECT * FROM products ORDER BY sort_order ASC")
+    .all() as Array<{
+    id: string;
+    title: string;
+    short_label: string;
+    category: ProductCategory;
+    price_display: string;
+    in_stock: number;
+    stock_qty?: number | null;
+    description: string;
+    variants_json: string | null;
+    badge: string | null;
+    image_url: string;
+  }>;
+  const products: ProductItem[] = productRows.map((r) => {
+    const variants = parseJsonSafe<CatalogVariant[] | undefined>(
+      r.variants_json,
+      undefined
+    );
+    const hasStockQty = r.stock_qty !== null && r.stock_qty !== undefined;
+    return {
+      id: r.id,
+      title: r.title,
+      shortLabel: r.short_label,
+      category: r.category,
+      priceDisplay: r.price_display,
+      inStock: hasStockQty && Number(r.stock_qty) <= 0 ? false : r.in_stock === 1,
+      ...(hasStockQty ? { stockQty: Number(r.stock_qty) } : {}),
+      description: r.description,
+      ...(variants && variants.length > 0 ? { variants } : {}),
+      badge: r.badge,
+      imageUrl: r.image_url,
+    };
+  });
+  return { products, services };
 }
 
 /**
@@ -3020,10 +3186,51 @@ export function checkDatabaseHealth(): { ok: boolean; schemaVersion: string } {
   const row = db
     .prepare("SELECT value FROM meta WHERE key = 'schema_version' LIMIT 1")
     .get() as { value?: string } | undefined;
+  const settingsRow = db
+    .prepare("SELECT COUNT(*) AS c FROM settings")
+    .get() as { c?: number } | undefined;
   return {
-    ok: Boolean(row?.value),
+    ok: Boolean(row?.value) && Number(settingsRow?.c ?? 0) >= 1,
     schemaVersion: row?.value ?? "4",
   };
+}
+
+/**
+ * Lists failed or pending Transactional Outbox order-created events eligible for retry.
+ */
+export async function listRetryableOutboxEvents(
+  limit = 20
+): Promise<OutboxEventRow[]> {
+  const safeLimit = Math.max(1, Math.min(50, Math.round(limit)));
+  const db = getSqliteDb();
+  const rows = db
+    .prepare(
+      `SELECT id, topic, order_id, status, attempts, last_error, created_at, processed_at
+       FROM event_outbox
+       WHERE status IN ('failed', 'pending') AND topic = 'order.created' AND order_id IS NOT NULL
+       ORDER BY created_at ASC
+       LIMIT ?`
+    )
+    .all(safeLimit) as Array<{
+    id: string;
+    topic: string;
+    order_id: string | null;
+    status: OutboxEventRow["status"];
+    attempts: number;
+    last_error: string | null;
+    created_at: string;
+    processed_at: string | null;
+  }>;
+  return rows.map((r) => ({
+    id: r.id,
+    topic: r.topic,
+    orderId: r.order_id ?? undefined,
+    status: r.status,
+    attempts: Number(r.attempts ?? 0),
+    lastError: r.last_error ?? undefined,
+    createdAt: r.created_at,
+    processedAt: r.processed_at ?? undefined,
+  }));
 }
 
 /**
